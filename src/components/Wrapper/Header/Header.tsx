@@ -16,7 +16,7 @@ interface HeaderProps {
     initialCompact?: boolean;
 }
 
-export const Header: FC<HeaderProps> = ({multipleTooltip = false, initialCompact = false}) => {
+export const Header: FC<HeaderProps> = ({multipleTooltip = false, initialCompact = true}) => {
     const ref = useRef<HTMLDivElement>(null);
     const [visiblePanel, setVisiblePanel] = useState<Panel>();
     const [compact, setCompact] = useState(initialCompact);

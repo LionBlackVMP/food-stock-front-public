@@ -2,6 +2,7 @@ import React from 'react';
 import {Button, Icon, Theme, ThemeProvider} from '@gravity-ui/uikit';
 import {Moon, Sun} from '@gravity-ui/icons';
 import styles from './Wrapper.module.scss';
+import '../../styles/styles.css';
 
 const DARK = 'dark';
 const LIGHT = 'light';

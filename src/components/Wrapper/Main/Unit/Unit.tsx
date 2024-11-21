@@ -2,8 +2,11 @@ import {FC} from 'react';
 import {Button, Card, Col, Container, Row} from '@gravity-ui/uikit';
 import {UnitAlerts} from './UnitAlerts';
 import {NoStock} from './NoStock';
+import {Outlet, useNavigate} from 'react-router-dom';
 
 export const Unit: FC = () => {
+    const navigate = useNavigate();
+
     const style = {
         minHeight: '800px',
         margin: '20px 0px',
@@ -11,8 +14,14 @@ export const Unit: FC = () => {
 
     const styleRow = {
         justifyContent: 'flex-end',
-        margin: '20px 0px',
+        padding: '15px 0',
     };
+
+    const handleSettingsClick = () => {
+        navigate('/unit/unitsettings');
+    };
+
+    if (location.pathname === '/unit/unitsettings') return <Outlet />;
 
     return (
         <Container maxWidth="xxl">
@@ -22,9 +31,13 @@ export const Unit: FC = () => {
                         Поиск у соседей
                     </Button>
                 </Col>
-
                 <Col s="12" m="6" l="3">
-                    <Button width="max" view="outlined-info" size="xl">
+                    <Button
+                        width="max"
+                        view="outlined-info"
+                        size="xl"
+                        onClick={handleSettingsClick}
+                    >
                         Настройки подразделения
                     </Button>
                 </Col>
@@ -66,18 +79,21 @@ export const Unit: FC = () => {
 
             <Row space="0">
                 <Col s="12" l="4">
+                    <div>Уведомления</div>
                     <Card style={style}>
                         <UnitAlerts />
                     </Card>
                 </Col>
 
                 <Col s="12" l="4">
+                    <div>Продукты, которые скоро закончатся</div>
                     <Card style={style}>
                         <NoStock title={''} description={''} />
                     </Card>
                 </Col>
 
                 <Col s="12" l="4">
+                    <div>Продукты в стопе(закончились)</div>
                     <Card style={style}>
                         <NoStock title={''} description={''} />
                     </Card>

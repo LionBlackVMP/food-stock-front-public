@@ -4,6 +4,7 @@ import {NotFound} from '../NotFound';
 import App from '../../../../App';
 import {Dashboard} from '../Dashboard';
 import {Unit} from '../Unit';
+import {UnitSettings} from '../Unit/UnitSettings';
 
 const routes = [
     {
@@ -22,6 +23,10 @@ const routes = [
             {
                 path: '/unit',
                 element: <Unit />,
+            },
+            {
+                path: '/unit/unitsettings',
+                element: <UnitSettings />,
             },
         ],
     },
