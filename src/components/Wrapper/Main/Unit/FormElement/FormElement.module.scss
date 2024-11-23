@@ -5,6 +5,10 @@
         margin: 0;
     }
 }
+
+.container {
+    max-width: 600px;
+}
 .radioButtons {
     display: flex;
     gap: 15px;

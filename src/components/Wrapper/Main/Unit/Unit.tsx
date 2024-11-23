@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Button, Card, Col, Container, Row} from '@gravity-ui/uikit';
+import {Button, Card, Col, Row} from '@gravity-ui/uikit';
 import {UnitAlerts} from './UnitAlerts';
 import {NoStock} from './NoStock';
 import {Outlet, useNavigate} from 'react-router-dom';
@@ -24,13 +24,8 @@ export const Unit: FC = () => {
     if (location.pathname === '/unit/unitsettings') return <Outlet />;
 
     return (
-        <Container maxWidth="xxl">
+        <div>
             <Row style={styleRow} space="2">
-                <Col s="12" m="6" l="2">
-                    <Button width="max" view="outlined-info" size="xl">
-                        Поиск у соседей
-                    </Button>
-                </Col>
                 <Col s="12" m="6" l="3">
                     <Button
                         width="max"
@@ -99,6 +94,6 @@ export const Unit: FC = () => {
                     </Card>
                 </Col>
             </Row>
-        </Container>
+        </div>
     );
 };

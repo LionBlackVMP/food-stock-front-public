@@ -1,0 +1,28 @@
+.select {
+    padding: 20px;
+    max-width: 500px;
+    .header {
+        font-size: 24px;
+        margin: 0;
+    }
+}
+
+.content {
+    display: flex; /* Используем flexbox */
+    flex-direction: column; /* Ставим элементы в колонку */
+    align-items: center; /* Центрируем содержимое по горизонтали */
+    justify-content: center; /* Центрируем содержимое по вертикали */
+}
+
+.container {
+    max-width: 300px;
+}
+.radioButtons {
+    display: flex;
+    gap: 15px;
+}
+.buttons {
+    display: flex;
+    justify-content: flex-end; /* Это выровняет кнопки справа */
+    gap: 10px;
+}

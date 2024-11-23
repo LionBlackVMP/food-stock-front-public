@@ -1,6 +1,6 @@
 import {FC, useRef, useState} from 'react';
 import {Gear, Ghost} from '@gravity-ui/icons';
-import {ToasterProvider} from '@gravity-ui/uikit';
+import {Container, ToasterProvider} from '@gravity-ui/uikit';
 
 import './Header.scss';
 
@@ -47,7 +47,9 @@ export const Header: FC<HeaderProps> = ({multipleTooltip = false, initialCompact
                     <ToasterProvider>
                         <div className="header"></div>
                         <main>
-                            <Outlet />
+                            <Container>
+                                <Outlet />
+                            </Container>
                         </main>
                     </ToasterProvider>
                 )}
