@@ -1,6 +1,6 @@
 import {FC, useRef, useState} from 'react';
 import {Gear, Ghost} from '@gravity-ui/icons';
-import {Container, ToasterProvider} from '@gravity-ui/uikit';
+import {Container} from '@gravity-ui/uikit';
 
 import './Header.scss';
 
@@ -44,14 +44,14 @@ export const Header: FC<HeaderProps> = ({multipleTooltip = false, initialCompact
                     href: '/',
                 }}
                 renderContent={() => (
-                    <ToasterProvider>
+                    <>
                         <div className="header"></div>
                         <main>
                             <Container>
                                 <Outlet />
                             </Container>
                         </main>
-                    </ToasterProvider>
+                    </>
                 )}
                 headerDecoration
                 onMenuItemsChanged={setMenuItems}

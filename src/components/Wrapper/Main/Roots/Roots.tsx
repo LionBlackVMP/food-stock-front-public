@@ -4,16 +4,36 @@ import {NotFound} from '../NotFound';
 import App from '../../../../App';
 import {Dashboard} from '../Dashboard';
 import {Unit} from '../Unit';
+
 import {UnitSettings} from '../Unit/UnitSettings';
 
+import {Login} from '../Auth/Login';
+import {Auth} from '../Auth';
+import {Region} from '../Auth/Region';
+
+const auth = {
+    path: '/auth',
+    element: <Auth />,
+    children: [
+        {
+            index: true, // Автоматически перенаправит на '/auth/region' если путь /auth пуст
+            element: <Region />,
+        },
+        {
+            path: 'login',
+            element: <Login />,
+        },
+    ],
+};
 const routes = [
     {
         path: '/',
         element: <App />,
         errorElement: <NotFound />,
         children: [
+            auth,
             {
-                path: '/',
+                path: '',
                 element: <Navigate to="/dashboard" />,
             },
             {
