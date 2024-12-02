@@ -39,24 +39,44 @@ export const Unit: FC = () => {
             </Row>
             <Row space="2">
                 <Col s="12" m="6" l="2">
-                    <Button width="max" view="outlined-action" size="xl">
+                    <Button
+                        width="max"
+                        view="outlined-action"
+                        size="xl"
+                        onClick={() => navigate('/unit/orderhelper')}
+                    >
                         Помощник заказа поставки
                     </Button>
                 </Col>
 
                 <Col s="12" m="6" l="2">
-                    <Button width="max" view="outlined-action" size="xl">
+                    <Button
+                        width="max"
+                        view="outlined-action"
+                        size="xl"
+                        onClick={() => navigate('/unit/neighborsearch')}
+                    >
                         Поиск у соседей
                     </Button>
                 </Col>
 
                 <Col s="12" m="6" l="2">
-                    <Button width="max" view="outlined-action" size="xl">
+                    <Button
+                        width="max"
+                        view="outlined-action"
+                        size="xl"
+                        onClick={() => navigate('/unit/recentarrivals')}
+                    >
                         Последние приходы
                     </Button>
                 </Col>
                 <Col s="12" m="6" l="2">
-                    <Button width="max" view="outlined-action" size="xl">
+                    <Button
+                        width="max"
+                        view="outlined-action"
+                        size="xl"
+                        onClick={() => navigate('/unit/stockoverview')}
+                    >
                         Складские остатки
                     </Button>
                 </Col>

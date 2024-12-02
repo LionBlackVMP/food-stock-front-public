@@ -1,6 +1,7 @@
 import {PayloadAction, createSlice} from '@reduxjs/toolkit';
 
 export interface RowData {
+    id?: boolean;
     name: string;
     time?: string;
 }

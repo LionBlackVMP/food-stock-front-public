@@ -22,7 +22,7 @@ export const Region: FC = () => {
                         <Col s="12">Выберите ваш регион</Col>
                         <Col s="12" />
                         <Col s="6" m="6">
-                            <Link to={'login'}>
+                            <Link to={'https://auth.dodois.com/'}>
                                 <Button view="outlined-action" width="max" size="xl">
                                     СНГ
                                 </Button>
@@ -30,7 +30,7 @@ export const Region: FC = () => {
                         </Col>
 
                         <Col s="6" m="6">
-                            <Link to={'login'}>
+                            <Link to={'https://auth.dodois.com/'}>
                                 <Button view="outlined-action" width="max" size="xl">
                                     Другие страны
                                 </Button>

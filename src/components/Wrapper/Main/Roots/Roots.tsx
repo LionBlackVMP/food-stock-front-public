@@ -10,6 +10,10 @@ import {UnitSettings} from '../Unit/UnitSettings';
 import {Login} from '../Auth/Login';
 import {Auth} from '../Auth';
 import {Region} from '../Auth/Region';
+import {OrderHelper} from '../Unit/OrderHelper';
+import {NeighborSearch} from '../Unit/NeighborSearch';
+import {StockOverview} from '../Unit/StockOverview';
+import {RecentArrivals} from '../Unit/RecentArrivals';
 
 const auth = {
     path: '/auth',
@@ -47,6 +51,22 @@ const routes = [
             {
                 path: '/unit/unitsettings',
                 element: <UnitSettings />,
+            },
+            {
+                path: '/unit/orderhelper',
+                element: <OrderHelper />,
+            },
+            {
+                path: '/unit/neighborsearch',
+                element: <NeighborSearch />,
+            },
+            {
+                path: '/unit/stockoverview',
+                element: <StockOverview />,
+            },
+            {
+                path: '/unit/recentarrivals',
+                element: <RecentArrivals />,
             },
         ],
     },
