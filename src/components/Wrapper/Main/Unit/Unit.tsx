@@ -94,22 +94,52 @@ export const Unit: FC = () => {
 
             <Row space="0">
                 <Col s="12" l="4">
-                    <div>Уведомления</div>
                     <Card style={style}>
+                        <Col
+                            style={{
+                                height: '40px',
+                                padding: '15px 0 5px',
+                                fontSize: '18px',
+                                fontWeight: 'bold',
+                                textAlign: 'center',
+                            }}
+                        >
+                            Уведомления
+                        </Col>
                         <UnitAlerts />
                     </Card>
                 </Col>
 
                 <Col s="12" l="4">
-                    <div>Продукты, которые скоро закончатся</div>
                     <Card style={style}>
+                        <Col
+                            style={{
+                                height: '40px',
+                                padding: '15px  5px 5px',
+                                fontSize: '18px',
+                                fontWeight: 'bold',
+                                textAlign: 'center',
+                            }}
+                        >
+                            Продукты, которые скоро закончатся
+                        </Col>
                         <NoStock title={''} description={''} />
                     </Card>
                 </Col>
 
                 <Col s="12" l="4">
-                    <div>Продукты в стопе(закончились)</div>
                     <Card style={style}>
+                        <Col
+                            style={{
+                                height: '40px',
+                                padding: '15px 0 5px',
+                                fontSize: '18px',
+                                fontWeight: 'bold',
+                                textAlign: 'center',
+                            }}
+                        >
+                            Продукты в стопе(закончились)
+                        </Col>
                         <NoStock title={''} description={''} />
                     </Card>
                 </Col>
