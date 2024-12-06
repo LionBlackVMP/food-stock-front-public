@@ -54,9 +54,9 @@ export const UnitContent: FC = () => {
         {title: 'Уведомления', content: <UnitAlerts />},
         {
             title: 'Продукты, которые скоро закончатся',
-            content: <Stock products={unit.close_products} />,
+            content: <Stock />,
         },
-        {title: 'Продукты в стопе(закончились)', content: <Stock products={unit.ended_products} />},
+        {title: 'Продукты в стопе(закончились)', content: <Stock />},
     ];
 
     return (
