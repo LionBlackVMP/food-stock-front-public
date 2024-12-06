@@ -2,22 +2,17 @@ name: CI
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [stage]
 
 jobs:
-  verify_files:
-    name: Verify Files
-    runs-on: ubuntu-latest
+   deploy:
+    runs-on: self-hosted
     steps:
-      - name: Checkout
+      - name: checkout repo
         uses: actions/checkout@v3
-      - name: Setup Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
-          cache: npm
-      - name: Install Packages
-        run: npm ci
-      - name: Lint and typecheck
-        run: npm run lint
+      - name: deploy
+        run: |
+          docker build --tag 'flowcontrol_front_1' .
+          docker kill ''flowcontrol_front_1' || true
+          docker run --name 'flowcontrol_front_1' -p 1337:1337 --detach 'flowcontrol_front_1'
+          
