@@ -1,0 +1,87 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "contact": {},
+    "title": "FlowControl",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/backend/api/v1/test": {
+      "get": {
+        "description": "Эндпоинт для теста",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/flowcontrol_internal_entity_models.JSONReadinessResponse"
+                }
+              }
+            },
+            "description": "GetTest"
+          }
+        },
+        "summary": "Эндпоинт для поиска регионов по полигону",
+        "tags": ["Test"]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "flowcontrol_internal_entity_models.JSONReadinessResponse": {
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "data": {
+            "$ref": "#/components/schemas/flowcontrol_internal_entity_models.Readiness"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/flowcontrol_internal_entity_models.ResponseError"
+            },
+            "type": "array"
+          },
+          "message": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "uuid": {
+            "type": "string"
+          }
+        },
+        "required": ["code", "data", "errors", "message", "total", "uuid"],
+        "type": "object"
+      },
+      "flowcontrol_internal_entity_models.Readiness": {
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": ["status"],
+        "type": "object"
+      },
+      "flowcontrol_internal_entity_models.ResponseError": {
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": ["field", "message"],
+        "type": "object"
+      }
+    }
+  },
+  "x-original-swagger-version": "2.0"
+}
