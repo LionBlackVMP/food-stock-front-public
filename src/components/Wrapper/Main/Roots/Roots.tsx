@@ -4,7 +4,6 @@ import {NotFound} from '../NotFound';
 import App from '../../../../App';
 import {Dashboard} from '../Dashboard';
 import {Unit} from '../Unit';
-
 import {UnitSettings} from '../Unit/UnitSettings';
 
 import {Login} from '../Auth/Login';
@@ -20,7 +19,7 @@ const auth = {
     element: <Auth />,
     children: [
         {
-            index: true, // Автоматически перенаправит на '/auth/region' если путь /auth пуст
+            index: true,
             element: <Region />,
         },
         {
@@ -29,12 +28,41 @@ const auth = {
         },
     ],
 };
+
+const unit = {
+    path: '/unit/:id',
+    element: <Unit />,
+    children: [
+        {
+            path: 'unitsettings',
+            element: <UnitSettings />,
+        },
+        {
+            path: 'orderhelper',
+            element: <OrderHelper />,
+        },
+        {
+            path: 'neighborsearch',
+            element: <NeighborSearch />,
+        },
+        {
+            path: 'stockoverview',
+            element: <StockOverview />,
+        },
+        {
+            path: 'recentarrivals',
+            element: <RecentArrivals />,
+        },
+    ],
+};
+
 const routes = [
     {
         path: '/',
         element: <App />,
         errorElement: <NotFound />,
         children: [
+            unit,
             auth,
             {
                 path: '',
@@ -43,30 +71,6 @@ const routes = [
             {
                 path: '/dashboard',
                 element: <Dashboard />,
-            },
-            {
-                path: '/unit',
-                element: <Unit />,
-            },
-            {
-                path: '/unit/unitsettings',
-                element: <UnitSettings />,
-            },
-            {
-                path: '/unit/orderhelper',
-                element: <OrderHelper />,
-            },
-            {
-                path: '/unit/neighborsearch',
-                element: <NeighborSearch />,
-            },
-            {
-                path: '/unit/stockoverview',
-                element: <StockOverview />,
-            },
-            {
-                path: '/unit/recentarrivals',
-                element: <RecentArrivals />,
             },
         ],
     },

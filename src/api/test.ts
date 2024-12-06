@@ -13,7 +13,6 @@ export const fetchTest = async () => {
             format: 'json', // Формат ответа
             secure: false, // Если не требуется авторизация
         });
-
         console.log('Ответ от сервера:', response.data);
     } catch (error) {
         console.error('Ошибка при выполнении запроса:', error);

@@ -1,8 +1,11 @@
 import {configureStore} from '@reduxjs/toolkit';
-import unitSettingsReducer from './slices/unitSettingsSlice';
-import wrapperReducer from './slices/wrapperSlice';
+import unitSettings from './slices/unitSettingsSlice';
+import wrapper from './slices/wrapperSlice';
+import units from './slices/dashboardSlice';
+import unit from './slices/unitSlice';
+
 export const store = configureStore({
-    reducer: {unitSettings: unitSettingsReducer, wrapper: wrapperReducer},
+    reducer: {unitSettings, wrapper, units, unit},
 });
 
 export type RootState = ReturnType<typeof store.getState>;
