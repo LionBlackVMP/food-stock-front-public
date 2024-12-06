@@ -13,4 +13,5 @@ jobs:
       - name: deploy
         run: |
           (docker kill 'flowcontrol_front_1' || true) | docker build --tag 'flowcontrol_front_1' .
+          docker rm flowcontrol_front_1
           docker run --name 'flowcontrol_front_1' -p 1337:1337 --detach 'flowcontrol_front_1'
