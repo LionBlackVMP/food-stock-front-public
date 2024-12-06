@@ -80,6 +80,17 @@ export const UnitSettings: FC = () => {
     const filteredData = filterData(searchQuery);
     // когда успешно сохраняем имзенения, карточка меняет свою тему на theme="success"
 
+    const checkboxes = [
+        {value: 'daily', content: 'Ежедневные', checked: isDaily, onChange: handleDailyChange},
+        {value: 'weekly', content: 'Еженедельные', checked: isWeekly, onChange: handleWeeklyChange},
+        {
+            value: 'monthly',
+            content: 'Ежемесячные',
+            checked: isMonthly,
+            onChange: handleMonthlyChange,
+        },
+    ];
+
     return (
         <>
             <Row style={styleRow} space="2">
@@ -137,37 +148,17 @@ export const UnitSettings: FC = () => {
                             <Col s="12" m="12" l="12">
                                 <div>Какие ревизии проводятся в пиццерии: </div>
                             </Col>
-                            <Col s="12" m="12" l="12">
-                                <Checkbox
-                                    // className={styles.radioButtons}
-                                    value="daily"
-                                    content="Ежедневные"
-                                    size="l"
-                                    checked={isDaily}
-                                    onChange={handleDailyChange}
-                                />
-                            </Col>
-
-                            <Col s="12" m="12" l="12">
-                                <Checkbox
-                                    // className={styles.radioButtons}
-                                    value="weekly"
-                                    content="Еженедельные"
-                                    size="l"
-                                    checked={isWeekly}
-                                    onChange={handleWeeklyChange}
-                                />
-                            </Col>
-                            <Col s="12" m="12" l="12">
-                                <Checkbox
-                                    // className={styles.radioButtons}
-                                    value="monthly"
-                                    content="Ежемесячные"
-                                    size="l"
-                                    checked={isMonthly}
-                                    onChange={handleMonthlyChange}
-                                />
-                            </Col>
+                            {checkboxes.map(({value, content, checked, onChange}) => (
+                                <Col s="12" m="12" l="12" key={value}>
+                                    <Checkbox
+                                        value={value}
+                                        content={content}
+                                        size="l"
+                                        checked={checked}
+                                        onChange={onChange}
+                                    />
+                                </Col>
+                            ))}
                         </Row>
                         <Row style={styleRow} space="2">
                             <Col s="12" m="10" l="8">
