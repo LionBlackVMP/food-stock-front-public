@@ -13,7 +13,7 @@ import {OrderHelper} from '../Unit/OrderHelper';
 import {NeighborSearch} from '../Unit/NeighborSearch';
 import {StockOverview} from '../Unit/StockOverview';
 import {RecentArrivals} from '../Unit/RecentArrivals';
-
+import {ProtectedRoute} from '../../../ProtectedRoute';
 const auth = {
     path: '/auth',
     element: <Auth />,
@@ -31,7 +31,7 @@ const auth = {
 
 const unit = {
     path: '/unit/:id',
-    element: <Unit />,
+    element: <ProtectedRoute element={<Unit />} />,
     children: [
         {
             path: 'unitsettings',
@@ -70,7 +70,7 @@ const routes = [
             },
             {
                 path: '/dashboard',
-                element: <Dashboard />,
+                element: <ProtectedRoute element={<Dashboard />} />,
             },
         ],
     },

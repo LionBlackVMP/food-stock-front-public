@@ -1,12 +1,13 @@
-import {FC} from 'react';
+import {FC, useEffect} from 'react';
 import {Card, Col, Row} from '@gravity-ui/uikit';
 import {CardInfo} from './CardInfo';
 import {Link} from 'react-router-dom';
 import {useSelector} from 'react-redux';
 import {RootState} from '@/redux/store';
+import {fetchUnits} from '@/redux/slices/dashboardSlice';
+import {useAppDispatch} from '@/hooks/useApi';
 
 const style = {
-    // minWidth: '300px',
     height: '120px',
     display: 'flex',
     alignItems: 'center',
@@ -23,11 +24,22 @@ const getTheme = (count: number) => {
     if (count === 0) return 'success';
     if (count > 0 && count <= 10) return 'warning';
     if (count > 10) return 'danger';
-
     return;
 };
+
 export const Dashboard: FC = () => {
-    const data = useSelector((state: RootState) => state.units.initialData);
+    const dispatch = useAppDispatch();
+    const {data, loading, error} = useSelector((state: RootState) => state.units);
+
+    useEffect(() => {
+        // Загружаем данные, только если их нет
+        if (data.length === 0) {
+            dispatch(fetchUnits());
+        }
+    }, [dispatch, data.length]);
+
+    if (loading) return <div>Loading...</div>;
+    if (error) return <div>Error: {error}</div>;
 
     return (
         <div>

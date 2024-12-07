@@ -1,4 +1,5 @@
-import {createSlice} from '@reduxjs/toolkit';
+import {createAsyncThunk, createSlice} from '@reduxjs/toolkit';
+import {getUnits} from '@/api/units';
 
 interface Units {
     id: string;
@@ -6,46 +7,43 @@ interface Units {
     stops_count: string;
 }
 
-const units: Units[] = [
-    {
-        id: '1',
-        name: 'Подразделение 1',
-        stops_count: '10',
-    },
-    {
-        id: '2',
-        name: 'Подразделение 2',
-        stops_count: '15',
-    },
-    {
-        id: '3',
-        name: 'Подразделение 3',
-        stops_count: '8',
-    },
-    {
-        id: '4',
-        name: 'Подразделение 4',
-        stops_count: '20',
-    },
-    {
-        id: '5',
-        name: 'Подразделение 5',
-        stops_count: '0',
-    },
-];
+// Thunk для получения данных из API
+export const fetchUnits = createAsyncThunk('units/fetchUnits', async () => {
+    const response = await getUnits();
+    return response.data;
+});
 
 interface UnitsState {
-    initialData: Units[];
+    data: Units[]; // Данные из API
+    loading: boolean; // Статус загрузки
+    error: string | null; // Сообщение об ошибке
 }
 
 const initialState: UnitsState = {
-    initialData: units,
+    data: [], // Пустой массив до загрузки
+    loading: false,
+    error: null,
 };
 
-export const unitSlice = createSlice({
+const unitsSlice = createSlice({
     name: 'units',
     initialState,
     reducers: {},
+    extraReducers: (builder) => {
+        builder
+            .addCase(fetchUnits.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(fetchUnits.fulfilled, (state, action) => {
+                state.loading = false;
+                state.data = action.payload; // Обновляем данные
+            })
+            .addCase(fetchUnits.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.error.message || 'Ошибка загрузки данных';
+            });
+    },
 });
 
-export default unitSlice.reducer;
+export default unitsSlice.reducer;
