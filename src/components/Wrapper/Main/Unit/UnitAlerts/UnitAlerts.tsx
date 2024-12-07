@@ -1,33 +1,24 @@
-import {Alert} from '@gravity-ui/uikit';
 import {FC} from 'react';
+import {Alert} from '@gravity-ui/uikit';
+import {AlertType} from '../../../../../redux/slices/unitSlice';
 
-export const UnitAlerts: FC = () => {
+export const UnitAlerts: FC<{alerts: AlertType[]}> = ({alerts}) => {
     const style = {
         margin: '10px',
     };
+
     return (
         <>
-            <Alert
-                layout="horizontal"
-                title="Horizontal"
-                theme="danger"
-                message="Horizontal direction"
-                style={style}
-            />
-            <Alert
-                layout="horizontal"
-                title="Horizontal"
-                theme="warning"
-                message="Horizontal direction"
-                style={style}
-            />
-            <Alert
-                layout="horizontal"
-                title="Horizontal"
-                theme="info"
-                message="Horizontal direction"
-                style={style}
-            />
+            {alerts.map((el, index) => (
+                <Alert
+                    key={index}
+                    layout="horizontal"
+                    title={el.header}
+                    theme="danger" // Вы можете добавить логику для определения темы
+                    message={el.text}
+                    style={style}
+                />
+            ))}
         </>
     );
 };

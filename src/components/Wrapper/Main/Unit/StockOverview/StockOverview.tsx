@@ -1,8 +1,6 @@
 import {Button, Card, Col, Row, Table, TextInput, withTableSorting} from '@gravity-ui/uikit';
 import {FC, useState} from 'react';
-// import {useDispatch, useSelector} from 'react-redux';
-// import {AppDispatch, RootState} from '../../../../../redux/store';
-import {useNavigate} from 'react-router-dom';
+import {useNavigate, useParams} from 'react-router-dom';
 
 import styles from './StockOverview.module.scss';
 const MyTable = withTableSorting(Table);
@@ -27,13 +25,8 @@ const data = [
 
 export const StockOverview: FC = () => {
     const navigate = useNavigate();
-    // const dispatch = useDispatch<AppDispatch>();
-    // const data = useSelector((state: RootState) => state.unitSettings.initialData);
+    const {id} = useParams();
     const [searchQuery, setSearchQuery] = useState('');
-
-    const container = {
-        padding: '100px 0',
-    };
     const card = {
         minHeight: '400px',
         margin: '20px 0px',
@@ -55,7 +48,7 @@ export const StockOverview: FC = () => {
     const filteredData = filterData(searchQuery);
     return (
         <>
-            <Row style={container} space="2">
+            <Row space="2">
                 <Col />
                 <Col s="11" l="11">
                     <Card style={card}>
@@ -68,7 +61,7 @@ export const StockOverview: FC = () => {
                                     width="max"
                                     view="outlined-action"
                                     size="xl"
-                                    onClick={() => navigate('/unit')}
+                                    onClick={() => navigate(`/unit/${id}`)}
                                 >
                                     Вернуться обратно
                                 </Button>

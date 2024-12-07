@@ -4,10 +4,9 @@ body {
 
 .aside-header-showcase {
     .header {
-        // display: flex;
-        height: 55px;
-        // flex-direction: column;
-        // align-items: center;
+        display: flex;
+        align-items: center;
+        height: 60px;
     }
     .content {
         padding: 40px;
@@ -101,4 +100,8 @@ body {
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.3px;
+}
+
+.container {
+    padding: 100px 0;
 }

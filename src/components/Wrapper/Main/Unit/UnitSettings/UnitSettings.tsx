@@ -77,6 +77,7 @@ export const UnitSettings: FC = () => {
         margin: '20px 0px',
         padding: '20px',
     };
+
     const filteredData = filterData(searchQuery);
     // когда успешно сохраняем имзенения, карточка меняет свою тему на theme="success"
 

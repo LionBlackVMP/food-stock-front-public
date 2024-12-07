@@ -6,6 +6,7 @@ import './Header.scss';
 
 import {AsideHeader, MenuItem} from '@gravity-ui/navigation';
 import {Outlet} from 'react-router-dom';
+import {HeaderContent} from './HeaderContent';
 
 enum Panel {
     Components = 'components',
@@ -45,8 +46,10 @@ export const Header: FC<HeaderProps> = ({multipleTooltip = false, initialCompact
                 }}
                 renderContent={() => (
                     <>
-                        <div className="header"></div>
-                        <main>
+                        <header className="header">
+                            <HeaderContent />
+                        </header>
+                        <main className="container">
                             <Container>
                                 <Outlet />
                             </Container>

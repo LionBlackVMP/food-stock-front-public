@@ -145,49 +145,6 @@ export const FormElement: FC<FormProps> = ({rowIndex, onClose}) => {
                         <FormSchedule onClose={closeScheduleModal} />
                     </Modal>
                 )}
-                {/* <Modal open={!isRegular} onClose={closeScheduleModal}>
-                    <FormSchedule open={!isRegular} onClose={closeScheduleModal} />
-                    <div className={styles.select}>
-                        <Row style={styleRow} space="2">
-                            <Col s="12" m="12" l="12" className={styles.select}>
-                                <p>Настройка расписания</p>
-                            </Col>
-                            <Col s="12" m="12" l="12" className={styles.select}></Col>
-                            <Col s="12" m="10" l="8" className={styles.select}>
-                                <TextInput
-                                    size="l"
-                                    // className={styles.tel}
-                                    label="Контакт пиццерии:"
-                                    hasClear
-                                    placeholder="(+7) 921 123 32 52"
-                                    type="text"
-                                />
-                            </Col>
-                            <Col s="12" m="12" l="12" className={styles.select}>
-                                <div className={styles.buttons}>
-                                    <div>
-                                        <Button
-                                            onClick={handleSubmit}
-                                            view="outlined-success"
-                                            size="xl"
-                                        >
-                                            Сохранить
-                                        </Button>
-                                    </div>
-                                    <div>
-                                        <Button
-                                            onClick={closeScheduleModal}
-                                            view="outlined-danger"
-                                            size="xl"
-                                        >
-                                            Закрыть
-                                        </Button>
-                                    </div>
-                                </div>
-                            </Col>
-                        </Row>
-                    </div>
-                </Modal> */}
             </Row>
         </div>
     );

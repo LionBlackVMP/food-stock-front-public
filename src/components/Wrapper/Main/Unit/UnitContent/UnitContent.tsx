@@ -4,7 +4,7 @@ import {UnitAlerts} from '../UnitAlerts';
 import {Stock} from '../Stock';
 import {useNavigate, useParams} from 'react-router-dom';
 import {useSelector} from 'react-redux';
-import {RootState} from '@/redux/store'; // Импорт корневого состояния
+import {RootState} from '@/redux/store';
 
 interface ButtonData {
     label: string;
@@ -40,23 +40,18 @@ const titleStyle = {
 
 export const UnitContent: FC = () => {
     const navigate = useNavigate();
-    const {id} = useParams(); // Получаем id из URL
-
-    // Получаем данные о подразделении из Redux по id
+    const {id} = useParams();
     const unit = useSelector((state: RootState) => state.unit.initialData);
-
-    // Если данные о подразделении не найдены, отображаем сообщение
-    if (!unit) {
-        return <div>Подразделение не найдено</div>;
-    }
-
     const cardData = [
-        {title: 'Уведомления', content: <UnitAlerts />},
+        {title: 'Уведомления', content: <UnitAlerts alerts={unit.alerts} />},
         {
             title: 'Продукты, которые скоро закончатся',
-            content: <Stock />,
+            content: <Stock products={unit.close_products} isEnded={false} />,
         },
-        {title: 'Продукты в стопе(закончились)', content: <Stock />},
+        {
+            title: 'Продукты в стопе(закончились)',
+            content: <Stock products={unit.ended_products} isEnded={true} />,
+        },
     ];
 
     return (

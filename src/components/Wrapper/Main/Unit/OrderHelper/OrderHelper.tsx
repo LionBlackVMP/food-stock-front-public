@@ -2,6 +2,7 @@ import {
     Button,
     Card,
     Col,
+    Modal,
     Row,
     Table,
     TextInput,
@@ -9,11 +10,10 @@ import {
     withTableSorting,
 } from '@gravity-ui/uikit';
 import {FC, useState} from 'react';
-// import {useDispatch, useSelector} from 'react-redux';
-// import {AppDispatch, RootState} from '../../../../../redux/store';
-import {useNavigate} from 'react-router-dom';
+import {useNavigate, useParams} from 'react-router-dom';
 
 import styles from './OrderHelper.module.scss';
+
 const MyTable = withTableSorting(withTableSelection(Table));
 
 const columns = [
@@ -29,15 +29,11 @@ const data = [
 ];
 export const OrderHelper: FC = () => {
     const navigate = useNavigate();
-    // const dispatch = useDispatch<AppDispatch>();
-    // const data = useSelector((state: RootState) => state.unitSettings.initialData);
+    const {id} = useParams();
     const [selectedRow, setSelectedRow] = useState<string[]>([]);
     const [scheduleData, setScheduleData] = useState(data);
     const [searchQuery, setSearchQuery] = useState('');
-
-    const container = {
-        padding: '100px 0',
-    };
+    const [open, setOpen] = useState(false);
     const card = {
         minHeight: '400px',
         margin: '20px 0px',
@@ -46,7 +42,6 @@ export const OrderHelper: FC = () => {
     const navigates = {
         padding: '20px 0 30px',
     };
-
     const text: React.CSSProperties = {
         textAlign: 'center',
     };
@@ -58,12 +53,22 @@ export const OrderHelper: FC = () => {
 
     const filteredData = filterData(searchQuery);
 
+    const handleCloseModal = () => {
+        setOpen(false);
+    };
+
     return (
         <>
-            <Row style={container} space="2">
+            <Row space="2">
                 <Col />
                 <Col s="11" m="10" l="8" xl="7" xxl="6" xxxl="5">
                     <Card style={card}>
+                        <Row space="5">
+                            <Col style={text} s="12">
+                                <h2>Помощник заказа поставки</h2>
+                            </Col>
+                        </Row>
+
                         <Row style={navigates} space="5">
                             <Col style={text} s="7">
                                 На этой странице вы можете отметить необходимые вам продукты для
@@ -74,7 +79,7 @@ export const OrderHelper: FC = () => {
                                     width="max"
                                     view="outlined-action"
                                     size="xl"
-                                    onClick={() => navigate('/unit')}
+                                    onClick={() => navigate(`/unit/${id}`)}
                                 >
                                     Вернуться обратно
                                 </Button>
@@ -96,7 +101,6 @@ export const OrderHelper: FC = () => {
                                 <MyTable
                                     data={filteredData}
                                     columns={columns}
-                                    // className={styles.child}
                                     onSelectionChange={(ids: string[]) => {
                                         setSelectedRow(ids);
                                         setScheduleData((prev) =>
@@ -108,6 +112,70 @@ export const OrderHelper: FC = () => {
                                     }}
                                     selectedIds={selectedRow}
                                 />
+
+                                <Row space="5">
+                                    <Col s="7" />
+                                    <Col s="5" m="4" l="4" xxxl="3">
+                                        <Button
+                                            width="max"
+                                            view="outlined-success"
+                                            size="xl"
+                                            onClick={() => setOpen(true)}
+                                        >
+                                            Учесть все
+                                        </Button>
+                                    </Col>
+                                </Row>
+                                {open && (
+                                    <Modal open={open} onClose={handleCloseModal}>
+                                        <Card
+                                            style={{
+                                                minHeight: '220px',
+                                                maxWidth: '500px',
+                                                margin: '20px 0px',
+                                                padding: '30px 20px',
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                justifyContent: 'space-between',
+                                            }}
+                                        >
+                                            <Row space="5">
+                                                <Col style={text} s="12">
+                                                    Вы действительно учли все необходимые вам
+                                                    продукты?
+                                                </Col>
+
+                                                <Col style={text} s="12">
+                                                    После подтверждения эти продукты будут удалены
+                                                    из списка
+                                                </Col>
+                                            </Row>
+                                            <Row space="5" style={{marginTop: 'auto'}}>
+                                                <Col s="5" m="4">
+                                                    <Button
+                                                        width="max"
+                                                        view="outlined-success"
+                                                        size="xl"
+                                                        onClick={() => setOpen(true)}
+                                                    >
+                                                        Да
+                                                    </Button>
+                                                </Col>
+                                                <Col s="2" m="4" />
+                                                <Col s="5" m="4">
+                                                    <Button
+                                                        width="max"
+                                                        view="outlined-danger"
+                                                        size="xl"
+                                                        onClick={() => handleCloseModal()}
+                                                    >
+                                                        Нет
+                                                    </Button>
+                                                </Col>
+                                            </Row>
+                                        </Card>
+                                    </Modal>
+                                )}
                             </Card>
                         </Col>
                     </Card>
