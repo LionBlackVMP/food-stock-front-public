@@ -7,7 +7,6 @@ interface Units {
     stops_count: string;
 }
 
-// Thunk для получения данных из API
 export const fetchUnits = createAsyncThunk('units/fetchUnits', async () => {
     const response = await getUnits();
     return response.data;

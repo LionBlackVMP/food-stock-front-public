@@ -55,11 +55,7 @@ export const OrderHelper: FC = () => {
 
     const handleDelete = () => {
         const idsToDelete = selectedRow.map(Number);
-
-        // Вызываем экшен удаления
         dispatch(deleteRows(idsToDelete));
-
-        // Закрываем модальное окно
         setOpen(false);
     };
 

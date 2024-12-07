@@ -1,4 +1,5 @@
-import {createSlice} from '@reduxjs/toolkit';
+import {createAsyncThunk, createSlice} from '@reduxjs/toolkit';
+import {getUnitContent} from '@/api/units';
 
 export interface AlertType {
     header: string;
@@ -15,42 +16,139 @@ export interface EndedProduct {
     end_time: string;
     name: string;
 }
+
+// Thunk для получения данных из API
+export const fetchUnitContent = createAsyncThunk('units/fetchUnitContent', async (id: string) => {
+    const response = await getUnitContent(id); // передаем id в запрос
+    return response.data;
+});
+
+interface PaginationState {
+    page: number;
+    pageSize: number;
+}
+
 interface Unit {
     alerts: AlertType[];
     close_products: CloseProduct[];
     ended_products: EndedProduct[];
 }
 
-//todo настроить типы к цветам алертов
-const unit: Unit = {
-    alerts: [
-        {header: 'Внимание', text: 'Некоторые продукты заканчиваются скоро', type: 1},
-        {header: 'Внимание', text: 'Некоторые продукты уже закончились', type: 2},
-        {header: 'Внимание', text: 'Скоро ожидается поставка бургеров', type: 3},
-    ],
-    close_products: [
-        {days_before_end: 5, name: 'Продукт A'},
-        {days_before_end: 3, name: 'Продукт B'},
-        {days_before_end: 3, name: 'Продукт B'},
-    ],
-    ended_products: [
-        {end_time: '2024-12-01', name: 'Продукт X'},
-        {end_time: '2024-11-20', name: 'Продукт Y'},
-    ],
-};
-
 interface UnitState {
-    initialData: Unit;
+    unit: Unit;
+    loading: boolean;
+    error: string | null;
+    alertsPagination: PaginationState;
+    closePagination: PaginationState;
+    endedPagination: PaginationState;
+    filteredAlerts: AlertType[];
+    filteredCloseProducts: CloseProduct[];
+    filteredEndedProducts: EndedProduct[];
 }
 
+// Начальное состояние
 const initialState: UnitState = {
-    initialData: unit,
+    unit: {
+        alerts: [],
+        close_products: [],
+        ended_products: [],
+    },
+    loading: false,
+    error: null,
+    alertsPagination: {
+        page: 1,
+        pageSize: 7,
+    },
+    closePagination: {
+        page: 1,
+        pageSize: 7,
+    },
+    endedPagination: {
+        page: 1,
+        pageSize: 7,
+    },
+    filteredAlerts: [],
+    filteredCloseProducts: [],
+    filteredEndedProducts: [],
 };
 
 export const unitSlice = createSlice({
     name: 'unit',
     initialState,
-    reducers: {},
+    reducers: {
+        setAlertsPagination: (state, action) => {
+            state.alertsPagination = action.payload;
+        },
+        setClosePagination: (state, action) => {
+            state.closePagination = action.payload;
+        },
+        setEndedPagination: (state, action) => {
+            state.endedPagination = action.payload;
+        },
+        setFilteredAlerts: (state) => {
+            const {page, pageSize} = state.alertsPagination;
+            const indexOfLastProduct = page * pageSize;
+            const indexOfFirstProduct = indexOfLastProduct - pageSize;
+
+            state.filteredAlerts = state.unit.alerts.slice(indexOfFirstProduct, indexOfLastProduct);
+        },
+        setFilteredCloseProducts: (state) => {
+            const {page, pageSize} = state.closePagination;
+            const indexOfLastProduct = page * pageSize;
+            const indexOfFirstProduct = indexOfLastProduct - pageSize;
+
+            state.filteredCloseProducts = state.unit.close_products.slice(
+                indexOfFirstProduct,
+                indexOfLastProduct,
+            );
+        },
+        setFilteredEndedProducts: (state) => {
+            const {page, pageSize} = state.endedPagination;
+            const indexOfLastProduct = page * pageSize;
+            const indexOfFirstProduct = indexOfLastProduct - pageSize;
+
+            state.filteredEndedProducts = state.unit.ended_products.slice(
+                indexOfFirstProduct,
+                indexOfLastProduct,
+            );
+        },
+    },
+    extraReducers: (builder) => {
+        builder
+            .addCase(fetchUnitContent.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(fetchUnitContent.fulfilled, (state, action) => {
+                state.loading = false;
+                state.unit = action.payload;
+                state.filteredAlerts = action.payload.alerts.slice(
+                    0,
+                    state.alertsPagination.pageSize,
+                );
+                state.filteredCloseProducts = action.payload.close_products.slice(
+                    0,
+                    state.closePagination.pageSize,
+                );
+                state.filteredEndedProducts = action.payload.ended_products.slice(
+                    0,
+                    state.endedPagination.pageSize,
+                );
+            })
+            .addCase(fetchUnitContent.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.error.message || 'Ошибка загрузки данных';
+            });
+    },
 });
+
+export const {
+    setAlertsPagination,
+    setClosePagination,
+    setEndedPagination,
+    setFilteredAlerts,
+    setFilteredCloseProducts,
+    setFilteredEndedProducts,
+} = unitSlice.actions;
 
 export default unitSlice.reducer;

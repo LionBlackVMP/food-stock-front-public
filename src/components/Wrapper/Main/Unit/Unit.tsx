@@ -4,7 +4,6 @@ import {UnitContent} from './UnitContent';
 
 export const Unit: FC = () => {
     const location = useLocation();
-
     const isUnitPage = location.pathname === `/unit/${location.pathname.split('/')[2]}`;
 
     return <div>{isUnitPage ? <UnitContent /> : <Outlet />}</div>;

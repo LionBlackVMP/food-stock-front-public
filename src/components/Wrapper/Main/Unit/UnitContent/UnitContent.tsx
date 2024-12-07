@@ -1,10 +1,20 @@
-import {FC} from 'react';
-import {Button, Card, Col, Row} from '@gravity-ui/uikit';
+import {FC, useEffect} from 'react';
+import {Button, Card, Col, Pagination, Row} from '@gravity-ui/uikit';
 import {UnitAlerts} from '../UnitAlerts';
 import {Stock} from '../Stock';
 import {useNavigate, useParams} from 'react-router-dom';
 import {useSelector} from 'react-redux';
 import {RootState} from '@/redux/store';
+import {useAppDispatch} from '@/hooks/hooks';
+import {
+    fetchUnitContent,
+    setAlertsPagination,
+    setClosePagination,
+    setEndedPagination,
+    setFilteredAlerts,
+    setFilteredCloseProducts,
+    setFilteredEndedProducts,
+} from '@/redux/slices/unitSlice';
 
 interface ButtonData {
     label: string;
@@ -20,9 +30,12 @@ const buttonsData: ButtonData[] = [
     {label: 'Калькулятор ВЗ', route: ''},
 ];
 
-const style = {
-    minHeight: '800px',
+const style: React.CSSProperties = {
+    height: '900px',
     margin: '20px 0px',
+    display: 'flex',
+    flexDirection: 'column',
+    alignSelf: 'flex-start',
 };
 
 const styleRow = {
@@ -35,22 +48,116 @@ const titleStyle = {
     padding: '15px 0 5px',
     fontSize: '18px',
     fontWeight: 'bold',
+    flexGrow: '0',
     textAlign: 'center' as const,
 };
 
 export const UnitContent: FC = () => {
     const navigate = useNavigate();
     const {id} = useParams();
-    const unit = useSelector((state: RootState) => state.unit.initialData);
+    const dispatch = useAppDispatch();
+    const {
+        unit,
+        alertsPagination,
+        closePagination,
+        endedPagination,
+        filteredAlerts,
+        filteredCloseProducts,
+        filteredEndedProducts,
+    } = useSelector((state: RootState) => state.unit);
+
+    useEffect(() => {
+        if (id) dispatch(fetchUnitContent(id));
+    }, [dispatch]);
+
+    useEffect(() => {
+        dispatch(setFilteredAlerts());
+        dispatch(setFilteredCloseProducts());
+        dispatch(setFilteredEndedProducts());
+    }, [alertsPagination, closePagination, endedPagination, unit]);
+
+    const handlePaginationUpdate = (
+        type: 'alerts' | 'close' | 'ended',
+        page: number,
+        pageSize: number,
+    ) => {
+        if (type === 'alerts') {
+            dispatch(setAlertsPagination({page, pageSize}));
+            dispatch(setFilteredAlerts());
+        } else if (type === 'close') {
+            dispatch(setClosePagination({page, pageSize}));
+            dispatch(setFilteredCloseProducts());
+        } else if (type === 'ended') {
+            dispatch(setEndedPagination({page, pageSize}));
+            dispatch(setFilteredEndedProducts());
+        }
+    };
+
+    const renderPagination = (
+        type: 'alerts' | 'close' | 'ended',
+        page: number,
+        pageSize: number,
+        total: number | undefined,
+    ) => (
+        <div
+            style={{
+                marginTop: 'auto',
+                display: 'flex',
+                justifyContent: 'center',
+            }}
+        >
+            <Pagination
+                page={page}
+                pageSize={pageSize}
+                total={total}
+                onUpdate={(page, pageSize) => handlePaginationUpdate(type, page, pageSize)}
+                size="l"
+            />
+        </div>
+    );
+
     const cardData = [
-        {title: 'Уведомления', content: <UnitAlerts alerts={unit.alerts} />},
+        {
+            title: 'Уведомления',
+            content: (
+                <>
+                    <UnitAlerts alerts={filteredAlerts} />
+                    {renderPagination(
+                        'alerts',
+                        alertsPagination.page,
+                        alertsPagination.pageSize,
+                        unit?.alerts.length,
+                    )}
+                </>
+            ),
+        },
         {
             title: 'Продукты, которые скоро закончатся',
-            content: <Stock products={unit.close_products} isEnded={false} />,
+            content: (
+                <>
+                    <Stock products={filteredCloseProducts} isEnded={false} />
+                    {renderPagination(
+                        'close',
+                        closePagination.page,
+                        closePagination.pageSize,
+                        unit?.close_products.length,
+                    )}
+                </>
+            ),
         },
         {
             title: 'Продукты в стопе(закончились)',
-            content: <Stock products={unit.ended_products} isEnded={true} />,
+            content: (
+                <>
+                    <Stock products={filteredEndedProducts} isEnded={true} />
+                    {renderPagination(
+                        'ended',
+                        endedPagination.page,
+                        endedPagination.pageSize,
+                        unit?.ended_products.length,
+                    )}
+                </>
+            ),
         },
     ];
 
@@ -75,7 +182,7 @@ export const UnitContent: FC = () => {
                             width="max"
                             view="outlined-action"
                             size="xl"
-                            onClick={() => navigate(`/unit/${id}${route}`)} // динамический путь
+                            onClick={() => navigate(`/unit/${id}${route}`)}
                         >
                             {label}
                         </Button>

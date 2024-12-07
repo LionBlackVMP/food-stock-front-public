@@ -4,7 +4,6 @@ import {BACKEND_URL} from '../../consts';
 import {store} from '@/redux/store';
 import {setLoginStatus} from '@/redux/slices/authSlice';
 
-// Создаем axios клиент с базовым URL
 const axiosInstance = axios.create({
     baseURL: BACKEND_URL,
     headers: {
@@ -12,7 +11,6 @@ const axiosInstance = axios.create({
     },
 });
 
-// Добавление перехватчика запроса
 axiosInstance.interceptors.request.use(
     (config) => {
         return config;
@@ -22,7 +20,6 @@ axiosInstance.interceptors.request.use(
     },
 );
 
-// Добавление перехватчика ответа
 axiosInstance.interceptors.response.use(
     (response) => {
         store.dispatch(setLoginStatus(true));

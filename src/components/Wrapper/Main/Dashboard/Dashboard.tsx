@@ -5,7 +5,7 @@ import {Link} from 'react-router-dom';
 import {useSelector} from 'react-redux';
 import {RootState} from '@/redux/store';
 import {fetchUnits} from '@/redux/slices/dashboardSlice';
-import {useAppDispatch} from '@/hooks/useApi';
+import {useAppDispatch} from '@/hooks/hooks';
 
 const style = {
     height: '120px',
