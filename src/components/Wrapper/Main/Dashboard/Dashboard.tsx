@@ -30,7 +30,7 @@ const getTheme = (count: number) => {
 export const Dashboard: FC = () => {
     const dispatch = useAppDispatch();
     const {data, loading, error} = useSelector((state: RootState) => state.units);
-
+    console.log(data);
     useEffect(() => {
         // Загружаем данные, только если их нет
         if (data.length === 0) {
