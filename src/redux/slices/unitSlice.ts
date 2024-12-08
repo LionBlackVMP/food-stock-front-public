@@ -17,9 +17,8 @@ export interface EndedProduct {
     name: string;
 }
 
-// Thunk для получения данных из API
-export const fetchUnitContent = createAsyncThunk('units/fetchUnitContent', async (id: string) => {
-    const response = await getUnitContent(id); // передаем id в запрос
+export const fetchUnitContent = createAsyncThunk('unit/fetchUnitContent', async (id: string) => {
+    const response = await getUnitContent(id);
     return response.data;
 });
 

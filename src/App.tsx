@@ -1,15 +1,14 @@
 import {useEffect, useState} from 'react';
 import {Wrapper} from './components/Wrapper';
 import {Header} from './components/Wrapper/Header/Header';
-import {getUnits} from './api/units';
+import {getAuth} from './api/auth';
 
 const App = () => {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         const getAuthRes = async () => {
-            // await getAuth();
-            await getUnits();
+            await getAuth();
             setIsLoading(false);
         };
         getAuthRes();

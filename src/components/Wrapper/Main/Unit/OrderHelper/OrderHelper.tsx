@@ -1,82 +1,118 @@
+import React, {FC, useEffect, useMemo, useState} from 'react';
+import {useNavigate, useParams} from 'react-router-dom';
+import {useSelector} from 'react-redux';
+import {setCloseProducts, setEndedProducts, useAppDispatch} from '@/hooks/hooks';
+import {
+    OrderHelperData,
+    deleteSelectedRows,
+    fetchOrderHelper,
+    setPagination,
+    setSearchQuery,
+    setSelectedRows,
+} from '@/redux/slices/orderHelperSlice';
 import {
     Button,
     Card,
     Col,
     Modal,
+    Pagination,
     Row,
     Table,
     TextInput,
     withTableSelection,
     withTableSorting,
 } from '@gravity-ui/uikit';
-import {FC, useState} from 'react';
-import {useNavigate, useParams} from 'react-router-dom';
-import {useDispatch, useSelector} from 'react-redux';
-
 import styles from './OrderHelper.module.scss';
 import {RootState} from '@/redux/store';
-import {deleteRows} from '../../../../../redux/slices/orderHelperSlice';
 
 const MyTable = withTableSorting(withTableSelection(Table));
 
 const columns = [
     {id: 'supplier_name', name: 'Имя поставщика', meta: {defaultSortOrder: 'desc', sort: true}},
-    {id: 'stock_name', name: 'Название склада'},
-    {id: 'end_date', name: 'Когда закончится'},
+    {id: 'stock_name', name: 'Название Продукта'},
+    {id: 'status', name: 'Когда закончится'},
 ];
 
 export const OrderHelper: FC = () => {
     const navigate = useNavigate();
     const {id} = useParams();
-    const dispatch = useDispatch();
-
-    const orderHelperData = useSelector((state: RootState) => state.orderHelper.initialData);
-
-    const [selectedRow, setSelectedRow] = useState<string[]>([]);
-    const [searchQuery, setSearchQuery] = useState('');
+    const dispatch = useAppDispatch();
+    const {filteredData, pagination, searchQuery, selectedRowIds} = useSelector(
+        (state: RootState) => state.orderHelper,
+    );
     const [open, setOpen] = useState(false);
+    useEffect(() => {
+        if (id) dispatch(fetchOrderHelper(id));
+    }, [dispatch, id]);
 
-    const card = {
-        minHeight: '400px',
-        margin: '20px 0px',
-        padding: '20px',
+    const handleSearchChange = (value: string) => {
+        dispatch(setSearchQuery(value));
     };
+
+    const handlePageChange = (page: number) => {
+        dispatch(setPagination({...pagination, page}));
+    };
+
+    const handleDelete = () => {
+        dispatch(deleteSelectedRows());
+        setOpen(false);
+    };
+
+    const getEndTime = (data: OrderHelperData[]) => {
+        return data.map((el) => ({
+            ...el,
+            status: el.is_stop
+                ? setEndedProducts(String(el.end_date))
+                : setCloseProducts(Number(el.days_until_balance_runs_out)),
+        }));
+    };
+
+    const paginatedData = useMemo(() => {
+        const {page, pageSize} = pagination;
+        const startIndex = (page - 1) * pageSize;
+        const data = filteredData.slice(startIndex, startIndex + pageSize);
+
+        return getEndTime(data);
+    }, [filteredData, pagination]);
+
     const text: React.CSSProperties = {
         textAlign: 'center',
     };
 
-    const filterData = (query: string) => {
-        return orderHelperData.filter((item) =>
-            item.supplier_name.toLowerCase().includes(query.toLowerCase()),
-        );
-    };
-
-    const filteredData = filterData(searchQuery);
-
-    const handleDelete = () => {
-        const idsToDelete = selectedRow.map(Number);
-        dispatch(deleteRows(idsToDelete));
-        setOpen(false);
-    };
-
     return (
-        <>
-            <Row space="2">
-                <Col />
-                <Col s="11" m="10" l="8" xl="7" xxl="6" xxxl="5">
-                    <Card style={card}>
-                        <Row space="5">
-                            <Col style={text} s="12">
-                                <h2>Помощник заказа поставки</h2>
-                            </Col>
-                        </Row>
+        <Row space="2">
+            <Col />
+            <Col s="12" m="11" l="9" xl="8" xxl="6" xxxl="5">
+                <Card
+                    style={{
+                        height: '950px',
+                        margin: '20px 0',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                        padding: '20px',
+                    }}
+                >
+                    <div>
+                        <h2 style={{textAlign: 'center'}}>Помощник заказа поставки</h2>
 
-                        <Row style={{padding: '20px 0 30px'}} space="5">
-                            <Col style={text} s="7">
-                                На этой странице вы можете отметить необходимые вам продукты для
-                                удобства при оформлении поставки
+                        <Row
+                            space="2"
+                            style={{alignItems: 'center', justifyContent: 'space-between'}}
+                        >
+                            <Col s="6" m="6" l="6">
+                                <TextInput
+                                    className={styles.search}
+                                    size="xl"
+                                    hasClear
+                                    placeholder="Поиск по имени поставщика"
+                                    type="text"
+                                    value={searchQuery}
+                                    onChange={(e) => handleSearchChange(e.target.value)}
+                                />
                             </Col>
-                            <Col s="5" m="4" l="4" xxxl="3">
+
+                            <Col s="6" m="4" l="4" style={{textAlign: 'right'}}>
                                 <Button
                                     width="max"
                                     view="outlined-action"
@@ -87,95 +123,88 @@ export const OrderHelper: FC = () => {
                                 </Button>
                             </Col>
                         </Row>
+                        <MyTable
+                            data={paginatedData}
+                            columns={columns}
+                            onSelectionChange={(indexes: string[]) =>
+                                dispatch(setSelectedRows(indexes))
+                            }
+                            selectedIds={selectedRowIds.map(String)} // Преобразуем индексы в строки для отображения
+                        />
+                    </div>
 
-                        <Col s="12">
-                            <Card view="clear">
-                                <Col className={styles.search} s="12">
-                                    <TextInput
-                                        size="xl"
-                                        hasClear
-                                        placeholder="Поиск по имени поставщика"
-                                        type="text"
-                                        value={searchQuery}
-                                        onChange={(e) => setSearchQuery(e.target.value)}
-                                    />
-                                </Col>
-
-                                <MyTable
-                                    data={filteredData}
-                                    columns={columns}
-                                    onSelectionChange={(ids: string[]) => setSelectedRow(ids)}
-                                    selectedIds={selectedRow}
+                    <div>
+                        <Row space="2" style={{marginTop: 'auto', alignItems: 'center'}}>
+                            <Col s="12" m="6">
+                                <Pagination
+                                    page={pagination.page}
+                                    pageSize={pagination.pageSize}
+                                    total={filteredData.length}
+                                    onUpdate={handlePageChange}
                                 />
+                            </Col>
+                            <Col s="12" m="6" style={{textAlign: 'right'}}>
+                                <Button
+                                    view="outlined-success"
+                                    size="xl"
+                                    onClick={() => setOpen(true)}
+                                >
+                                    Учесть все
+                                </Button>
+                            </Col>
+                        </Row>
+                    </div>
 
+                    {open && (
+                        <Modal open={open} onClose={() => setOpen(false)}>
+                            <Card
+                                style={{
+                                    minHeight: '220px',
+                                    maxWidth: '500px',
+                                    margin: '20px 0px',
+                                    padding: '30px 20px',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    justifyContent: 'space-between',
+                                }}
+                            >
                                 <Row space="5">
-                                    <Col s="7" />
-                                    <Col s="5" m="4" l="4" xxxl="3">
+                                    <Col style={text} s="12">
+                                        Вы действительно учли все необходимые вам продукты?
+                                    </Col>
+                                    <Col style={text} s="12">
+                                        После подтверждения эти продукты будут удалены из списка
+                                    </Col>
+                                </Row>
+                                <Row space="5" style={{marginTop: 'auto'}}>
+                                    <Col s="5" m="4">
                                         <Button
                                             width="max"
                                             view="outlined-success"
                                             size="xl"
-                                            onClick={() => setOpen(true)}
+                                            onClick={handleDelete}
                                         >
-                                            Учесть все
+                                            Да
+                                        </Button>
+                                    </Col>
+                                    <Col s="2" m="4" />
+                                    <Col s="5" m="4">
+                                        <Button
+                                            width="max"
+                                            view="outlined-danger"
+                                            size="xl"
+                                            onClick={() => setOpen(false)}
+                                        >
+                                            Нет
                                         </Button>
                                     </Col>
                                 </Row>
-                                {open && (
-                                    <Modal open={open} onClose={() => setOpen(false)}>
-                                        <Card
-                                            style={{
-                                                minHeight: '220px',
-                                                maxWidth: '500px',
-                                                margin: '20px 0px',
-                                                padding: '30px 20px',
-                                                display: 'flex',
-                                                flexDirection: 'column',
-                                                justifyContent: 'space-between',
-                                            }}
-                                        >
-                                            <Row space="5">
-                                                <Col style={text} s="12">
-                                                    Вы действительно учли все необходимые вам
-                                                    продукты?
-                                                </Col>
-                                                <Col style={text} s="12">
-                                                    После подтверждения эти продукты будут удалены
-                                                    из списка
-                                                </Col>
-                                            </Row>
-                                            <Row space="5" style={{marginTop: 'auto'}}>
-                                                <Col s="5" m="4">
-                                                    <Button
-                                                        width="max"
-                                                        view="outlined-success"
-                                                        size="xl"
-                                                        onClick={handleDelete}
-                                                    >
-                                                        Да
-                                                    </Button>
-                                                </Col>
-                                                <Col s="2" m="4" />
-                                                <Col s="5" m="4">
-                                                    <Button
-                                                        width="max"
-                                                        view="outlined-danger"
-                                                        size="xl"
-                                                        onClick={() => setOpen(false)}
-                                                    >
-                                                        Нет
-                                                    </Button>
-                                                </Col>
-                                            </Row>
-                                        </Card>
-                                    </Modal>
-                                )}
                             </Card>
-                        </Col>
-                    </Card>
-                </Col>
-                <Col />
-            </Row>
-        </>
+                        </Modal>
+                    )}
+                </Card>
+            </Col>
+            <Col />
+        </Row>
     );
 };

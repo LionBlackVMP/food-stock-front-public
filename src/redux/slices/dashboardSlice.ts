@@ -39,7 +39,7 @@ const unitsSlice = createSlice({
             })
             .addCase(fetchUnits.fulfilled, (state, action) => {
                 state.loading = false;
-                state.data = action.payload; // Обновляем данные
+                state.data = action.payload;
             })
             .addCase(fetchUnits.rejected, (state, action) => {
                 state.loading = false;
