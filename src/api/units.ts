@@ -26,3 +26,12 @@ export const getOrderHelper = async (id: string) => {
         console.log(error);
     }
 };
+
+export const getStockOverview = async (id: string) => {
+    try {
+        const response = await axiosInstance.get(`unit/${id}/inventory_stocks`);
+        return response.data;
+    } catch (error) {
+        console.log(error);
+    }
+};

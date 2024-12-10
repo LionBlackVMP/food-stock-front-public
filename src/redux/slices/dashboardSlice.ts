@@ -16,13 +16,13 @@ export const fetchUnits = createAsyncThunk('units/fetchUnits', async () => {
 });
 
 interface UnitsState {
-    data: Units[]; // Данные из API
-    loading: boolean; // Статус загрузки
-    error: string | null; // Сообщение об ошибке
+    data: Units[];
+    loading: boolean;
+    error: string | null;
 }
 
 const initialState: UnitsState = {
-    data: [], // Пустой массив до загрузки
+    data: [],
     loading: false,
     error: null,
 };

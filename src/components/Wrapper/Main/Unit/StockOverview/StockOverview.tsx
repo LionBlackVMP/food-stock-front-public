@@ -1,92 +1,159 @@
-import {Button, Card, Col, Row, Table, TextInput, withTableSorting} from '@gravity-ui/uikit';
-import {FC, useState} from 'react';
+import {
+    Button,
+    Card,
+    Col,
+    Pagination,
+    Row,
+    Table,
+    TextInput,
+    withTableSorting,
+} from '@gravity-ui/uikit';
+import {FC, useEffect, useMemo} from 'react';
 import {useNavigate, useParams} from 'react-router-dom';
 
 import styles from './StockOverview.module.scss';
+import {RootState} from '@/redux/store';
+import {useSelector} from 'react-redux';
+import {
+    getFormattedCurrency,
+    getMeasurementUnit,
+    setCloseProducts,
+    useAppDispatch,
+} from '@/hooks/hooks';
+import {fetchStockOverview, setPagination, setSearchQuery} from '@/redux/slices/stockOverviewSlice';
+
 const MyTable = withTableSorting(Table);
-
-const columns = [
-    {id: 'name', name: 'Название продукта', meta: {defaultSortOrder: 'desc', sort: true}},
-    {id: 'product', name: 'Поставщик'},
-    {id: 'date', name: 'Количество'},
-    {id: '', name: 'Когда закончится'},
-    {id: 'q', name: 'Средний расход в будни'},
-    {id: 'qw', name: 'Средний расход в выходные'},
-    {id: 'qwe', name: 'На сколько хватит'},
-    {id: 'qwr', name: 'Цена за ед.'},
-    {id: 'qwra', name: 'Сумма на складе.'},
-];
-
-const data = [
-    {id: '1', name: 'Овощи и фрукты ', product: 'Морковка', selected: true, date: '11.7.2025'},
-    {id: '2', name: 'Кока кола', product: 'кола', selected: true, date: '11.1.2025'},
-    {id: '3', name: 'Бургерс компани', product: 'Бургеры', selected: true, date: '11.7.2025'},
-];
 
 export const StockOverview: FC = () => {
     const navigate = useNavigate();
+    const dispatch = useAppDispatch();
     const {id} = useParams();
-    const [searchQuery, setSearchQuery] = useState('');
-    const card = {
-        minHeight: '400px',
-        margin: '20px 0px',
-        padding: '20px',
+    const {filteredData, pagination, searchQuery} = useSelector(
+        (state: RootState) => state.stockOverview,
+    );
+
+    useEffect(() => {
+        if (id) dispatch(fetchStockOverview(id));
+    }, [dispatch, id]);
+
+    const handleSearchChange = (value: string) => {
+        dispatch(setSearchQuery(value));
     };
 
-    const navigates = {
-        padding: '20px 0 30px',
+    const handlePageChange = (page: number) => {
+        dispatch(setPagination({...pagination, page}));
     };
 
-    const text: React.CSSProperties = {
-        textAlign: 'center',
-    };
+    const paginatedData = useMemo(() => {
+        const {page, pageSize} = pagination;
+        const startIndex = (page - 1) * pageSize;
 
-    const filterData = (query: string) => {
-        return data.filter((item) => item.name.toLowerCase().includes(query.toLowerCase()));
-    };
+        return filteredData.slice(startIndex, startIndex + pageSize);
+    }, [filteredData, pagination]);
 
-    const filteredData = filterData(searchQuery);
+    const columns = useMemo(() => {
+        // const currency = filteredData[0]?.currency || '';
+        return [
+            {id: 'name', name: 'Название продукта', meta: {defaultSortOrder: 'desc', sort: true}},
+            {id: 'supplier_name', name: 'Поставщик'},
+            {
+                id: 'quantity',
+                name: 'Количество',
+                template: (item: any) =>
+                    `${item.quantity} ${getMeasurementUnit(item.measurement_unit)}`,
+            },
+            {
+                id: 'avg_weekday_expense',
+                name: 'Средний расход в будни',
+                align: 'end' as 'end',
+                template: (item: any) =>
+                    getFormattedCurrency(item.avg_weekday_expense, item.currency),
+            },
+            {
+                id: 'avg_weekend_expense',
+                name: 'Средний расход в выходные',
+                align: 'end' as 'end',
+                template: (item: any) =>
+                    getFormattedCurrency(item.avg_weekend_expense, item.currency),
+            },
+            {
+                id: 'days_until_balance_runs_out',
+                name: 'Дата окончания',
+                template: (item: any) => setCloseProducts(item.days_until_balance_runs_out),
+            },
+            {
+                id: 'price_per_unit',
+                name: `Цена за единицу`,
+                align: 'end' as 'end',
+                template: (item: any) => getFormattedCurrency(item.price_per_unit, item.currency),
+            },
+            {
+                id: 'balance_in_money',
+                name: 'Сумма на складе',
+                align: 'end' as 'end',
+                template: (item: any) => getFormattedCurrency(item.balance_in_money, item.currency),
+            },
+        ];
+    }, [filteredData]);
+
     return (
         <>
             <Row space="2">
                 <Col />
-                <Col s="11" l="11">
-                    <Card style={card}>
-                        <Row style={navigates} space="5">
-                            <Col style={text} s="7" l="8">
-                                контент текстовый здесь
-                            </Col>
-                            <Col s="5" m="4" l="3" xxxl="3">
-                                <Button
-                                    width="max"
-                                    view="outlined-action"
-                                    size="xl"
-                                    onClick={() => navigate(`/unit/${id}`)}
-                                >
-                                    Вернуться обратно
-                                </Button>
-                            </Col>
-                        </Row>
-                        <Col s="12">
-                            <Card view="clear">
-                                <Col className={styles.search} s="12">
+                <Col s="12">
+                    <Card
+                        style={{
+                            height: '950px',
+                            margin: '20px 0',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            padding: '20px',
+                        }}
+                    >
+                        <div>
+                            <h2 style={{textAlign: 'center'}}>Складские остатки</h2>
+                            <Row
+                                space="2"
+                                style={{alignItems: 'center', justifyContent: 'space-between'}}
+                            >
+                                <Col s="6" m="6" l="6">
                                     <TextInput
+                                        className={styles.search}
                                         size="xl"
                                         hasClear
                                         placeholder="Поиск по имени"
                                         type="text"
                                         value={searchQuery}
-                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                        onChange={(e) => handleSearchChange(e.target.value)}
                                     />
                                 </Col>
+                                <Col s="6" m="4" l="4" xxl="3" style={{textAlign: 'right'}}>
+                                    <Button
+                                        width="max"
+                                        view="outlined-action"
+                                        size="xl"
+                                        onClick={() => navigate(`/unit/${id}`)}
+                                    >
+                                        Вернуться обратно
+                                    </Button>
+                                </Col>
+                            </Row>
 
-                                <MyTable
-                                    data={filteredData}
-                                    columns={columns}
-                                    // className={styles.child}
-                                />
-                            </Card>
-                        </Col>
+                            <MyTable data={paginatedData} columns={columns} />
+                        </div>
+                        <div>
+                            <Row space="2" style={{marginTop: 'auto', alignItems: 'center'}}>
+                                <Col s="12" m="6">
+                                    <Pagination
+                                        page={pagination.page}
+                                        pageSize={pagination.pageSize}
+                                        total={filteredData.length}
+                                        onUpdate={handlePageChange}
+                                    />
+                                </Col>
+                            </Row>
+                        </div>
                     </Card>
                     <Col />
                 </Col>

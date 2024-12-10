@@ -33,14 +33,19 @@ const columns = [
     {id: 'status', name: 'Когда закончится'},
 ];
 
+const text: React.CSSProperties = {
+    textAlign: 'center',
+};
+
 export const OrderHelper: FC = () => {
     const navigate = useNavigate();
-    const {id} = useParams();
     const dispatch = useAppDispatch();
+    const {id} = useParams();
+    const [open, setOpen] = useState(false);
     const {filteredData, pagination, searchQuery, selectedRowIds} = useSelector(
         (state: RootState) => state.orderHelper,
     );
-    const [open, setOpen] = useState(false);
+
     useEffect(() => {
         if (id) dispatch(fetchOrderHelper(id));
     }, [dispatch, id]);
@@ -74,10 +79,6 @@ export const OrderHelper: FC = () => {
 
         return getEndTime(data);
     }, [filteredData, pagination]);
-
-    const text: React.CSSProperties = {
-        textAlign: 'center',
-    };
 
     return (
         <Row space="2">

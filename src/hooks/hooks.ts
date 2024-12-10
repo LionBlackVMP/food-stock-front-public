@@ -3,6 +3,7 @@ import type {AppDispatch} from '@/redux/store';
 import moment from 'moment';
 
 export const useAppDispatch = () => useDispatch<AppDispatch>();
+
 export const setEndedProducts = (time: string): string => {
     const endTime = moment(time, 'DD-MM-YYYY HH:mm:ss');
     const now = moment();
@@ -40,4 +41,27 @@ export const setCloseProducts = (time: number): string => {
     }
 
     return query;
+};
+
+export const formatNumber = (value: number) => value.toFixed(3);
+
+export const getFormattedCurrency = (value: number, currency: string) => {
+    if (!value && value !== 0) return;
+    const formattedValue = formatNumber(value);
+
+    if (currency === 'RUB') return formattedValue + ' ₽';
+    return formattedValue;
+};
+
+export const getMeasurementUnit = (value: string): string => {
+    switch (value) {
+        case 'Quantity':
+            return 'шт';
+        case 'Liter':
+            return 'л';
+        case 'Kilogram':
+            return 'кг';
+        default:
+            return value;
+    }
 };
