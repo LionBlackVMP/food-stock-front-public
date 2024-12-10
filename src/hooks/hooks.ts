@@ -43,14 +43,63 @@ export const setCloseProducts = (time: number): string => {
     return query;
 };
 
-export const formatNumber = (value: number) => value.toFixed(3);
+export const formatNumber = (value: number) => value.toFixed(2);
 
 export const getFormattedCurrency = (value: number, currency: string) => {
-    if (!value && value !== 0) return;
-    const formattedValue = formatNumber(value);
+    if (value === undefined || value === null) return;
 
-    if (currency === 'RUB') return formattedValue + ' ₽';
-    return formattedValue;
+    const {locale, symbol} = (() => {
+        switch (currency) {
+            case 'RUB':
+                return {locale: 'ru-RU', symbol: '₽'}; // Российский рубль
+            case 'USD':
+                return {locale: 'en-US', symbol: '$'}; // Доллар США
+            case 'EUR':
+                return {locale: 'de-DE', symbol: '€'}; // Евро
+            case 'BYN':
+                return {locale: 'be-BY', symbol: 'Br'}; // Белорусский рубль
+            case 'KZT':
+                return {locale: 'kk-KZ', symbol: '₸'}; // Казахский тенге
+            case 'AED':
+                return {locale: 'ar-AE', symbol: 'د.إ'}; // Дирхам ОАЭ
+            default:
+                return {locale: 'en-US', symbol: ''}; // Для остальных валют по умолчанию
+        }
+    })();
+
+    const formattedValue = new Intl.NumberFormat(locale).format(value);
+
+    return symbol ? `${formattedValue} ${symbol}` : formattedValue;
+};
+
+export const getLocalNumber = (value: number, currency: string) => {
+    if (value === undefined || value === null) return;
+    let locale;
+
+    switch (currency) {
+        case 'RUB':
+            locale = 'ru-RU'; // Российский рубль
+            break;
+        case 'USD':
+            locale = 'en-US'; // Доллар США
+            break;
+        case 'EUR':
+            locale = 'de-DE'; // Евро
+            break;
+        case 'BYN':
+            locale = 'be-BY'; // Белорусский рубль
+            break;
+        case 'KZT':
+            locale = 'kk-KZ'; // Казахский тенге
+            break;
+        case 'AED':
+            locale = 'ar-AE'; // Дирхам ОАЭ
+            break;
+        default:
+            locale = 'en-US'; // Для остальных валют по умолчанию
+    }
+
+    return new Intl.NumberFormat(locale).format(value);
 };
 
 export const getMeasurementUnit = (value: string): string => {

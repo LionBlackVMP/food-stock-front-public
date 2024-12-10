@@ -130,7 +130,7 @@ export const OrderHelper: FC = () => {
                             onSelectionChange={(indexes: string[]) =>
                                 dispatch(setSelectedRows(indexes))
                             }
-                            selectedIds={selectedRowIds.map(String)} // Преобразуем индексы в строки для отображения
+                            selectedIds={selectedRowIds.map(String)}
                         />
                     </div>
 

@@ -5,16 +5,15 @@ interface PaginationState {
     pageSize: number;
 }
 
-// Асинхронный thunk для загрузки данных
-export const fetchData = createAsyncThunk(
-    'unified/fetchData',
-    async (params: {id: string; apiFunction: (id: string) => Promise<{data: any}>}) => {
-        const {id, apiFunction} = params;
-        const response = await apiFunction(id);
-        return response.data;
-    },
-);
-
+export const fetchData = (name: string) =>
+    createAsyncThunk(
+        `${name}/fetchData`,
+        async (params: {id: string; apiFunction: (id: string) => Promise<{data: any}>}) => {
+            const {id, apiFunction} = params;
+            const response = await apiFunction(id);
+            return response.data;
+        },
+    );
 export interface BaseState<T> {
     data: T[];
     filteredData: T[];
@@ -23,6 +22,7 @@ export interface BaseState<T> {
     searchQuery: string;
     pagination: PaginationState;
     selectedRowIds: string[];
+    summ?: number;
 }
 
 function createUnifiedSlice<T>(name: string) {
@@ -38,6 +38,8 @@ function createUnifiedSlice<T>(name: string) {
         },
         selectedRowIds: [],
     };
+
+    const fetchDataThunk = fetchData(name);
 
     const slice = createSlice({
         name,
@@ -67,16 +69,23 @@ function createUnifiedSlice<T>(name: string) {
         },
         extraReducers: (builder) => {
             builder
-                .addCase(fetchData.pending, (state) => {
+                .addCase(fetchDataThunk.pending, (state) => {
                     state.loading = true;
                     state.error = null;
                 })
-                .addCase(fetchData.fulfilled, (state, action) => {
-                    state.loading = false;
-                    state.data = action.payload;
-                    state.filteredData = action.payload;
+                .addCase(fetchDataThunk.fulfilled, (state, action) => {
+                    const fetchFrom = action.type?.split('/');
+                    if (fetchFrom && fetchFrom[0] === 'stockOverview') {
+                        state.data = action.payload.array;
+                        state.filteredData = action.payload.array;
+                        state.summ = action.payload.summ;
+                    } else {
+                        state.loading = false;
+                        state.data = action.payload;
+                        state.filteredData = action.payload;
+                    }
                 })
-                .addCase(fetchData.rejected, (state, action) => {
+                .addCase(fetchDataThunk.rejected, (state, action) => {
                     state.loading = false;
                     state.error = action.error.message || 'Ошибка загрузки данных';
                 });

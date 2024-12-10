@@ -12,12 +12,10 @@ export interface OrderHelperData {
 // Создаём слайс для orderHelperSliceData
 export const orderHelperSlice = createUnifiedSlice<OrderHelperData>('orderHelper');
 
-// Используем fetchData для загрузки данных
-export const fetchOrderHelper = (id: string) => fetchData({apiFunction: getOrderHelper, id});
+export const fetchOrderHelper = (id: string) =>
+    fetchData('orderHelper')({apiFunction: getOrderHelper, id});
 
-// Экспортируем действия
 export const {setSearchQuery, setPagination, setSelectedRows, deleteSelectedRows} =
     orderHelperSlice.actions;
 
-// Экспортируем редьюсер
 export default orderHelperSlice.reducer;

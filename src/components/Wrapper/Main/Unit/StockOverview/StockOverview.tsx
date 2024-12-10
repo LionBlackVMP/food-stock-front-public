@@ -16,6 +16,7 @@ import {RootState} from '@/redux/store';
 import {useSelector} from 'react-redux';
 import {
     getFormattedCurrency,
+    getLocalNumber,
     getMeasurementUnit,
     setCloseProducts,
     useAppDispatch,
@@ -28,7 +29,7 @@ export const StockOverview: FC = () => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const {id} = useParams();
-    const {filteredData, pagination, searchQuery} = useSelector(
+    const {filteredData, pagination, searchQuery, summ} = useSelector(
         (state: RootState) => state.stockOverview,
     );
 
@@ -52,13 +53,13 @@ export const StockOverview: FC = () => {
     }, [filteredData, pagination]);
 
     const columns = useMemo(() => {
-        // const currency = filteredData[0]?.currency || '';
         return [
             {id: 'name', name: 'Название продукта', meta: {defaultSortOrder: 'desc', sort: true}},
             {id: 'supplier_name', name: 'Поставщик'},
             {
                 id: 'quantity',
                 name: 'Количество',
+                align: 'end' as 'end',
                 template: (item: any) =>
                     `${item.quantity} ${getMeasurementUnit(item.measurement_unit)}`,
             },
@@ -66,15 +67,13 @@ export const StockOverview: FC = () => {
                 id: 'avg_weekday_expense',
                 name: 'Средний расход в будни',
                 align: 'end' as 'end',
-                template: (item: any) =>
-                    getFormattedCurrency(item.avg_weekday_expense, item.currency),
+                template: (item: any) => getLocalNumber(item.avg_weekday_expense, item.currency),
             },
             {
                 id: 'avg_weekend_expense',
                 name: 'Средний расход в выходные',
                 align: 'end' as 'end',
-                template: (item: any) =>
-                    getFormattedCurrency(item.avg_weekend_expense, item.currency),
+                template: (item: any) => getLocalNumber(item.avg_weekend_expense, item.currency),
             },
             {
                 id: 'days_until_balance_runs_out',
@@ -151,6 +150,29 @@ export const StockOverview: FC = () => {
                                         total={filteredData.length}
                                         onUpdate={handlePageChange}
                                     />
+                                </Col>
+                                <Col s="12" m="6" style={{textAlign: 'right'}}>
+                                    <Card
+                                        theme="info"
+                                        size="l"
+                                        style={{
+                                            width: '200px',
+                                            height: 'auto',
+                                            padding: '10px',
+                                            fontSize: '14px',
+                                            marginLeft: 'auto',
+                                            display: 'flex',
+                                            justifyContent: 'center',
+                                            alignItems: 'center',
+                                            textAlign: 'center',
+                                        }}
+                                    >
+                                        {filteredData[0]?.currency &&
+                                            getFormattedCurrency(
+                                                summ ?? 0,
+                                                filteredData[0].currency,
+                                            )}
+                                    </Card>
                                 </Col>
                             </Row>
                         </div>
