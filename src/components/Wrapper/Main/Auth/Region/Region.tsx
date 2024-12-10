@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {Button, Card, Col, Row} from '@gravity-ui/uikit';
-import {Link} from 'react-router-dom';
 
 export const Region: FC = () => {
     const textStyle: React.CSSProperties = {
@@ -9,8 +8,13 @@ export const Region: FC = () => {
         fontSize: 18,
         fontWeight: 'bold',
     };
+
     const style: React.CSSProperties = {
         minHeight: '120px',
+    };
+
+    const handleRedirect = (url: string) => {
+        window.location.href = url;
     };
 
     return (
@@ -22,19 +26,33 @@ export const Region: FC = () => {
                         <Col s="12">Выберите ваш регион</Col>
                         <Col s="12" />
                         <Col s="6" m="6">
-                            <Link to={'https://fc-stage.anrera.ru/backend/api/v1/enter/io'}>
-                                <Button view="outlined-action" width="max" size="xl">
-                                    СНГ
-                                </Button>
-                            </Link>
+                            <Button
+                                view="outlined-action"
+                                width="max"
+                                size="xl"
+                                onClick={() =>
+                                    handleRedirect(
+                                        'https://fc-stage.anrera.ru/backend/api/v1/enter/io',
+                                    )
+                                }
+                            >
+                                СНГ
+                            </Button>
                         </Col>
 
                         <Col s="6" m="6">
-                            <Link to={'https://fc-stage.anrera.ru/backend/api/v1/enter/com'}>
-                                <Button view="outlined-action" width="max" size="xl">
-                                    Другие страны
-                                </Button>
-                            </Link>
+                            <Button
+                                view="outlined-action"
+                                width="max"
+                                size="xl"
+                                onClick={() =>
+                                    handleRedirect(
+                                        'https://fc-stage.anrera.ru/backend/api/v1/enter/com',
+                                    )
+                                }
+                            >
+                                Другие страны
+                            </Button>
                         </Col>
                     </Row>
                 </Col>

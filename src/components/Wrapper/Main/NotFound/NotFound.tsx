@@ -1,7 +1,6 @@
 import {isRouteErrorResponse, useRouteError} from 'react-router-dom';
 
 import styles from './NotFound.module.scss';
-// import { Header } from "../../components/Header";
 
 export const NotFound = () => {
     const error = useRouteError();
@@ -18,7 +17,6 @@ export const NotFound = () => {
     return (
         <>
             <div className="wrapper">
-                {/* <Header /> */}
                 <div className="content">
                     <div className="container">
                         <div id="error-page" className={styles.root}>
