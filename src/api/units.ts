@@ -48,52 +48,52 @@ export const getRevisions = async (id: string) => {
 export const getUnitSettings = async (id: string) => {
     try {
         const response = await axiosInstance.get(`unit/${id}/settings`);
-        console.log(response);
-        const fakeApiResponse = {
-            data: {
-                contact_phone: '+123456789',
-                revision_frequency: 7,
-                suppliers: [
-                    {
-                        frequency_income: true,
-                        id: 1,
-                        income_schedule: [
-                            {
-                                day_id: 1,
-                                end_time: '18:00',
-                                start_time: '09:00',
-                            },
-                            {
-                                day_id: 3,
-                                end_time: '20:00',
-                                start_time: '10:00',
-                            },
-                        ],
-                        name: 'Supplier A',
-                        seconds_before_order: '360009',
-                        stock_name: 'Main Warehouse',
-                        supplier_id: 'SUP123',
-                    },
-                    {
-                        frequency_income: false,
-                        id: 2,
-                        income_schedule: [
-                            {
-                                day_id: 2,
-                                end_time: '17:00',
-                                start_time: '08:00',
-                            },
-                        ],
-                        name: 'Supplier B',
-                        seconds_before_order: '7200',
-                        stock_name: 'Secondary Warehouse',
-                        supplier_id: 'SUP456',
-                    },
-                ],
-            },
-        };
-        return fakeApiResponse;
-        // return response.data;
+
+        // const fakeApiResponse = {
+        //     data: {
+        //         contact_phone: '+123456789',
+        //         revision_frequency: 7,
+        //         suppliers: [
+        //             {
+        //                 frequency_income: true,
+        //                 id: 1,
+        //                 income_schedule: [
+        //                     {
+        //                         day_id: 1,
+        //                         end_time: '18:00',
+        //                         start_time: '09:00',
+        //                     },
+        //                     {
+        //                         day_id: 3,
+        //                         end_time: '20:00',
+        //                         start_time: '10:00',
+        //                     },
+        //                 ],
+        //                 name: 'Supplier A',
+        //                 seconds_before_order: '360009',
+        //                 stock_name: 'Main Warehouse',
+        //                 supplier_id: 'SUP123',
+        //             },
+        //             {
+        //                 frequency_income: false,
+        //                 id: 2,
+        //                 income_schedule: [
+        //                     {
+        //                         day_id: 2,
+        //                         end_time: '17:00',
+        //                         start_time: '08:00',
+        //                     },
+        //                 ],
+        //                 name: 'Supplier B',
+        //                 seconds_before_order: '7200',
+        //                 stock_name: 'Secondary Warehouse',
+        //                 supplier_id: 'SUP456',
+        //             },
+        //         ],
+        //     },
+        // };
+        return response.data;
+        // return fakeApiResponse;
     } catch (error) {
         console.log(error);
     }

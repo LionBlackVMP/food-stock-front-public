@@ -39,9 +39,7 @@ export const fetchSetings = createAsyncThunk<UnitSettingsData, string>(
     'settings/fetchSetings',
     async (id: string) => {
         const response = await getUnitSettings(id);
-        if (!response?.data) {
-            throw new Error('Нет данных');
-        }
+
         return response.data;
     },
 );
