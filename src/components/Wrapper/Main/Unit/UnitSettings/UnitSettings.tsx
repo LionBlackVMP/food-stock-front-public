@@ -4,36 +4,103 @@ import {
     Checkbox,
     Col,
     Modal,
+    Pagination,
     Row,
     Table,
     TextInput,
     withTableActions,
     withTableSorting,
 } from '@gravity-ui/uikit';
-import {FC, useState} from 'react';
-import {useDispatch, useSelector} from 'react-redux';
-import {AppDispatch, RootState} from '../../../../../redux/store';
-import {RowData, removeUnit} from '../../../../../redux/slices/unitSettingsSlice';
+import {FC, useEffect, useMemo, useState} from 'react';
+import {useSelector} from 'react-redux';
+import {RootState} from '../../../../../redux/store';
 
 import styles from './UnitSettings.module.scss';
 import {FormElement} from '../FormElement';
+import {
+    Supplier,
+    deleteSuplierRow,
+    fetchSetings,
+    setContactPhone,
+    setPagination,
+    setSearchQuery,
+} from '@/redux/slices/unitSettingsSlice';
+import {useParams} from 'react-router-dom';
+import {formatTimeToDaysAndHours, useAppDispatch} from '@/hooks/hooks';
 
 const MyTable = withTableSorting(withTableActions(Table));
 
 const columns = [
     {id: 'name', name: 'Имя поставщика', meta: {defaultSortOrder: 'desc', sort: true}},
-    {id: 'time', name: 'Заказ до', meta: {defaultSortOrder: 'desc', sort: true}},
-    {id: 'Регулярность', meta: {defaultSortOrder: 'desc', sort: true}},
-    {id: 'Вид поставок', meta: {defaultSortOrder: 'desc', sort: true}},
-    {id: 'График поставок', meta: {defaultSortOrder: 'desc', sort: true}},
+    {
+        id: 'seconds_before_order',
+        name: 'Время до заказа поставки',
+        template: (item: any) => formatTimeToDaysAndHours(item.seconds_before_order),
+    },
+    {
+        id: 'frequency_income',
+        name: () => (
+            <>
+                График поставок
+                <br />
+                (регулярный / ненормированный)
+            </>
+        ),
+        meta: {defaultSortOrder: 'desc', sort: true},
+    },
+    {
+        id: 'stock_name',
+        name: 'Вид поставки',
+        meta: {defaultSortOrder: 'desc', sort: true},
+    },
+    {
+        id: 'day_id',
+        name: 'Дни поставок',
+        meta: {defaultSortOrder: 'desc', sort: true},
+    },
 ];
 
 export const UnitSettings: FC = () => {
-    const dispatch = useDispatch<AppDispatch>();
-    const data = useSelector((state: RootState) => state.unitSettings.initialData);
+    // const navigate = useNavigate();
+    const dispatch = useAppDispatch();
+    const {id} = useParams();
+    const {filteredData, pagination, searchQuery, data} = useSelector(
+        (state: RootState) => state.settings,
+    );
+
+    useEffect(() => {
+        if (data?.contact_phone) {
+            setContactPhone(data.contact_phone); // Если контакт уже есть, установить в локальное состояние
+        }
+    }, [data?.contact_phone]); // Слушаем изменения data?.contact_phone
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setContactPhone(e.target.value); // Обновление значения при изменении
+    };
+
+    useEffect(() => {
+        if (id) dispatch(fetchSetings(id));
+    }, [dispatch, id]);
+
+    const handleSearchChange = (value: string) => {
+        dispatch(setSearchQuery(value));
+    };
+
+    const handlePageChange = (page: number) => {
+        dispatch(setPagination({...pagination, page}));
+    };
+
+    const paginatedData = useMemo(() => {
+        const {page, pageSize} = pagination;
+        const startIndex = (page - 1) * pageSize;
+
+        return filteredData.slice(startIndex, startIndex + pageSize);
+    }, [filteredData, pagination]);
+
+    console.log(data.contact_phone);
     const [open, setOpen] = useState(false);
     const [rowIndex, setRowIndex] = useState<number | null>(null);
-    const [searchQuery, setSearchQuery] = useState('');
+
     const [isDaily, setIsDaily] = useState<boolean>(false);
     const [isWeekly, setIsWeekly] = useState<boolean>(false);
     const [isMonthly, setIsMonthly] = useState<boolean>(false);
@@ -48,11 +115,14 @@ export const UnitSettings: FC = () => {
         setRowIndex(null);
     };
 
+    const deleteRow = (row: Supplier) => {
+        if (id) dispatch(deleteSuplierRow({unitId: id, id: row.id}));
+    };
     const handleDailyChange = () => setIsDaily(!isDaily);
     const handleWeeklyChange = () => setIsWeekly(!isWeekly);
     const handleMonthlyChange = () => setIsMonthly(!isMonthly);
 
-    const getRowActions = (_row: RowData, index: number) => {
+    const getRowActions = (row: Supplier, index: number) => {
         return [
             {
                 text: 'Изменить',
@@ -60,7 +130,7 @@ export const UnitSettings: FC = () => {
             },
             {
                 text: 'Удалить',
-                handler: () => dispatch(removeUnit(index)),
+                handler: () => deleteRow(row),
                 theme: 'danger',
             },
         ];
@@ -68,17 +138,16 @@ export const UnitSettings: FC = () => {
     const styleRow = {
         padding: '10px 0',
     };
-    // Функция фильтрации данных
-    const filterData = (query: string) => {
-        return data.filter((item) => item.name.toLowerCase().includes(query.toLowerCase()));
-    };
-    const style = {
-        minHeight: '400px',
-        margin: '20px 0px',
+
+    const style: React.CSSProperties = {
+        height: '950px',
+        margin: '20px 0',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
         padding: '20px',
     };
 
-    const filteredData = filterData(searchQuery);
     // когда успешно сохраняем имзенения, карточка меняет свою тему на theme="success"
 
     const checkboxes = [
@@ -96,52 +165,92 @@ export const UnitSettings: FC = () => {
         <>
             <Row style={styleRow} space="2">
                 <Col s="12" m="7" l="7">
-                    <Card style={style}>
-                        <Row style={styleRow} space="3">
-                            <Col s="5" m="4" l="4">
-                                <TextInput
-                                    size="xl"
-                                    className={styles.search}
-                                    hasClear
-                                    placeholder="Поиск по имени"
-                                    type="text"
-                                    value={searchQuery}
-                                    onChange={(e) => setSearchQuery(e.target.value)}
-                                />
-                            </Col>
-                            <Col s="1" m="2" l="4" />
-                            <Col s="6" m="6" l="4">
-                                <Button
-                                    className={styles.addUnitButton}
-                                    width="max"
-                                    view="outlined-action"
-                                    size="xl"
-                                    onClick={() => setOpen(true)}
-                                >
-                                    Добавить поставщика
-                                </Button>
-                            </Col>
-                            <Col s="12" m="12" l="12">
-                                <MyTable
-                                    data={filteredData} // Передаем отфильтрованные данные
-                                    columns={columns}
-                                    rowActionsSize="xl"
-                                    //@ts-ignore
-                                    getRowActions={getRowActions}
-                                />
-                                {open && (
-                                    <Modal open={open} onClose={handleCloseModal}>
-                                        <FormElement
-                                            rowIndex={rowIndex}
-                                            onClose={handleCloseModal}
-                                            suppliers={[]}
-                                            deliveryTypes={[]}
-                                        />
-                                    </Modal>
-                                )}
-                            </Col>
-                        </Row>
+                    <Card
+                        style={{
+                            height: '950px',
+                            margin: '20px 0',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            padding: '20px',
+                        }}
+                    >
+                        <div>
+                            <h2 style={{textAlign: 'center'}}>Настройки подразделения</h2>
+                            <Row
+                                space="2"
+                                style={{
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    padding: '10px 0',
+                                }}
+                            >
+                                <Col s="6" m="6" l="6">
+                                    <TextInput
+                                        className={styles.search}
+                                        size="xl"
+                                        hasClear
+                                        placeholder="Поиск по имени"
+                                        type="text"
+                                        value={searchQuery}
+                                        onChange={(e) => handleSearchChange(e.target.value)}
+                                    />
+                                </Col>
+                                <Col s="6" m="4" l="4" xxl="3" style={{textAlign: 'right'}}>
+                                    <Button
+                                        className={styles.addUnitButton}
+                                        width="max"
+                                        view="outlined-action"
+                                        size="xl"
+                                        onClick={() => setOpen(true)}
+                                    >
+                                        Добавить поставщика
+                                    </Button>
+                                </Col>
+                            </Row>
+
+                            <MyTable
+                                data={paginatedData} // Передаем отфильтрованные данные
+                                columns={columns}
+                                rowActionsSize="xl"
+                                //@ts-ignore
+                                getRowActions={getRowActions}
+                            />
+                            {open && (
+                                <Modal open={open} onClose={handleCloseModal}>
+                                    <FormElement
+                                        rowIndex={rowIndex}
+                                        onClose={handleCloseModal}
+                                        suppliers={[]}
+                                        deliveryTypes={[]}
+                                    />
+                                </Modal>
+                            )}
+                        </div>
+                        <div>
+                            <Row space="2" style={{marginTop: 'auto', alignItems: 'center'}}>
+                                <Col s="12" m="6">
+                                    <Pagination
+                                        page={pagination.page}
+                                        pageSize={pagination.pageSize}
+                                        total={filteredData.length}
+                                        onUpdate={handlePageChange}
+                                    />
+                                </Col>
+                                <Col s="12" m="6" style={{textAlign: 'right'}}>
+                                    <Button
+                                        className={styles.addUnitButton}
+                                        width="max"
+                                        view="outlined-action"
+                                        size="xl"
+                                    >
+                                        Some button
+                                    </Button>
+                                </Col>
+                            </Row>
+                        </div>
                     </Card>
+                    <Col />
                 </Col>
                 <Col s="12" m="5" l="5">
                     <Card style={style} theme="normal">
@@ -170,6 +279,8 @@ export const UnitSettings: FC = () => {
                                     hasClear
                                     placeholder="(+7) 921 123 32 52"
                                     type="text"
+                                    value={data?.contact_phone}
+                                    onChange={handleChange}
                                 />
                             </Col>
                         </Row>

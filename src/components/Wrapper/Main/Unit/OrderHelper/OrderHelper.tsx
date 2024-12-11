@@ -83,7 +83,7 @@ export const OrderHelper: FC = () => {
     return (
         <Row space="2">
             <Col />
-            <Col s="12" m="11" l="9" xl="8" xxl="6" xxxl="5">
+            <Col s="12" l="10" xl="10" xxl="8" xxxl="7">
                 <Card
                     style={{
                         height: '950px',
@@ -99,7 +99,11 @@ export const OrderHelper: FC = () => {
 
                         <Row
                             space="2"
-                            style={{alignItems: 'center', justifyContent: 'space-between'}}
+                            style={{
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                padding: '10px 0',
+                            }}
                         >
                             <Col s="6" m="6" l="6">
                                 <TextInput

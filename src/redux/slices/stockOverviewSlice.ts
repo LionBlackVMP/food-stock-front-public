@@ -15,8 +15,7 @@ export interface StockOverviewData {
 }
 
 // Создаём слайс для StockOverviewData
-export const stockOverviewSlice = createUnifiedSlice<StockOverviewData>('stockOverview');
-
+const stockOverviewSlice = createUnifiedSlice<StockOverviewData>('stockOverview');
 export const fetchStockOverview = (id: string) =>
     fetchData('stockOverview')({apiFunction: getStockOverview, id});
 

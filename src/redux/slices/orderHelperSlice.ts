@@ -9,8 +9,7 @@ export interface OrderHelperData {
     supplier_name: string;
 }
 
-// Создаём слайс для orderHelperSliceData
-export const orderHelperSlice = createUnifiedSlice<OrderHelperData>('orderHelper');
+const orderHelperSlice = createUnifiedSlice<OrderHelperData>('orderHelper');
 
 export const fetchOrderHelper = (id: string) =>
     fetchData('orderHelper')({apiFunction: getOrderHelper, id});

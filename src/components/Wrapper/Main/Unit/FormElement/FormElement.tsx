@@ -12,12 +12,12 @@ interface FormProps {
     deliveryTypes: string[];
 }
 
-export const FormElement: FC<FormProps> = ({rowIndex, onClose}) => {
+export const FormElement: FC<FormProps> = ({onClose}) => {
     // const dispatch = useDispatch<AppDispatch>();
-    const data = useSelector((state: RootState) => state.unitSettings.initialData);
+    const data = useSelector((state: RootState) => state.settings.data);
+    console.log(data);
 
-    const currentRow = rowIndex !== null ? data[rowIndex] : null;
-
+    const currentRow = null;
     const [days, setDays] = useState<string>('');
     const [time, setTime] = useState<string>('00:00');
     const [isRegular, setIsRegular] = useState<boolean>(true);
@@ -42,7 +42,7 @@ export const FormElement: FC<FormProps> = ({rowIndex, onClose}) => {
     };
 
     const closeScheduleModal = () => {
-        setIsRegular(true); // Закрываем модал, возвращая к состоянию регулярной поставки
+        setIsRegular(true);
     };
 
     return (
@@ -55,7 +55,7 @@ export const FormElement: FC<FormProps> = ({rowIndex, onClose}) => {
                 </Col>
                 <Col s="12" m="12" l="12" className={styles.select}>
                     <Select
-                        defaultValue={[currentRow?.name || '']}
+                        defaultValue={[currentRow || '']}
                         filterable={true}
                         options={[
                             {value: 'val_1', content: 'Value 1'},
@@ -71,7 +71,7 @@ export const FormElement: FC<FormProps> = ({rowIndex, onClose}) => {
                 </Col>
                 <Col s="12" m="12" l="12" className={styles.select}>
                     <Select
-                        defaultValue={[currentRow?.time || '']}
+                        defaultValue={[currentRow || '']}
                         options={[
                             {value: 'val_1', content: 'Value 1'},
                             {value: 'val_2', content: 'Value 2'},
@@ -109,17 +109,17 @@ export const FormElement: FC<FormProps> = ({rowIndex, onClose}) => {
                 </Col>
                 <Col s="12" m="12" l="12" className={styles.select}>
                     <div className={styles.radioButtons}>
-                        <label>Тип поставки </label>
+                        <label>График поставки </label>
                         <Radio
                             value="option 1"
-                            content="Регулярный"
+                            content="Ненормированный"
                             size="l"
                             checked={isRegular}
                             onChange={() => setIsRegular(true)}
                         />
                         <Radio
                             value="option 1"
-                            content="Постоянный"
+                            content="Регулярный"
                             size="l"
                             checked={!isRegular}
                             onChange={() => openScheduleModal()}

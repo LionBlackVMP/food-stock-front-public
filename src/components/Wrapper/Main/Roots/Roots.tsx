@@ -14,6 +14,7 @@ import {NeighborSearch} from '../Unit/NeighborSearch';
 import {StockOverview} from '../Unit/StockOverview';
 import {RecentArrivals} from '../Unit/RecentArrivals';
 import {ProtectedRoute} from '../../../ProtectedRoute';
+import {Revisions} from '../Unit/Revisions';
 const auth = {
     path: '/auth',
     element: <Auth />,
@@ -34,7 +35,7 @@ const unit = {
     element: <ProtectedRoute element={<Unit />} />,
     children: [
         {
-            path: 'unitsettings',
+            path: 'settings',
             element: <UnitSettings />,
         },
         {
@@ -52,6 +53,10 @@ const unit = {
         {
             path: 'recentarrivals',
             element: <RecentArrivals />,
+        },
+        {
+            path: 'revisions',
+            element: <Revisions />,
         },
     ],
 };

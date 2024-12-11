@@ -1,6 +1,6 @@
 import {PayloadAction, createAsyncThunk, createSlice} from '@reduxjs/toolkit';
 
-interface PaginationState {
+export interface PaginationState {
     page: number;
     pageSize: number;
 }
@@ -75,6 +75,7 @@ function createUnifiedSlice<T>(name: string) {
                 })
                 .addCase(fetchDataThunk.fulfilled, (state, action) => {
                     const fetchFrom = action.type?.split('/');
+
                     if (fetchFrom && fetchFrom[0] === 'stockOverview') {
                         state.data = action.payload.array;
                         state.filteredData = action.payload.array;

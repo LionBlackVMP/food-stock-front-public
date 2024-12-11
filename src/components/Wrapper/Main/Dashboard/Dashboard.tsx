@@ -30,7 +30,7 @@ const getTheme = (count: number) => {
 export const Dashboard: FC = () => {
     const dispatch = useAppDispatch();
     const {data, loading, error} = useSelector((state: RootState) => state.units);
-    console.log(data);
+
     useEffect(() => {
         // Загружаем данные, только если их нет
         if (data.length === 0) {
@@ -42,7 +42,7 @@ export const Dashboard: FC = () => {
     if (error) return <div>Error: {error}</div>;
 
     return (
-        <div>
+        <div className="container">
             <Row space={{s: '4', m: '4', l: '5'}}>
                 {data.map((el) => (
                     <Col key={el.id} s="12" m="4" l="3">

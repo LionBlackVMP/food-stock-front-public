@@ -19,6 +19,7 @@ import {
     getLocalNumber,
     getMeasurementUnit,
     setCloseProducts,
+    setColor,
     useAppDispatch,
 } from '@/hooks/hooks';
 import {fetchStockOverview, setPagination, setSearchQuery} from '@/redux/slices/stockOverviewSlice';
@@ -48,7 +49,7 @@ export const StockOverview: FC = () => {
     const paginatedData = useMemo(() => {
         const {page, pageSize} = pagination;
         const startIndex = (page - 1) * pageSize;
-
+        console.log(filteredData);
         return filteredData.slice(startIndex, startIndex + pageSize);
     }, [filteredData, pagination]);
 
@@ -69,6 +70,7 @@ export const StockOverview: FC = () => {
                 align: 'end' as 'end',
                 template: (item: any) => getLocalNumber(item.avg_weekday_expense, item.currency),
             },
+
             {
                 id: 'avg_weekend_expense',
                 name: 'Средний расход в выходные',
@@ -78,7 +80,17 @@ export const StockOverview: FC = () => {
             {
                 id: 'days_until_balance_runs_out',
                 name: 'Дата окончания',
-                template: (item: any) => setCloseProducts(item.days_until_balance_runs_out),
+                meta: {
+                    defaultSortOrder: 'asc',
+                    sort: true,
+                },
+                sortValue: (item: any) => item.days_until_balance_runs_out,
+                template: (item: any) => {
+                    const daysLeft = item.days_until_balance_runs_out;
+                    const color = setColor(daysLeft);
+
+                    return <span style={{color: color}}>{setCloseProducts(daysLeft)}</span>;
+                },
             },
             {
                 id: 'price_per_unit',
@@ -90,6 +102,11 @@ export const StockOverview: FC = () => {
                 id: 'balance_in_money',
                 name: 'Сумма на складе',
                 align: 'end' as 'end',
+                meta: {
+                    defaultSortOrder: 'asc',
+                    sort: true,
+                },
+                sortValue: (item: any) => item.balance_in_money,
                 template: (item: any) => getFormattedCurrency(item.balance_in_money, item.currency),
             },
         ];
@@ -114,7 +131,11 @@ export const StockOverview: FC = () => {
                             <h2 style={{textAlign: 'center'}}>Складские остатки</h2>
                             <Row
                                 space="2"
-                                style={{alignItems: 'center', justifyContent: 'space-between'}}
+                                style={{
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    padding: '10px 0',
+                                }}
                             >
                                 <Col s="6" m="6" l="6">
                                     <TextInput
@@ -159,7 +180,6 @@ export const StockOverview: FC = () => {
                                             width: '200px',
                                             height: 'auto',
                                             padding: '10px',
-                                            fontSize: '14px',
                                             marginLeft: 'auto',
                                             display: 'flex',
                                             justifyContent: 'center',

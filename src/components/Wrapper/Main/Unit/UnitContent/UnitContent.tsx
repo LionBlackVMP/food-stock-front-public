@@ -132,7 +132,7 @@ export const UnitContent: FC = () => {
             ),
         },
         {
-            title: 'Продукты, которые скоро закончатся',
+            title: 'Cкоро закончатся',
             content: (
                 <>
                     <Stock products={filteredCloseProducts} isEnded={false} />
@@ -146,7 +146,7 @@ export const UnitContent: FC = () => {
             ),
         },
         {
-            title: 'Продукты в стопе(закончились)',
+            title: 'Продукты в стопе',
             content: (
                 <>
                     <Stock products={filteredEndedProducts} isEnded={true} />
@@ -169,7 +169,7 @@ export const UnitContent: FC = () => {
                         width="max"
                         view="outlined-info"
                         size="xl"
-                        onClick={() => navigate(`/unit/${id}/unitsettings`)}
+                        onClick={() => navigate(`/unit/${id}/settings`)}
                     >
                         Настройки подразделения
                     </Button>
