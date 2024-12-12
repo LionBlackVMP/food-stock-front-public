@@ -25,7 +25,7 @@ export interface BaseState<T> {
     summ?: number;
 }
 
-function createUnifiedSlice<T>(name: string) {
+function createUnifiedSlice<T>(name: string, pageSize = 16) {
     const initialState: BaseState<T> = {
         data: [],
         filteredData: [],
@@ -34,7 +34,7 @@ function createUnifiedSlice<T>(name: string) {
         searchQuery: '',
         pagination: {
             page: 1,
-            pageSize: 16,
+            pageSize: pageSize,
         },
         selectedRowIds: [],
     };

@@ -9,7 +9,7 @@ import {
     setPagination,
     setSearchQuery,
     setSelectedRows,
-} from '@/redux/slices/orderHelperSlice';
+} from '@/redux/slices/commonTables/orderHelperSlice';
 import {
     Button,
     Card,
@@ -83,7 +83,7 @@ export const OrderHelper: FC = () => {
     return (
         <Row space="2">
             <Col />
-            <Col s="12" l="10" xl="10" xxl="8" xxxl="7">
+            <Col s="12" l="9" xxl="7" xxxl="5">
                 <Card
                     style={{
                         height: '950px',
@@ -129,6 +129,7 @@ export const OrderHelper: FC = () => {
                             </Col>
                         </Row>
                         <MyTable
+                            width="max"
                             data={paginatedData}
                             columns={columns}
                             onSelectionChange={(indexes: string[]) =>

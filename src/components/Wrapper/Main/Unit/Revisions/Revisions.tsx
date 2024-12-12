@@ -14,10 +14,9 @@ import {useNavigate, useParams} from 'react-router-dom';
 import styles from './Revisions.module.scss';
 import {RootState} from '@/redux/store';
 import {useSelector} from 'react-redux';
-import {useAppDispatch} from '@/hooks/hooks';
-import {setPagination, setSearchQuery} from '@/redux/slices/stockOverviewSlice';
-import {fetchRevisions} from '@/redux/slices/revisionsSlice';
-import moment from 'moment';
+import {removeSecondsFromDate, useAppDispatch} from '@/hooks/hooks';
+import {setPagination, setSearchQuery} from '@/redux/slices/commonTables/stockOverviewSlice';
+import {fetchRevisions} from '@/redux/slices/commonTables/revisionsSlice';
 
 const MyTable = withTableSorting(Table);
 
@@ -47,10 +46,6 @@ export const Revisions: FC = () => {
 
         return filteredData.slice(startIndex, startIndex + pageSize);
     }, [filteredData, pagination]);
-
-    const removeSecondsFromDate = (dateString: string): string => {
-        return moment(dateString, 'DD-MM-YYYY HH:mm:ss').format('DD-MM-YYYY HH:mm');
-    };
 
     const translatePeriod = (period: string): string => {
         if (period === 'Day') return 'День';
@@ -84,7 +79,7 @@ export const Revisions: FC = () => {
         <>
             <Row space="2">
                 <Col />
-                <Col l="12" xl="11" xxxl="9">
+                <Col l="12" xl="11" xxl="10" xxxl="7">
                     <Card
                         style={{
                             height: '950px',
@@ -102,7 +97,7 @@ export const Revisions: FC = () => {
                                 style={{
                                     alignItems: 'center',
                                     justifyContent: 'space-between',
-                                    padding: '10px 0',
+                                    padding: '20px 0',
                                 }}
                             >
                                 <Col s="6" m="6" l="6">
@@ -128,7 +123,7 @@ export const Revisions: FC = () => {
                                 </Col>
                             </Row>
 
-                            <MyTable data={paginatedData} columns={columns} />
+                            <MyTable data={paginatedData} columns={columns} width="max" />
                         </div>
                         <div>
                             <Row space="2" style={{marginTop: 'auto', alignItems: 'center'}}>

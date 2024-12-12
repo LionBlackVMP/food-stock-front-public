@@ -108,3 +108,21 @@ export const deleteSuplier = async (unitId: string, id: number) => {
         console.log(error);
     }
 };
+
+export const getRecentArrivals = async (id: string) => {
+    try {
+        const response = await axiosInstance.get(`unit/${id}/last_incomes`);
+        return response.data;
+    } catch (error) {
+        console.log(error);
+    }
+};
+
+export const getInvoices = async (id: string, invoiceId: string) => {
+    try {
+        const response = await axiosInstance.get(`unit/${id}/last_incomes/${invoiceId}`);
+        return response.data;
+    } catch (error) {
+        console.log(error);
+    }
+};

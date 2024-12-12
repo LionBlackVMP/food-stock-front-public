@@ -1,10 +1,6 @@
 import {FC} from 'react';
-import {Outlet, useLocation} from 'react-router-dom';
-import {UnitContent} from './UnitContent';
+import {Outlet} from 'react-router-dom';
 
 export const Unit: FC = () => {
-    const location = useLocation();
-    const isUnitPage = location.pathname === `/unit/${location.pathname.split('/')[2]}`;
-
-    return <div>{isUnitPage ? <UnitContent /> : <Outlet />}</div>;
+    return <Outlet />;
 };

@@ -83,11 +83,7 @@ export const NeighborSearch: FC = () => {
                                     />
                                 </Col>
 
-                                <MyTable
-                                    data={filteredData}
-                                    columns={columns}
-                                    // className={styles.child}
-                                />
+                                <MyTable data={filteredData} columns={columns} width="max" />
                             </Card>
                         </Col>
                     </Card>

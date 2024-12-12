@@ -163,142 +163,152 @@ export const UnitSettings: FC = () => {
 
     return (
         <>
-            <Row style={styleRow} space="2">
-                <Col s="12" m="7" l="7">
-                    <Card
-                        style={{
-                            height: '950px',
-                            margin: '20px 0',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'space-between',
-                            padding: '20px',
-                        }}
-                    >
-                        <div>
-                            <h2 style={{textAlign: 'center'}}>Настройки подразделения</h2>
-                            <Row
-                                space="2"
+            <Row space="2">
+                <Col />
+                <Col s="12" m="12" l="12" xxl="12" xxxl="8">
+                    <Row style={styleRow} space="2">
+                        <Col s="12" l="12" xl="8" xxxl="9">
+                            <Card
                                 style={{
-                                    alignItems: 'center',
+                                    height: '950px',
+                                    margin: '20px 0',
+                                    display: 'flex',
+                                    flexDirection: 'column',
                                     justifyContent: 'space-between',
-                                    padding: '10px 0',
+                                    padding: '20px',
                                 }}
                             >
-                                <Col s="6" m="6" l="6">
-                                    <TextInput
-                                        className={styles.search}
-                                        size="xl"
-                                        hasClear
-                                        placeholder="Поиск по имени"
-                                        type="text"
-                                        value={searchQuery}
-                                        onChange={(e) => handleSearchChange(e.target.value)}
-                                    />
-                                </Col>
-                                <Col s="6" m="4" l="4" xxl="3" style={{textAlign: 'right'}}>
-                                    <Button
-                                        className={styles.addUnitButton}
-                                        width="max"
-                                        view="outlined-action"
-                                        size="xl"
-                                        onClick={() => setOpen(true)}
+                                <div>
+                                    <h2 style={{textAlign: 'center'}}>Настройки подразделения</h2>
+                                    <Row
+                                        space="2"
+                                        style={{
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            padding: '10px 0',
+                                        }}
                                     >
-                                        Добавить поставщика
-                                    </Button>
-                                </Col>
-                            </Row>
+                                        <Col s="6" m="6" l="6">
+                                            <TextInput
+                                                className={styles.search}
+                                                size="xl"
+                                                hasClear
+                                                placeholder="Поиск по имени"
+                                                type="text"
+                                                value={searchQuery}
+                                                onChange={(e) => handleSearchChange(e.target.value)}
+                                            />
+                                        </Col>
+                                        <Col s="6" m="4" l="4" xxl="3" style={{textAlign: 'right'}}>
+                                            <Button
+                                                className={styles.addUnitButton}
+                                                width="max"
+                                                view="outlined-action"
+                                                size="xl"
+                                                onClick={() => setOpen(true)}
+                                            >
+                                                Добавить поставщика
+                                            </Button>
+                                        </Col>
+                                    </Row>
 
-                            <MyTable
-                                data={paginatedData} // Передаем отфильтрованные данные
-                                columns={columns}
-                                rowActionsSize="xl"
-                                //@ts-ignore
-                                getRowActions={getRowActions}
-                            />
-                            {open && (
-                                <Modal open={open} onClose={handleCloseModal}>
-                                    <FormElement
-                                        rowIndex={rowIndex}
-                                        onClose={handleCloseModal}
-                                        suppliers={[]}
-                                        deliveryTypes={[]}
-                                    />
-                                </Modal>
-                            )}
-                        </div>
-                        <div>
-                            <Row space="2" style={{marginTop: 'auto', alignItems: 'center'}}>
-                                <Col s="12" m="6">
-                                    <Pagination
-                                        page={pagination.page}
-                                        pageSize={pagination.pageSize}
-                                        total={filteredData.length}
-                                        onUpdate={handlePageChange}
-                                    />
-                                </Col>
-                                <Col s="12" m="6" style={{textAlign: 'right'}}>
-                                    <Button
-                                        className={styles.addUnitButton}
+                                    <MyTable
+                                        data={paginatedData}
+                                        columns={columns}
+                                        rowActionsSize="xl"
+                                        // @ts-ignore
+                                        getRowActions={getRowActions}
                                         width="max"
-                                        view="outlined-action"
-                                        size="xl"
-                                    >
-                                        Some button
-                                    </Button>
-                                </Col>
-                            </Row>
-                        </div>
-                    </Card>
-                    <Col />
-                </Col>
-                <Col s="12" m="5" l="5">
-                    <Card style={style} theme="normal">
-                        <Row style={styleRow} space="2">
-                            <Col s="12" m="12" l="12">
-                                <div>Какие ревизии проводятся в пиццерии: </div>
-                            </Col>
-                            {checkboxes.map(({value, content, checked, onChange}) => (
-                                <Col s="12" m="12" l="12" key={value}>
-                                    <Checkbox
-                                        value={value}
-                                        content={content}
-                                        size="l"
-                                        checked={checked}
-                                        onChange={onChange}
                                     />
-                                </Col>
-                            ))}
-                        </Row>
-                        <Row style={styleRow} space="2">
-                            <Col s="12" m="10" l="8">
-                                <TextInput
-                                    size="l"
-                                    className={styles.tel}
-                                    label="Контакт пиццерии:"
-                                    hasClear
-                                    placeholder="(+7) 921 123 32 52"
-                                    type="text"
-                                    value={data?.contact_phone}
-                                    onChange={handleChange}
-                                />
-                            </Col>
-                        </Row>
-                        <Row style={styleRow} space="2">
-                            <Col s="6" m="6" l="4">
-                                <Button
-                                    className={styles.saveButton}
-                                    width="max"
-                                    view="outlined-success"
-                                    size="xl"
-                                    // onClick={() => setOpen(true)}
-                                >
-                                    Сохранить
-                                </Button>
-                            </Col>
-                        </Row>
-                    </Card>
+                                    {open && (
+                                        <Modal open={open} onClose={handleCloseModal}>
+                                            <FormElement
+                                                rowIndex={rowIndex}
+                                                onClose={handleCloseModal}
+                                                suppliers={[]}
+                                                deliveryTypes={[]}
+                                            />
+                                        </Modal>
+                                    )}
+                                </div>
+                                <div>
+                                    <Row
+                                        space="2"
+                                        style={{marginTop: 'auto', alignItems: 'center'}}
+                                    >
+                                        <Col s="12" m="6">
+                                            <Pagination
+                                                page={pagination.page}
+                                                pageSize={pagination.pageSize}
+                                                total={filteredData.length}
+                                                onUpdate={handlePageChange}
+                                            />
+                                        </Col>
+                                        <Col s="12" m="6" style={{textAlign: 'right'}}>
+                                            <Button
+                                                className={styles.addUnitButton}
+                                                width="max"
+                                                view="outlined-action"
+                                                size="xl"
+                                            >
+                                                Some button
+                                            </Button>
+                                        </Col>
+                                    </Row>
+                                </div>
+                            </Card>
+                            <Col />
+                        </Col>
+                        <Col s="12" l="12" xl="4" xxxl="3">
+                            <Card style={style} theme="normal">
+                                <Row style={styleRow} space="2">
+                                    <Col s="12" m="12" l="12">
+                                        <div>Какие ревизии проводятся в пиццерии: </div>
+                                    </Col>
+                                    {checkboxes.map(({value, content, checked, onChange}) => (
+                                        <Col s="12" m="12" l="12" key={value}>
+                                            <Checkbox
+                                                value={value}
+                                                content={content}
+                                                size="l"
+                                                checked={checked}
+                                                onChange={onChange}
+                                            />
+                                        </Col>
+                                    ))}
+                                </Row>
+                                <Row style={styleRow} space="2">
+                                    <Col s="12" m="10" l="8">
+                                        <TextInput
+                                            size="l"
+                                            className={styles.tel}
+                                            label="Контакт пиццерии:"
+                                            hasClear
+                                            placeholder="(+7) 921 123 32 52"
+                                            type="text"
+                                            value={data?.contact_phone}
+                                            onChange={handleChange}
+                                        />
+                                    </Col>
+                                </Row>
+                                <Row style={styleRow} space="2">
+                                    <Col s="6" m="6" l="4">
+                                        <Button
+                                            className={styles.saveButton}
+                                            width="max"
+                                            view="outlined-success"
+                                            size="xl"
+                                            // onClick={() => setOpen(true)}
+                                        >
+                                            Сохранить
+                                        </Button>
+                                    </Col>
+                                </Row>
+                            </Card>
+                        </Col>
+                    </Row>
                 </Col>
+                <Col />
             </Row>
         </>
     );

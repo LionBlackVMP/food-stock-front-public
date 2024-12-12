@@ -27,61 +27,6 @@ export const setEndedProducts = (time: string): string => {
     return `Закончилось ${diffInDays} дней назад`;
 };
 
-// const getCorrectText = (value: number, one: string, few: string, many: string): string => {
-//     const lastDigit = value % 10;
-//     const isTeen = Math.floor((value % 100) / 10) === 1;
-
-//     if (value === 0) return '';
-//     if (!isTeen) {
-//         if (lastDigit === 1) return `${value} ${one}`;
-//         if (lastDigit >= 2 && lastDigit <= 4) return `${value} ${few}`;
-//     }
-//     return `${value} ${many}`;
-// };
-
-// export const formatTimeToDaysAndHours = (seconds: number): string => {
-//     const secondsInHour = 3600;
-//     const secondsInDay = 86400;
-
-//     const days = Math.floor(seconds / secondsInDay);
-//     const hours = Math.floor((seconds % secondsInDay) / secondsInHour);
-
-//     const daysText = getCorrectText(days, 'день', 'дня', 'дней');
-//     const hoursText = getCorrectText(hours, 'час', 'часа', 'часов');
-
-//     if (days > 0 && hours > 0) {
-//         return `Осталось ${daysText} и ${hoursText}`;
-//     } else if (days > 0) {
-//         return `Осталось ${daysText}`;
-//     } else if (hours > 0) {
-//         return `Осталось ${hoursText}`;
-//     } else {
-//         return 'Осталось меньше часа';
-//     }
-// };
-
-// export const setCloseProducts = (time: number): string => {
-//     let query = '';
-//     const lastDigit = time % 10;
-//     const isTeen = Math.floor((time % 100) / 10) === 1;
-
-//     if (time === 0) {
-//         query = `Осталось меньше дня`;
-//     } else if (!isTeen) {
-//         if (lastDigit === 1) {
-//             query = `Остался ${time} день`;
-//         } else if (lastDigit >= 2 && lastDigit <= 4) {
-//             query = `Осталось ${time} дня`;
-//         } else {
-//             query = `Осталось ${time} дней`;
-//         }
-//     } else {
-//         query = `Осталось ${time} дней`;
-//     }
-
-//     return query;
-// };
-
 const getCorrectText = (value: number, one: string, few: string, many: string): string => {
     const lastDigit = value % 10;
     const isTeen = Math.floor((value % 100) / 10) === 1;
@@ -216,4 +161,8 @@ export const setColor = (daysLeft: number) => {
     }
 
     return color;
+};
+
+export const removeSecondsFromDate = (dateString: string): string => {
+    return moment(dateString, 'DD-MM-YYYY HH:mm:ss').format('DD-MM-YYYY HH:mm');
 };

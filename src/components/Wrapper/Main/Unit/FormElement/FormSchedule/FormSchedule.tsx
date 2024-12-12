@@ -59,6 +59,7 @@ export const FormSchedule: React.FC<FormScheduleProps> = ({onClose}) => {
                 </Col>
                 <Col s="12" m="12" l="12" className={styles.select}>
                     <MyTable
+                        width="max"
                         className={styles.content}
                         data={scheduleData}
                         columns={columns}

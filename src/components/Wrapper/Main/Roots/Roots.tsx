@@ -15,6 +15,9 @@ import {StockOverview} from '../Unit/StockOverview';
 import {RecentArrivals} from '../Unit/RecentArrivals';
 import {ProtectedRoute} from '../../../ProtectedRoute';
 import {Revisions} from '../Unit/Revisions';
+import {Invoices} from '../Unit/Invoices';
+import {Arrivals} from '../Unit/Arrivals';
+import {UnitContent} from '../Unit/UnitContent';
 const auth = {
     path: '/auth',
     element: <Auth />,
@@ -30,10 +33,29 @@ const auth = {
     ],
 };
 
+const arrivals = {
+    path: 'recentarrivals',
+    element: <Arrivals />,
+    children: [
+        {
+            index: true,
+            element: <RecentArrivals />,
+        },
+        {
+            path: ':invoiceId',
+            element: <Invoices />,
+        },
+    ],
+};
+
 const unit = {
     path: '/unit/:id',
     element: <ProtectedRoute element={<Unit />} />,
     children: [
+        {
+            index: true,
+            element: <UnitContent />,
+        },
         {
             path: 'settings',
             element: <UnitSettings />,
@@ -50,14 +72,12 @@ const unit = {
             path: 'stockoverview',
             element: <StockOverview />,
         },
-        {
-            path: 'recentarrivals',
-            element: <RecentArrivals />,
-        },
+
         {
             path: 'revisions',
             element: <Revisions />,
         },
+        arrivals,
     ],
 };
 

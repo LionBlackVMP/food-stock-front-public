@@ -22,7 +22,11 @@ import {
     setColor,
     useAppDispatch,
 } from '@/hooks/hooks';
-import {fetchStockOverview, setPagination, setSearchQuery} from '@/redux/slices/stockOverviewSlice';
+import {
+    fetchStockOverview,
+    setPagination,
+    setSearchQuery,
+} from '@/redux/slices/commonTables/stockOverviewSlice';
 
 const MyTable = withTableSorting(Table);
 
@@ -116,7 +120,7 @@ export const StockOverview: FC = () => {
         <>
             <Row space="2">
                 <Col />
-                <Col s="12">
+                <Col s="12" xxxl="10">
                     <Card
                         style={{
                             height: '950px',
@@ -134,7 +138,7 @@ export const StockOverview: FC = () => {
                                 style={{
                                     alignItems: 'center',
                                     justifyContent: 'space-between',
-                                    padding: '10px 0',
+                                    padding: '20px 0',
                                 }}
                             >
                                 <Col s="6" m="6" l="6">
@@ -160,7 +164,7 @@ export const StockOverview: FC = () => {
                                 </Col>
                             </Row>
 
-                            <MyTable data={paginatedData} columns={columns} />
+                            <MyTable data={paginatedData} columns={columns} width="max" />
                         </div>
                         <div>
                             <Row space="2" style={{marginTop: 'auto', alignItems: 'center'}}>

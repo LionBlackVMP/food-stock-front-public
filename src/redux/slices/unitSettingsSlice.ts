@@ -1,5 +1,5 @@
 import {deleteSuplier, getUnitSettings} from './../../api/units';
-import {PaginationState} from './tableSlice';
+import {PaginationState} from './commonTables/tableSlice';
 
 import {PayloadAction, createAsyncThunk, createSlice} from '@reduxjs/toolkit';
 
