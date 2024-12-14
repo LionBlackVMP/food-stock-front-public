@@ -1,8 +1,14 @@
-import {PayloadAction, createAsyncThunk, createSlice} from '@reduxjs/toolkit';
+import {getSortedData} from '@/hooks/hooks';
+import {Draft, PayloadAction, createAsyncThunk, createSlice} from '@reduxjs/toolkit';
 
 export interface PaginationState {
     page: number;
     pageSize: number;
+}
+
+interface SortMeta {
+    order: string;
+    column: string;
 }
 
 export const fetchData = (name: string) =>
@@ -17,18 +23,21 @@ export const fetchData = (name: string) =>
 export interface BaseState<T> {
     data: T[];
     filteredData: T[];
+    sortedData: T[];
     loading: boolean;
     error: string | null;
     searchQuery: string;
     pagination: PaginationState;
     selectedRowIds: string[];
     summ?: number;
+    sortMeta: SortMeta;
 }
 
 function createUnifiedSlice<T>(name: string, pageSize = 16) {
     const initialState: BaseState<T> = {
         data: [],
         filteredData: [],
+        sortedData: [],
         loading: false,
         error: null,
         searchQuery: '',
@@ -37,6 +46,10 @@ function createUnifiedSlice<T>(name: string, pageSize = 16) {
             pageSize: pageSize,
         },
         selectedRowIds: [],
+        sortMeta: {
+            order: '',
+            column: '',
+        },
     };
 
     const fetchDataThunk = fetchData(name);
@@ -47,10 +60,26 @@ function createUnifiedSlice<T>(name: string, pageSize = 16) {
         reducers: {
             setSearchQuery: (state, action: PayloadAction<string>) => {
                 state.searchQuery = action.payload;
-                state.filteredData = state.data.filter((item) =>
+
+                if (!state.searchQuery) {
+                    const sortedData = getSortedData(
+                        state.sortMeta.column,
+                        state.sortMeta.order,
+                        state.data,
+                    );
+
+                    state.sortedData = sortedData;
+                }
+
+                state.filteredData = state.sortedData.filter((item) =>
                     JSON.stringify(item).toLowerCase().includes(action.payload.toLowerCase()),
                 );
             },
+            setfilteredData: (state, action: PayloadAction<T[]>) => {
+                state.filteredData = action.payload as Draft<T>[];
+                state.sortedData = action.payload as Draft<T>[];
+            },
+
             setPagination: (state, action: PayloadAction<PaginationState>) => {
                 state.pagination = action.payload;
             },
@@ -66,6 +95,24 @@ function createUnifiedSlice<T>(name: string, pageSize = 16) {
                 );
                 state.selectedRowIds = [];
             },
+            setSortedData: (
+                state,
+                action: PayloadAction<{order: 'asc' | 'desc'; column: string}>,
+            ) => {
+                const {order, column} = action.payload;
+
+                state.sortMeta.order = order;
+                state.sortMeta.column = column;
+
+                const sortedData = getSortedData(
+                    state.sortMeta.column,
+                    state.sortMeta.order,
+                    state.filteredData,
+                );
+
+                state.filteredData = sortedData;
+                state.sortedData = sortedData;
+            },
         },
         extraReducers: (builder) => {
             builder
@@ -75,15 +122,17 @@ function createUnifiedSlice<T>(name: string, pageSize = 16) {
                 })
                 .addCase(fetchDataThunk.fulfilled, (state, action) => {
                     const fetchFrom = action.type?.split('/');
+                    state.loading = false;
 
                     if (fetchFrom && fetchFrom[0] === 'stockOverview') {
                         state.data = action.payload.array;
                         state.filteredData = action.payload.array;
+                        state.sortedData = action.payload.array;
                         state.summ = action.payload.summ;
                     } else {
-                        state.loading = false;
                         state.data = action.payload;
                         state.filteredData = action.payload;
+                        state.sortedData = action.payload;
                     }
                 })
                 .addCase(fetchDataThunk.rejected, (state, action) => {

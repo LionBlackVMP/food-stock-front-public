@@ -14,7 +14,13 @@ const orderHelperSlice = createUnifiedSlice<OrderHelperData>('orderHelper');
 export const fetchOrderHelper = (id: string) =>
     fetchData('orderHelper')({apiFunction: getOrderHelper, id});
 
-export const {setSearchQuery, setPagination, setSelectedRows, deleteSelectedRows} =
-    orderHelperSlice.actions;
+export const {
+    setSearchQuery,
+    setPagination,
+    setSelectedRows,
+    deleteSelectedRows,
+    setfilteredData,
+    setSortedData,
+} = orderHelperSlice.actions;
 
 export default orderHelperSlice.reducer;

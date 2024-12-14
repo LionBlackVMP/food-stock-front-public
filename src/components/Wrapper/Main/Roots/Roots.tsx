@@ -42,7 +42,7 @@ const arrivals = {
             element: <RecentArrivals />,
         },
         {
-            path: ':invoiceId',
+            path: 'invoice',
             element: <Invoices />,
         },
     ],

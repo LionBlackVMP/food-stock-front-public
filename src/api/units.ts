@@ -99,6 +99,11 @@ export const getUnitSettings = async (id: string) => {
     }
 };
 
+export const getAvailableSuppliers = async (unitId: string) => {
+    const response = await axiosInstance.get(`unit/${unitId}/available_suppliers`);
+    return response.data;
+};
+
 export const deleteSuplier = async (unitId: string, id: number) => {
     try {
         const response = await axiosInstance.delete(`unit/${unitId}/settings/${id}`);
@@ -110,19 +115,16 @@ export const deleteSuplier = async (unitId: string, id: number) => {
 };
 
 export const getRecentArrivals = async (id: string) => {
-    try {
-        const response = await axiosInstance.get(`unit/${id}/last_incomes`);
-        return response.data;
-    } catch (error) {
-        console.log(error);
-    }
+    const response = await axiosInstance.get(`unit/${id}/last_incomes`);
+    return response.data;
 };
 
 export const getInvoices = async (id: string, invoiceId: string) => {
-    try {
-        const response = await axiosInstance.get(`unit/${id}/last_incomes/${invoiceId}`);
-        return response.data;
-    } catch (error) {
-        console.log(error);
-    }
+    const response = await axiosInstance.get(`unit/${id}/last_incomes/invoice`, {
+        params: {
+            invoice_number: invoiceId,
+        },
+    });
+
+    return response.data;
 };

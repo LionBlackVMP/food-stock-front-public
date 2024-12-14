@@ -9,7 +9,7 @@ import {
     withTableSorting,
 } from '@gravity-ui/uikit';
 import {FC, useEffect, useMemo, useState} from 'react';
-import {useNavigate, useParams} from 'react-router-dom';
+import {useNavigate, useParams, useSearchParams} from 'react-router-dom';
 
 import styles from './Invoices.module.scss';
 import {RootState} from '@/redux/store';
@@ -22,13 +22,16 @@ const MyTable = withTableSorting(Table);
 export const Invoices: FC = () => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
-    const {id, invoiceId} = useParams();
+    const {id} = useParams();
+    const [searchParams] = useSearchParams();
+    const invoiceId = searchParams.get('invoice_number');
     const {filteredData, pagination, searchQuery} = useSelector(
         (state: RootState) => state.invoices,
     );
     const [sum, setSum] = useState(0);
 
     useEffect(() => {
+        console.log(invoiceId);
         if (id && invoiceId) {
             dispatch(fetchInvoices({id, invoiceId}));
         }

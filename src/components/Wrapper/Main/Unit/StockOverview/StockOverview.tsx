@@ -5,6 +5,7 @@ import {
     Pagination,
     Row,
     Table,
+    TableSortState,
     TextInput,
     withTableSorting,
 } from '@gravity-ui/uikit';
@@ -26,6 +27,8 @@ import {
     fetchStockOverview,
     setPagination,
     setSearchQuery,
+    setSortedData,
+    setfilteredData,
 } from '@/redux/slices/commonTables/stockOverviewSlice';
 
 const MyTable = withTableSorting(Table);
@@ -34,7 +37,7 @@ export const StockOverview: FC = () => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const {id} = useParams();
-    const {filteredData, pagination, searchQuery, summ} = useSelector(
+    const {filteredData, pagination, searchQuery, summ, data} = useSelector(
         (state: RootState) => state.stockOverview,
     );
 
@@ -49,13 +52,6 @@ export const StockOverview: FC = () => {
     const handlePageChange = (page: number) => {
         dispatch(setPagination({...pagination, page}));
     };
-
-    const paginatedData = useMemo(() => {
-        const {page, pageSize} = pagination;
-        const startIndex = (page - 1) * pageSize;
-        console.log(filteredData);
-        return filteredData.slice(startIndex, startIndex + pageSize);
-    }, [filteredData, pagination]);
 
     const columns = useMemo(() => {
         return [
@@ -88,7 +84,8 @@ export const StockOverview: FC = () => {
                     defaultSortOrder: 'asc',
                     sort: true,
                 },
-                sortValue: (item: any) => item.days_until_balance_runs_out,
+
+                // sortValue: (item: any) => item,
                 template: (item: any) => {
                     const daysLeft = item.days_until_balance_runs_out;
                     const color = setColor(daysLeft);
@@ -116,11 +113,30 @@ export const StockOverview: FC = () => {
         ];
     }, [filteredData]);
 
+    const paginatedData = useMemo(() => {
+        const {page, pageSize} = pagination;
+        const startIndex = (page - 1) * pageSize;
+
+        return filteredData.slice(startIndex, startIndex + pageSize);
+    }, [filteredData, pagination]);
+
+    const sortValues = (state: TableSortState) => {
+        if (state.length === 0) {
+            dispatch(setfilteredData(data));
+
+            return searchQuery && handleSearchChange(searchQuery);
+        }
+
+        const {order, column}: {order: 'asc' | 'desc'; column: string} = state[0];
+
+        dispatch(setSortedData({order, column}));
+    };
+
     return (
         <>
             <Row space="2">
                 <Col />
-                <Col s="12" xxxl="10">
+                <Col s="12">
                     <Card
                         style={{
                             height: '950px',
@@ -138,7 +154,7 @@ export const StockOverview: FC = () => {
                                 style={{
                                     alignItems: 'center',
                                     justifyContent: 'space-between',
-                                    padding: '20px 0',
+                                    padding: '10px 0',
                                 }}
                             >
                                 <Col s="6" m="6" l="6">
@@ -164,7 +180,12 @@ export const StockOverview: FC = () => {
                                 </Col>
                             </Row>
 
-                            <MyTable data={paginatedData} columns={columns} width="max" />
+                            <MyTable
+                                data={paginatedData}
+                                columns={columns}
+                                onSortStateChange={sortValues}
+                                width="max"
+                            />
                         </div>
                         <div>
                             <Row space="2" style={{marginTop: 'auto', alignItems: 'center'}}>

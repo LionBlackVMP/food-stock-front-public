@@ -5,6 +5,7 @@ import {
     Pagination,
     Row,
     Table,
+    TableSortState,
     TextInput,
     withTableSorting,
 } from '@gravity-ui/uikit';
@@ -15,8 +16,14 @@ import styles from './Revisions.module.scss';
 import {RootState} from '@/redux/store';
 import {useSelector} from 'react-redux';
 import {removeSecondsFromDate, useAppDispatch} from '@/hooks/hooks';
-import {setPagination, setSearchQuery} from '@/redux/slices/commonTables/stockOverviewSlice';
-import {fetchRevisions} from '@/redux/slices/commonTables/revisionsSlice';
+
+import {
+    fetchRevisions,
+    setPagination,
+    setSearchQuery,
+    setSortedData,
+    setfilteredData,
+} from '@/redux/slices/commonTables/revisionsSlice';
 
 const MyTable = withTableSorting(Table);
 
@@ -24,7 +31,7 @@ export const Revisions: FC = () => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const {id} = useParams();
-    const {filteredData, pagination, searchQuery} = useSelector(
+    const {filteredData, pagination, searchQuery, data} = useSelector(
         (state: RootState) => state.revisions,
     );
 
@@ -46,6 +53,17 @@ export const Revisions: FC = () => {
 
         return filteredData.slice(startIndex, startIndex + pageSize);
     }, [filteredData, pagination]);
+
+    const sortValues = (state: TableSortState) => {
+        if (state.length === 0) {
+            dispatch(setfilteredData(data));
+            return searchQuery && handleSearchChange(searchQuery);
+        }
+
+        const {order, column}: {order: 'asc' | 'desc'; column: string} = state[0];
+
+        dispatch(setSortedData({order, column}));
+    };
 
     const translatePeriod = (period: string): string => {
         if (period === 'Day') return 'День';
@@ -123,7 +141,12 @@ export const Revisions: FC = () => {
                                 </Col>
                             </Row>
 
-                            <MyTable data={paginatedData} columns={columns} width="max" />
+                            <MyTable
+                                data={paginatedData}
+                                columns={columns}
+                                width="max"
+                                onSortStateChange={sortValues}
+                            />
                         </div>
                         <div>
                             <Row space="2" style={{marginTop: 'auto', alignItems: 'center'}}>

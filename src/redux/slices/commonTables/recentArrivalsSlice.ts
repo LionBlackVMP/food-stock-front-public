@@ -12,7 +12,13 @@ const recentArrivalsSlice = createUnifiedSlice<RecentArrivals>('recentArrivals',
 export const fetchRecentArrivals = (id: string) =>
     fetchData('recentArrivals')({apiFunction: getRecentArrivals, id});
 
-export const {setSearchQuery, setPagination, setSelectedRows, deleteSelectedRows} =
-    recentArrivalsSlice.actions;
+export const {
+    setSearchQuery,
+    setPagination,
+    setSelectedRows,
+    deleteSelectedRows,
+    setfilteredData,
+    setSortedData,
+} = recentArrivalsSlice.actions;
 
 export default recentArrivalsSlice.reducer;

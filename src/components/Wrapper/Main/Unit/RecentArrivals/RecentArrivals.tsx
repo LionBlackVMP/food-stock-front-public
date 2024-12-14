@@ -5,6 +5,7 @@ import {
     Pagination,
     Row,
     Table,
+    TableSortState,
     TextInput,
     withTableSorting,
 } from '@gravity-ui/uikit';
@@ -19,6 +20,8 @@ import {
     fetchRecentArrivals,
     setPagination,
     setSearchQuery,
+    setSortedData,
+    setfilteredData,
 } from '@/redux/slices/commonTables/recentArrivalsSlice';
 
 const MyTable = withTableSorting(Table);
@@ -27,7 +30,7 @@ export const RecentArrivals: FC = () => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const {id} = useParams();
-    const {filteredData, pagination, searchQuery} = useSelector(
+    const {filteredData, pagination, searchQuery, data} = useSelector(
         (state: RootState) => state.recentArrivals,
     );
     const [sum, setSum] = useState(0);
@@ -55,6 +58,17 @@ export const RecentArrivals: FC = () => {
 
         return filteredData.slice(startIndex, startIndex + pageSize);
     }, [filteredData, pagination]);
+
+    const sortValues = (state: TableSortState) => {
+        if (state.length === 0) {
+            dispatch(setfilteredData(data));
+            return searchQuery && handleSearchChange(searchQuery);
+        }
+
+        const {order, column}: {order: 'asc' | 'desc'; column: string} = state[0];
+
+        dispatch(setSortedData({order, column}));
+    };
 
     const columns = useMemo(() => {
         return [
@@ -96,7 +110,7 @@ export const RecentArrivals: FC = () => {
                         size="m"
                         onClick={() =>
                             navigate(
-                                `/unit/${id}/recentarrivals/${encodeURIComponent(item.invoice_number)}`,
+                                `/unit/${id}/recentarrivals/invoice?invoice_number=${encodeURIComponent(item.invoice_number)}`,
                             )
                         }
                     >
@@ -155,7 +169,12 @@ export const RecentArrivals: FC = () => {
                                 </Col>
                             </Row>
 
-                            <MyTable data={paginatedData} columns={columns} width="max" />
+                            <MyTable
+                                data={paginatedData}
+                                columns={columns}
+                                width="max"
+                                onSortStateChange={sortValues}
+                            />
                         </div>
                         <div>
                             <Row space="2" style={{marginTop: 'auto', alignItems: 'center'}}>

@@ -1,4 +1,4 @@
-import {FC, useState} from 'react';
+import {FC, Fragment, useState} from 'react';
 import {Button, Col, Modal, Radio, Row, Select, TextInput} from '@gravity-ui/uikit';
 import styles from './FormElement.module.scss';
 import {useSelector} from 'react-redux';
@@ -14,8 +14,8 @@ interface FormProps {
 
 export const FormElement: FC<FormProps> = ({onClose}) => {
     // const dispatch = useDispatch<AppDispatch>();
-    const data = useSelector((state: RootState) => state.settings.data);
-    console.log(data);
+    const {availableSuppliers} = useSelector((state: RootState) => state.settings);
+    console.log(availableSuppliers);
 
     const currentRow = null;
     const [days, setDays] = useState<string>('');
@@ -57,32 +57,45 @@ export const FormElement: FC<FormProps> = ({onClose}) => {
                     <Select
                         defaultValue={[currentRow || '']}
                         filterable={true}
-                        options={[
-                            {value: 'val_1', content: 'Value 1'},
-                            {value: 'val_2', content: 'Value 2'},
-                            {value: 'val_3', content: 'Value 3'},
-                            {value: 'val_4', content: 'Value 4'},
-                        ]}
+                        options={availableSuppliers.suppliers.map((supplier) => ({
+                            value: supplier.id,
+                            content: supplier.name,
+                        }))}
                         size="xl"
                         width="max"
                         label="Поставщик"
                         id="supplier"
-                    ></Select>
+                        renderPopup={({renderList, renderFilter}) => (
+                            <Fragment>
+                                {renderFilter()}
+                                <div style={{maxHeight: '250px', overflowY: 'auto'}}>
+                                    {renderList()}
+                                </div>
+                            </Fragment>
+                        )}
+                    />
                 </Col>
                 <Col s="12" m="12" l="12" className={styles.select}>
                     <Select
                         defaultValue={[currentRow || '']}
-                        options={[
-                            {value: 'val_1', content: 'Value 1'},
-                            {value: 'val_2', content: 'Value 2'},
-                            {value: 'val_3', content: 'Value 3'},
-                            {value: 'val_4', content: 'Value 4'},
-                        ]}
+                        filterable={true}
+                        options={availableSuppliers.stocks.map((supplier) => ({
+                            value: supplier.id.toString(),
+                            content: supplier.name,
+                        }))}
                         size="xl"
                         width="max"
                         label="Вид поставки"
                         id="deliveryType"
-                    ></Select>
+                        renderPopup={({renderList, renderFilter}) => (
+                            <Fragment>
+                                {renderFilter()}
+                                <div style={{maxHeight: '250px', overflowY: 'auto'}}>
+                                    {renderList()}
+                                </div>
+                            </Fragment>
+                        )}
+                    />
                 </Col>
                 <Col s="12" m="6" l="6" className={styles.select}>
                     <TextInput

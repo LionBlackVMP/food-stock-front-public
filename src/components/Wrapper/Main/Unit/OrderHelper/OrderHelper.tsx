@@ -9,6 +9,8 @@ import {
     setPagination,
     setSearchQuery,
     setSelectedRows,
+    setSortedData,
+    setfilteredData,
 } from '@/redux/slices/commonTables/orderHelperSlice';
 import {
     Button,
@@ -18,6 +20,7 @@ import {
     Pagination,
     Row,
     Table,
+    TableSortState,
     TextInput,
     withTableSelection,
     withTableSorting,
@@ -42,7 +45,7 @@ export const OrderHelper: FC = () => {
     const dispatch = useAppDispatch();
     const {id} = useParams();
     const [open, setOpen] = useState(false);
-    const {filteredData, pagination, searchQuery, selectedRowIds} = useSelector(
+    const {filteredData, pagination, searchQuery, selectedRowIds, data} = useSelector(
         (state: RootState) => state.orderHelper,
     );
 
@@ -61,6 +64,17 @@ export const OrderHelper: FC = () => {
     const handleDelete = () => {
         dispatch(deleteSelectedRows());
         setOpen(false);
+    };
+
+    const sortValues = (state: TableSortState) => {
+        if (state.length === 0) {
+            dispatch(setfilteredData(data));
+            return searchQuery && handleSearchChange(searchQuery);
+        }
+
+        const {order, column}: {order: 'asc' | 'desc'; column: string} = state[0];
+
+        dispatch(setSortedData({order, column}));
     };
 
     const getEndTime = (data: OrderHelperData[]) => {
@@ -135,6 +149,7 @@ export const OrderHelper: FC = () => {
                             onSelectionChange={(indexes: string[]) =>
                                 dispatch(setSelectedRows(indexes))
                             }
+                            onSortStateChange={sortValues}
                             selectedIds={selectedRowIds.map(String)}
                         />
                     </div>

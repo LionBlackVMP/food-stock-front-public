@@ -70,12 +70,12 @@ export const UnitSettings: FC = () => {
 
     useEffect(() => {
         if (data?.contact_phone) {
-            setContactPhone(data.contact_phone); // Если контакт уже есть, установить в локальное состояние
+            setContactPhone(data.contact_phone);
         }
-    }, [data?.contact_phone]); // Слушаем изменения data?.contact_phone
+    }, [data?.contact_phone]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setContactPhone(e.target.value); // Обновление значения при изменении
+        setContactPhone(e.target.value);
     };
 
     useEffect(() => {
@@ -97,7 +97,6 @@ export const UnitSettings: FC = () => {
         return filteredData.slice(startIndex, startIndex + pageSize);
     }, [filteredData, pagination]);
 
-    console.log(data.contact_phone);
     const [open, setOpen] = useState(false);
     const [rowIndex, setRowIndex] = useState<number | null>(null);
 

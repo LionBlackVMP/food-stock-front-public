@@ -1,4 +1,4 @@
-import {deleteSuplier, getUnitSettings} from './../../api/units';
+import {deleteSuplier, getAvailableSuppliers, getUnitSettings} from './../../api/units';
 import {PaginationState} from './commonTables/tableSlice';
 
 import {PayloadAction, createAsyncThunk, createSlice} from '@reduxjs/toolkit';
@@ -25,8 +25,29 @@ interface UnitSettingsData {
     suppliers: Supplier[];
 }
 
+interface Stock {
+    id: number;
+    name: string;
+}
+
+interface AvailableSupplier {
+    id: string;
+    name: string;
+}
+
+interface AvailableSuppliers {
+    stocks: Stock[];
+    suppliers: AvailableSupplier[];
+}
+
+interface GetUnitSettingsData {
+    unitSettings: UnitSettingsData;
+    availableSuppliers: AvailableSuppliers;
+}
+
 interface UnitSettings {
     data: UnitSettingsData;
+    availableSuppliers: AvailableSuppliers;
     filteredData: Supplier[];
     loading: boolean;
     error: string | null;
@@ -35,12 +56,15 @@ interface UnitSettings {
     summ?: number;
 }
 
-export const fetchSetings = createAsyncThunk<UnitSettingsData, string>(
+export const fetchSetings = createAsyncThunk<GetUnitSettingsData, string>(
     'settings/fetchSetings',
     async (id: string) => {
-        const response = await getUnitSettings(id);
+        const [unitSettings, availableSuppliers] = await Promise.all([
+            getUnitSettings(id),
+            getAvailableSuppliers(id),
+        ]);
 
-        return response.data;
+        return {unitSettings: unitSettings.data, availableSuppliers: availableSuppliers.data};
     },
 );
 
@@ -57,6 +81,10 @@ const initialState: UnitSettings = {
         contact_phone: '',
         revision_frequency: 0,
         suppliers: [],
+    },
+    availableSuppliers: {
+        suppliers: [],
+        stocks: [],
     },
     filteredData: [],
     loading: false,
@@ -94,8 +122,9 @@ const unitSettingsSlice = createSlice({
             .addCase(fetchSetings.fulfilled, (state, action) => {
                 state.loading = false;
 
-                state.data = action.payload;
-                state.filteredData = action.payload.suppliers;
+                state.data = action.payload.unitSettings;
+                state.filteredData = action.payload.unitSettings.suppliers;
+                state.availableSuppliers = action.payload.availableSuppliers;
             })
             .addCase(fetchSetings.rejected, (state, action) => {
                 state.loading = false;

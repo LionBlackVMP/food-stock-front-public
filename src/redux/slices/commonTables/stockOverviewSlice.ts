@@ -14,12 +14,18 @@ export interface StockOverviewData {
     measurement_unit: string;
 }
 
-// Создаём слайс для StockOverviewData
 const stockOverviewSlice = createUnifiedSlice<StockOverviewData>('stockOverview');
+
 export const fetchStockOverview = (id: string) =>
     fetchData('stockOverview')({apiFunction: getStockOverview, id});
 
-export const {setSearchQuery, setPagination, setSelectedRows, deleteSelectedRows} =
-    stockOverviewSlice.actions;
+export const {
+    setSearchQuery,
+    setPagination,
+    setSelectedRows,
+    deleteSelectedRows,
+    setfilteredData,
+    setSortedData,
+} = stockOverviewSlice.actions;
 
 export default stockOverviewSlice.reducer;

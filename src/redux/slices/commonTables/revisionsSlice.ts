@@ -12,7 +12,13 @@ const revisionsSlice = createUnifiedSlice<RevisionsData>('revisions');
 export const fetchRevisions = (id: string) =>
     fetchData('revisions')({apiFunction: getRevisions, id});
 
-export const {setSearchQuery, setPagination, setSelectedRows, deleteSelectedRows} =
-    revisionsSlice.actions;
+export const {
+    setSearchQuery,
+    setPagination,
+    setSelectedRows,
+    deleteSelectedRows,
+    setfilteredData,
+    setSortedData,
+} = revisionsSlice.actions;
 
 export default revisionsSlice.reducer;

@@ -146,6 +146,8 @@ export const getMeasurementUnit = (value: string): string => {
             return 'л';
         case 'Kilogram':
             return 'кг';
+        case 'Meter':
+            return 'м';
         default:
             return value;
     }
@@ -165,4 +167,23 @@ export const setColor = (daysLeft: number) => {
 
 export const removeSecondsFromDate = (dateString: string): string => {
     return moment(dateString, 'DD-MM-YYYY HH:mm:ss').format('DD-MM-YYYY HH:mm');
+};
+
+export const getSortedData = (columnKey: string | number | symbol, order: string, data: any[]) => {
+    const sortedData = [...data].sort((a, b) => {
+        const aValue = a[columnKey];
+        const bValue = b[columnKey];
+
+        if (typeof aValue === 'number' && typeof bValue === 'number') {
+            return order === 'asc' ? aValue - bValue : bValue - aValue;
+        }
+
+        if (typeof aValue === 'string' && typeof bValue === 'string') {
+            return order === 'asc' ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
+        }
+
+        return 0;
+    });
+
+    return sortedData;
 };
