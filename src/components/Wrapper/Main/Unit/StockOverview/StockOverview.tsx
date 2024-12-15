@@ -19,6 +19,7 @@ import {
     getFormattedCurrency,
     getLocalNumber,
     getMeasurementUnit,
+    resizeChanged,
     setCloseProducts,
     setColor,
     useAppDispatch,
@@ -37,6 +38,7 @@ export const StockOverview: FC = () => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const {id} = useParams();
+    // const tableContainerRef = useRef<HTMLDivElement>(null);
     const {filteredData, pagination, searchQuery, summ, data} = useSelector(
         (state: RootState) => state.stockOverview,
     );
@@ -44,6 +46,16 @@ export const StockOverview: FC = () => {
     useEffect(() => {
         if (id) dispatch(fetchStockOverview(id));
     }, [dispatch, id]);
+
+    useEffect(() => {
+        const cleanup = resizeChanged(pagination, filteredData, setPagination, dispatch);
+        return cleanup;
+    }, [pagination, filteredData, setPagination, dispatch]);
+
+    const paginatedData = useMemo(() => {
+        const startIndex = (pagination.page - 1) * pagination.pageSize;
+        return filteredData.slice(startIndex, startIndex + pagination.pageSize);
+    }, [filteredData, pagination.page, pagination.pageSize]);
 
     const handleSearchChange = (value: string) => {
         dispatch(setSearchQuery(value));
@@ -84,8 +96,6 @@ export const StockOverview: FC = () => {
                     defaultSortOrder: 'asc',
                     sort: true,
                 },
-
-                // sortValue: (item: any) => item,
                 template: (item: any) => {
                     const daysLeft = item.days_until_balance_runs_out;
                     const color = setColor(daysLeft);
@@ -112,13 +122,6 @@ export const StockOverview: FC = () => {
             },
         ];
     }, [filteredData]);
-
-    const paginatedData = useMemo(() => {
-        const {page, pageSize} = pagination;
-        const startIndex = (page - 1) * pageSize;
-
-        return filteredData.slice(startIndex, startIndex + pageSize);
-    }, [filteredData, pagination]);
 
     const sortValues = (state: TableSortState) => {
         if (state.length === 0) {
@@ -185,7 +188,7 @@ export const StockOverview: FC = () => {
                                         page={pagination.page}
                                         pageSize={pagination.pageSize}
                                         total={filteredData.length}
-                                        onUpdate={handlePageChange}
+                                        onUpdate={(page) => handlePageChange(page)}
                                     />
                                 </Col>
                                 <Col s="12" m="6" style={{textAlign: 'right'}}>

@@ -15,7 +15,13 @@ import {Outlet, useNavigate, useParams} from 'react-router-dom';
 import styles from './RecentArrivals.module.scss';
 import {RootState} from '@/redux/store';
 import {useSelector} from 'react-redux';
-import {getFormattedCurrency, removeSecondsFromDate, setColor, useAppDispatch} from '@/hooks/hooks';
+import {
+    getFormattedCurrency,
+    removeSecondsFromDate,
+    resizeChanged,
+    setColor,
+    useAppDispatch,
+} from '@/hooks/hooks';
 import {
     fetchRecentArrivals,
     setPagination,
@@ -51,6 +57,11 @@ export const RecentArrivals: FC = () => {
     const handlePageChange = (page: number) => {
         dispatch(setPagination({...pagination, page}));
     };
+
+    useEffect(() => {
+        const cleanup = resizeChanged(pagination, filteredData, setPagination, dispatch, 55);
+        return cleanup;
+    }, [pagination, filteredData, setPagination, dispatch]);
 
     const paginatedData = useMemo(() => {
         const {page, pageSize} = pagination;

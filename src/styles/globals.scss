@@ -8,7 +8,8 @@ body,
 }
 
 .cardContainer {
-    height: 90vh;
+    height: 88vh;
+    min-height: 600px;
     margin: 10px 0;
     display: flex;
     flex-direction: column;

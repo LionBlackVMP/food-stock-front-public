@@ -1,4 +1,4 @@
-import {getSortedData} from '@/hooks/hooks';
+import {calculatePageSize, getSortedData} from '@/hooks/hooks';
 import {Draft, PayloadAction, createAsyncThunk, createSlice} from '@reduxjs/toolkit';
 
 export interface PaginationState {
@@ -33,7 +33,8 @@ export interface BaseState<T> {
     sortMeta: SortMeta;
 }
 
-function createUnifiedSlice<T>(name: string, pageSize = 14) {
+function createUnifiedSlice<T>(name: string, height = 40) {
+    const pageSize = calculatePageSize(height);
     const initialState: BaseState<T> = {
         data: [],
         filteredData: [],

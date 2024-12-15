@@ -1,6 +1,9 @@
 import {useDispatch} from 'react-redux';
 import type {AppDispatch} from '@/redux/store';
+import {ActionCreatorWithPayload} from '@reduxjs/toolkit';
+import {PaginationState} from '@/redux/slices/commonTables/tableSlice';
 import moment from 'moment';
+import debounce from 'lodash.debounce';
 
 export const useAppDispatch = () => useDispatch<AppDispatch>();
 
@@ -188,4 +191,67 @@ export const getSortedData = (columnKey: string | number | symbol, order: string
     });
 
     return sortedData;
+};
+
+// Функция для расчета количества строк на странице в зависимости от высоты окна
+export const calculatePageSize = (rowHeight: number) => {
+    let windowHeight = window.innerHeight;
+    const minHeight = 500;
+    // Если высота окна меньше минимальной, принудительно устанавливаем windowHeight = 500
+    if (windowHeight < minHeight) {
+        windowHeight = 600;
+    }
+
+    let vh = 60;
+
+    if (windowHeight > 1000) {
+        vh = 65;
+    }
+    if (windowHeight < 720) {
+        vh = 55;
+    }
+    const containerHeight = (windowHeight * vh) / 100; // Высота контейнера (vh)
+    return Math.floor(containerHeight / rowHeight); // Количество строк, которые помещаются
+};
+
+export const resizeChanged = <T extends PaginationState>(
+    pagination: T,
+    filteredData: any[],
+    setPagination: ActionCreatorWithPayload<T, string>,
+    dispatch: AppDispatch,
+    rowHeight = 40,
+    fromTable = true,
+) => {
+    const handleResize = debounce(() => {
+        // Вычисляем количество элементов на странице
+        const pageSize = calculatePageSize(rowHeight);
+        const startIndex = (pagination.page - 1) * pagination.pageSize;
+
+        if (startIndex >= filteredData.length && pagination.page > 1) {
+            dispatch(
+                setPagination({
+                    ...pagination,
+                    page: pagination.page - 1,
+                }),
+            );
+        } else {
+            dispatch(
+                setPagination({
+                    ...pagination,
+                    pageSize,
+                }),
+            );
+        }
+    }, 200);
+
+    window.addEventListener('resize', handleResize);
+
+    const startIndex = (pagination.page - 1) * pagination.pageSize;
+
+    if (fromTable && startIndex >= filteredData.length && pagination.page > 1)
+        dispatch(setPagination({...pagination, page: pagination.page - 1}));
+
+    return () => {
+        window.removeEventListener('resize', handleResize);
+    };
 };

@@ -5,7 +5,7 @@ import {Stock} from '../Stock';
 import {useNavigate, useParams} from 'react-router-dom';
 import {useSelector} from 'react-redux';
 import {RootState} from '@/redux/store';
-import {useAppDispatch} from '@/hooks/hooks';
+import {calculatePageSize, useAppDispatch} from '@/hooks/hooks';
 import {
     fetchUnitContent,
     setAlertsPagination,
@@ -15,6 +15,7 @@ import {
     setFilteredCloseProducts,
     setFilteredEndedProducts,
 } from '@/redux/slices/unitSlice';
+import debounce from 'lodash.debounce';
 
 interface ButtonData {
     label: string;
@@ -32,6 +33,7 @@ const buttonsData: ButtonData[] = [
 
 const style: React.CSSProperties = {
     height: '76vh',
+    minHeight: '500px',
     margin: '0 10px 5px',
     display: 'flex',
     flexDirection: 'column',
@@ -70,12 +72,6 @@ export const UnitContent: FC = () => {
         if (id) dispatch(fetchUnitContent(id));
     }, [dispatch]);
 
-    useEffect(() => {
-        dispatch(setFilteredAlerts());
-        dispatch(setFilteredCloseProducts());
-        dispatch(setFilteredEndedProducts());
-    }, [alertsPagination, closePagination, endedPagination, unit]);
-
     const handlePaginationUpdate = (
         type: 'alerts' | 'close' | 'ended',
         page: number,
@@ -92,6 +88,66 @@ export const UnitContent: FC = () => {
             dispatch(setFilteredEndedProducts());
         }
     };
+
+    useEffect(() => {
+        dispatch(setFilteredCloseProducts());
+
+        const handleResize = debounce(() => {
+            const pageSize = calculatePageSize(70);
+            const startIndex = (closePagination.page - 1) * pageSize;
+
+            if (startIndex >= unit?.close_products.length && closePagination.page > 1) {
+                dispatch(
+                    setClosePagination({
+                        pageSize,
+                        page: closePagination.page - 1,
+                    }),
+                );
+            } else {
+                dispatch(
+                    setClosePagination({
+                        ...closePagination,
+                        pageSize,
+                    }),
+                );
+            }
+        }, 200);
+
+        window.addEventListener('resize', handleResize);
+
+        return () => {
+            window.removeEventListener('resize', handleResize);
+        };
+    }, [closePagination]);
+
+    useEffect(() => {
+        const handleResize = debounce(() => {
+            const pageSize = calculatePageSize(70);
+            const startIndex = (endedPagination.page - 1) * endedPagination.pageSize;
+
+            if (startIndex >= unit?.ended_products.length && endedPagination.page > 1) {
+                dispatch(
+                    setEndedPagination({
+                        pageSize,
+                        page: endedPagination.page - 1,
+                    }),
+                );
+            } else {
+                dispatch(
+                    setEndedPagination({
+                        ...endedPagination,
+                        pageSize,
+                    }),
+                );
+            }
+        }, 200);
+
+        window.addEventListener('resize', handleResize);
+
+        return () => {
+            window.removeEventListener('resize', handleResize);
+        };
+    }, [endedPagination]);
 
     const renderPagination = (
         type: 'alerts' | 'close' | 'ended',
@@ -115,6 +171,17 @@ export const UnitContent: FC = () => {
             />
         </div>
     );
+    useEffect(() => {
+        dispatch(setFilteredAlerts());
+    }, [alertsPagination, unit.alerts]);
+
+    // useEffect(() => {
+    //     dispatch(setFilteredCloseProducts());
+    // }, [closePagination, unit.close_products]);
+
+    useEffect(() => {
+        dispatch(setFilteredEndedProducts());
+    }, [endedPagination, unit.ended_products]);
 
     const cardData = [
         {

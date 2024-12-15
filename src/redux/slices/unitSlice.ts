@@ -1,5 +1,6 @@
 import {createAsyncThunk, createSlice} from '@reduxjs/toolkit';
 import {getUnitContent} from '@/api/units';
+import {calculatePageSize} from '@/hooks/hooks';
 
 export interface AlertType {
     header: string;
@@ -44,8 +45,8 @@ interface UnitState {
     filteredCloseProducts: CloseProduct[];
     filteredEndedProducts: EndedProduct[];
 }
+const pageSize = calculatePageSize(70);
 
-// Начальное состояние
 const initialState: UnitState = {
     unit: {
         alerts: [],
@@ -56,15 +57,15 @@ const initialState: UnitState = {
     error: null,
     alertsPagination: {
         page: 1,
-        pageSize: 8,
+        pageSize: pageSize,
     },
     closePagination: {
         page: 1,
-        pageSize: 8,
+        pageSize: pageSize,
     },
     endedPagination: {
         page: 1,
-        pageSize: 8,
+        pageSize: pageSize,
     },
     filteredAlerts: [],
     filteredCloseProducts: [],

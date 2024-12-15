@@ -1,7 +1,7 @@
 import React, {FC, useEffect, useMemo, useState} from 'react';
 import {useNavigate, useParams} from 'react-router-dom';
 import {useSelector} from 'react-redux';
-import {setCloseProducts, setEndedProducts, useAppDispatch} from '@/hooks/hooks';
+import {resizeChanged, setCloseProducts, setEndedProducts, useAppDispatch} from '@/hooks/hooks';
 import {
     OrderHelperData,
     deleteSelectedRows,
@@ -85,6 +85,11 @@ export const OrderHelper: FC = () => {
                 : setCloseProducts(Number(el.days_until_balance_runs_out)),
         }));
     };
+
+    useEffect(() => {
+        const cleanup = resizeChanged(pagination, filteredData, setPagination, dispatch);
+        return cleanup;
+    }, [pagination, filteredData, setPagination, dispatch]);
 
     const paginatedData = useMemo(() => {
         const {page, pageSize} = pagination;

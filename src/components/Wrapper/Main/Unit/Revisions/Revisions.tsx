@@ -15,7 +15,7 @@ import {useNavigate, useParams} from 'react-router-dom';
 import styles from './Revisions.module.scss';
 import {RootState} from '@/redux/store';
 import {useSelector} from 'react-redux';
-import {removeSecondsFromDate, useAppDispatch} from '@/hooks/hooks';
+import {removeSecondsFromDate, resizeChanged, useAppDispatch} from '@/hooks/hooks';
 
 import {
     fetchRevisions,
@@ -46,6 +46,11 @@ export const Revisions: FC = () => {
     const handlePageChange = (page: number) => {
         dispatch(setPagination({...pagination, page}));
     };
+
+    useEffect(() => {
+        const cleanup = resizeChanged(pagination, filteredData, setPagination, dispatch);
+        return cleanup;
+    }, [pagination, filteredData, setPagination, dispatch]);
 
     const paginatedData = useMemo(() => {
         const {page, pageSize} = pagination;
