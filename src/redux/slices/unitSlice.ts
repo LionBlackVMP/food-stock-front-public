@@ -56,15 +56,15 @@ const initialState: UnitState = {
     error: null,
     alertsPagination: {
         page: 1,
-        pageSize: 7,
+        pageSize: 8,
     },
     closePagination: {
         page: 1,
-        pageSize: 7,
+        pageSize: 8,
     },
     endedPagination: {
         page: 1,
-        pageSize: 7,
+        pageSize: 8,
     },
     filteredAlerts: [],
     filteredCloseProducts: [],

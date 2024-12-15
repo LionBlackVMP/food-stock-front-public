@@ -31,8 +31,8 @@ const buttonsData: ButtonData[] = [
 ];
 
 const style: React.CSSProperties = {
-    height: '900px',
-    margin: '20px 0px',
+    height: '76vh',
+    margin: '0 10px 5px',
     display: 'flex',
     flexDirection: 'column',
     alignSelf: 'flex-start',
@@ -45,11 +45,11 @@ const styleRow = {
 
 const titleStyle = {
     height: '40px',
-    padding: '15px 0 5px',
+    padding: '15px 7px 5px',
     fontSize: '18px',
     fontWeight: 'bold',
     flexGrow: '0',
-    textAlign: 'center' as const,
+    // textAlign: 'center' as const,
 };
 
 export const UnitContent: FC = () => {
@@ -190,16 +190,18 @@ export const UnitContent: FC = () => {
                 ))}
             </Row>
 
-            <Row space="0">
-                {cardData.map(({title, content}, index) => (
-                    <Col s="12" l="4" key={index}>
-                        <Card style={style}>
-                            <Col style={titleStyle}>{title}</Col>
-                            {content}
-                        </Card>
-                    </Col>
-                ))}
-            </Row>
+            <Card style={{marginTop: '15px'}}>
+                <Row space="0">
+                    {cardData.map(({title, content}, index) => (
+                        <Col s="12" l="4" key={index}>
+                            <Card view="clear" style={style}>
+                                <Col style={titleStyle}>{title}</Col>
+                                {content}
+                            </Card>
+                        </Col>
+                    ))}
+                </Row>
+            </Card>
         </>
     );
 };

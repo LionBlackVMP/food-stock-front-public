@@ -97,17 +97,8 @@ export const OrderHelper: FC = () => {
     return (
         <Row space="2">
             <Col />
-            <Col s="12" l="9" xxl="7" xxxl="5">
-                <Card
-                    style={{
-                        height: '950px',
-                        margin: '20px 0',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        padding: '20px',
-                    }}
-                >
+            <Col s="12" l="9" xxxl="7">
+                <Card className="cardContainer">
                     <div>
                         <h2 style={{textAlign: 'center'}}>Помощник заказа поставки</h2>
 

@@ -166,7 +166,9 @@ export const setColor = (daysLeft: number) => {
 };
 
 export const removeSecondsFromDate = (dateString: string): string => {
-    return moment(dateString, 'DD-MM-YYYY HH:mm:ss').format('DD-MM-YYYY HH:mm');
+    const date = moment(dateString, 'DD-MM-YYYY HH:mm:ss');
+
+    return date.format('DD-MM-YYYY HH:mm');
 };
 
 export const getSortedData = (columnKey: string | number | symbol, order: string, data: any[]) => {

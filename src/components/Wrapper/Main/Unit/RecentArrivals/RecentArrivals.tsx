@@ -82,6 +82,7 @@ export const RecentArrivals: FC = () => {
                 sortValue: (item: any) => item.supplied_at_local,
                 template: (item: any) => {
                     const daysLeft = item.supplied_at_local;
+
                     const color = setColor(daysLeft);
 
                     return <span style={{color: color}}>{removeSecondsFromDate(daysLeft)}</span>;
@@ -125,17 +126,8 @@ export const RecentArrivals: FC = () => {
         <>
             <Row space="2">
                 <Col />
-                <Col s="12" l="10" xxl="8" xxxl="6">
-                    <Card
-                        style={{
-                            height: '950px',
-                            margin: '20px 0',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'space-between',
-                            padding: '20px',
-                        }}
-                    >
+                <Col s="12" l="10" xxl="8" xxxl="7">
+                    <Card className="cardContainer">
                         <div>
                             <h2 style={{textAlign: 'center'}}>Последние приходы</h2>
                             <Row

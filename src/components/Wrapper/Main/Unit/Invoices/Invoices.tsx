@@ -92,17 +92,8 @@ export const Invoices: FC = () => {
         <>
             <Row space="2">
                 <Col />
-                <Col s="12" l="10" xxl="8" xxxl="6">
-                    <Card
-                        style={{
-                            height: '950px',
-                            margin: '20px 0',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'space-between',
-                            padding: '20px',
-                        }}
-                    >
+                <Col s="12" l="10" xxl="8" xxxl="7">
+                    <Card className="cardContainer">
                         <div>
                             <h2 style={{textAlign: 'center'}}>Страница поставки</h2>
                             <Row

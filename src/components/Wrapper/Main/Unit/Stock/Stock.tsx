@@ -11,10 +11,10 @@ interface StockProps {
 
 const style = {
     display: 'flex',
-    minHeight: '80px',
-    margin: '10px',
+    minHeight: '65px',
+    margin: '5px',
     alignItems: 'center',
-    padding: '10px',
+    padding: '0 10px',
 };
 
 export const Stock: FC<StockProps> = ({products, isEnded}) => {

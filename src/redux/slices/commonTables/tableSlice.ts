@@ -33,7 +33,7 @@ export interface BaseState<T> {
     sortMeta: SortMeta;
 }
 
-function createUnifiedSlice<T>(name: string, pageSize = 16) {
+function createUnifiedSlice<T>(name: string, pageSize = 14) {
     const initialState: BaseState<T> = {
         data: [],
         filteredData: [],

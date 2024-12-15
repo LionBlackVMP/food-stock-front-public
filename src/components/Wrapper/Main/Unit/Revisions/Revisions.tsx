@@ -98,16 +98,7 @@ export const Revisions: FC = () => {
             <Row space="2">
                 <Col />
                 <Col l="12" xl="11" xxl="10" xxxl="7">
-                    <Card
-                        style={{
-                            height: '950px',
-                            margin: '20px 0',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'space-between',
-                            padding: '20px',
-                        }}
-                    >
+                    <Card className="cardContainer">
                         <div>
                             <h2 style={{textAlign: 'center'}}>Последние ревизии</h2>
                             <Row

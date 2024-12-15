@@ -61,7 +61,6 @@ const columns = [
 ];
 
 export const UnitSettings: FC = () => {
-    // const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const {id} = useParams();
     const {filteredData, pagination, searchQuery, data} = useSelector(
@@ -134,18 +133,6 @@ export const UnitSettings: FC = () => {
             },
         ];
     };
-    const styleRow = {
-        padding: '10px 0',
-    };
-
-    const style: React.CSSProperties = {
-        height: '950px',
-        margin: '20px 0',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        padding: '20px',
-    };
 
     // когда успешно сохраняем имзенения, карточка меняет свою тему на theme="success"
 
@@ -164,19 +151,10 @@ export const UnitSettings: FC = () => {
         <>
             <Row space="2">
                 <Col />
-                <Col s="12" m="12" l="12" xxl="12" xxxl="8">
-                    <Row style={styleRow} space="2">
+                <Col s="12">
+                    <Row space="2">
                         <Col s="12" l="12" xl="8" xxxl="9">
-                            <Card
-                                style={{
-                                    height: '950px',
-                                    margin: '20px 0',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    justifyContent: 'space-between',
-                                    padding: '20px',
-                                }}
-                            >
+                            <Card className="cardContainer">
                                 <div>
                                     <h2 style={{textAlign: 'center'}}>Настройки подразделения</h2>
                                     <Row
@@ -259,8 +237,8 @@ export const UnitSettings: FC = () => {
                             <Col />
                         </Col>
                         <Col s="12" l="12" xl="4" xxxl="3">
-                            <Card style={style} theme="normal">
-                                <Row style={styleRow} space="2">
+                            <Card className="cardContainer" theme="normal">
+                                <Row space="2">
                                     <Col s="12" m="12" l="12">
                                         <div>Какие ревизии проводятся в пиццерии: </div>
                                     </Col>
@@ -276,7 +254,7 @@ export const UnitSettings: FC = () => {
                                         </Col>
                                     ))}
                                 </Row>
-                                <Row style={styleRow} space="2">
+                                <Row space="2">
                                     <Col s="12" m="10" l="8">
                                         <TextInput
                                             size="l"
@@ -290,7 +268,7 @@ export const UnitSettings: FC = () => {
                                         />
                                     </Col>
                                 </Row>
-                                <Row style={styleRow} space="2">
+                                <Row space="2">
                                     <Col s="6" m="6" l="4">
                                         <Button
                                             className={styles.saveButton}

@@ -8,7 +8,7 @@ interface RecentArrivals {
     supplier_name: string;
 }
 
-const recentArrivalsSlice = createUnifiedSlice<RecentArrivals>('recentArrivals', 12);
+const recentArrivalsSlice = createUnifiedSlice<RecentArrivals>('recentArrivals', 11);
 export const fetchRecentArrivals = (id: string) =>
     fetchData('recentArrivals')({apiFunction: getRecentArrivals, id});
 

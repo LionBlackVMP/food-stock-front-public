@@ -137,16 +137,7 @@ export const StockOverview: FC = () => {
             <Row space="2">
                 <Col />
                 <Col s="12">
-                    <Card
-                        style={{
-                            height: '950px',
-                            margin: '20px 0',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'space-between',
-                            padding: '20px',
-                        }}
-                    >
+                    <Card className="cardContainer">
                         <div>
                             <h2 style={{textAlign: 'center'}}>Складские остатки</h2>
                             <Row

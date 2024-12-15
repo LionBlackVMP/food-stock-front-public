@@ -47,7 +47,7 @@ const initialState: IncomeInvoices = {
     searchQuery: '',
     pagination: {
         page: 1,
-        pageSize: 16,
+        pageSize: 14,
     },
 };
 
