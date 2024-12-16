@@ -71,8 +71,8 @@ export const fetchSetings = createAsyncThunk<GetUnitSettingsData, string>(
 export const deleteSuplierRow = createAsyncThunk<number, {unitId: string; id: number}>(
     'settings/deleteRow',
     async ({unitId, id}) => {
-        await deleteSuplier(unitId, id); // Выполняем запрос на удаление
-        return id; // Возвращаем id удаленного элемента
+        await deleteSuplier(unitId, id);
+        return id;
     },
 );
 
@@ -116,6 +116,21 @@ const unitSettingsSlice = createSlice({
     extraReducers: (builder) => {
         builder
             .addCase(fetchSetings.pending, (state) => {
+                state.data = {
+                    contact_phone: '',
+                    revision_frequency: 0,
+                    suppliers: [],
+                };
+                state.availableSuppliers = {
+                    suppliers: [],
+                    stocks: [],
+                };
+                state.filteredData = [];
+                state.searchQuery = '';
+                state.pagination = {
+                    ...state.pagination,
+                    page: 1,
+                };
                 state.loading = true;
                 state.error = null;
             })

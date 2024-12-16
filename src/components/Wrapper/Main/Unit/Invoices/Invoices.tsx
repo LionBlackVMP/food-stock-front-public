@@ -14,7 +14,7 @@ import {useNavigate, useParams, useSearchParams} from 'react-router-dom';
 import styles from './Invoices.module.scss';
 import {RootState} from '@/redux/store';
 import {useSelector} from 'react-redux';
-import {getFormattedCurrency, useAppDispatch} from '@/hooks/hooks';
+import {getFormattedCurrency, resizeChanged, useAppDispatch} from '@/hooks/hooks';
 import {fetchInvoices, setPagination, setSearchQuery} from '@/redux/slices/invoicesSlice';
 
 const MyTable = withTableSorting(Table);
@@ -41,6 +41,11 @@ export const Invoices: FC = () => {
         const totalSum = filteredData.reduce((acc, item) => acc + item.summ, 0);
         setSum(totalSum);
     }, [filteredData]);
+
+    useEffect(() => {
+        const cleanup = resizeChanged(pagination, filteredData, setPagination, dispatch);
+        return cleanup;
+    }, [pagination, filteredData, setPagination, dispatch]);
 
     const handleSearchChange = (value: string) => {
         dispatch(setSearchQuery(value));

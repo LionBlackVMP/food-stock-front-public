@@ -1,3 +1,4 @@
+import {calculatePageSize} from '@/hooks/hooks';
 import {getInvoices} from '../../api/units';
 import {PaginationState} from './commonTables/tableSlice';
 
@@ -34,6 +35,8 @@ export const fetchInvoices = createAsyncThunk<Invoices, {id: string; invoiceId: 
     },
 );
 
+const pageSize = calculatePageSize(40);
+
 const initialState: IncomeInvoices = {
     data: {
         invoice_number: '',
@@ -47,7 +50,7 @@ const initialState: IncomeInvoices = {
     searchQuery: '',
     pagination: {
         page: 1,
-        pageSize: 14,
+        pageSize: pageSize,
     },
 };
 
@@ -70,6 +73,18 @@ const invoicesSlice = createSlice({
             .addCase(fetchInvoices.pending, (state) => {
                 state.loading = true;
                 state.error = null;
+                state.data = {
+                    invoice_number: '',
+                    supplied_at_local: '',
+                    supplier_name: '',
+                    incomes: [],
+                };
+                state.filteredData = [];
+                state.pagination = {
+                    ...state.pagination,
+                    page: 1,
+                };
+                state.searchQuery = '';
             })
             .addCase(fetchInvoices.fulfilled, (state, action) => {
                 state.loading = false;

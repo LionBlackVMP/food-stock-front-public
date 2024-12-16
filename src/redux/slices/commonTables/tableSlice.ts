@@ -87,6 +87,7 @@ function createUnifiedSlice<T>(name: string, height = 40) {
             setSelectedRows: (state, action: PayloadAction<string[]>) => {
                 state.selectedRowIds = action.payload;
             },
+
             deleteSelectedRows: (state) => {
                 state.data = state.data.filter(
                     (_, index) => !state.selectedRowIds.includes(String(index)),
@@ -120,7 +121,22 @@ function createUnifiedSlice<T>(name: string, height = 40) {
                 .addCase(fetchDataThunk.pending, (state) => {
                     state.loading = true;
                     state.error = null;
+                    state.data = [];
+                    state.filteredData = [];
+                    state.sortedData = [];
+                    state.searchQuery = '';
+                    state.selectedRowIds = [];
+                    state.sortMeta = {
+                        order: '',
+                        column: '',
+                    };
+                    state.pagination = {
+                        ...state.pagination,
+                        page: 1,
+                    };
+                    state.summ = undefined;
                 })
+
                 .addCase(fetchDataThunk.fulfilled, (state, action) => {
                     const fetchFrom = action.type?.split('/');
                     state.loading = false;

@@ -199,7 +199,7 @@ export const calculatePageSize = (rowHeight: number) => {
     const minHeight = 500;
     // Если высота окна меньше минимальной, принудительно устанавливаем windowHeight = 500
     if (windowHeight < minHeight) {
-        windowHeight = 600;
+        windowHeight = 500;
     }
 
     let vh = 60;

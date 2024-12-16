@@ -118,6 +118,31 @@ export const unitSlice = createSlice({
             .addCase(fetchUnitContent.pending, (state) => {
                 state.loading = true;
                 state.error = null;
+                state.unit = {
+                    alerts: [],
+                    close_products: [],
+                    ended_products: [],
+                };
+
+                state.loading = false;
+                state.error = null;
+
+                state.alertsPagination = {
+                    page: 1,
+                    pageSize: pageSize,
+                };
+                state.closePagination = {
+                    page: 1,
+                    pageSize: pageSize,
+                };
+                state.endedPagination = {
+                    page: 1,
+                    pageSize: pageSize,
+                };
+
+                state.filteredAlerts = [];
+                state.filteredCloseProducts = [];
+                state.filteredEndedProducts = [];
             })
             .addCase(fetchUnitContent.fulfilled, (state, action) => {
                 state.loading = false;

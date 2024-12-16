@@ -59,6 +59,7 @@ export const OrderHelper: FC = () => {
 
     const handlePageChange = (page: number) => {
         dispatch(setPagination({...pagination, page}));
+        dispatch(setSelectedRows([]));
     };
 
     const handleDelete = () => {
@@ -102,7 +103,7 @@ export const OrderHelper: FC = () => {
     return (
         <Row space="2">
             <Col />
-            <Col s="12" l="9" xxxl="7">
+            <Col s="12" xxl="9" xxxl="7">
                 <Card className="cardContainer">
                     <div>
                         <h2 style={{textAlign: 'center'}}>Помощник заказа поставки</h2>
@@ -142,9 +143,9 @@ export const OrderHelper: FC = () => {
                             width="max"
                             data={paginatedData}
                             columns={columns}
-                            onSelectionChange={(indexes: string[]) =>
-                                dispatch(setSelectedRows(indexes))
-                            }
+                            onSelectionChange={(indexes: string[]) => {
+                                dispatch(setSelectedRows(indexes));
+                            }}
                             onSortStateChange={sortValues}
                             selectedIds={selectedRowIds.map(String)}
                         />
