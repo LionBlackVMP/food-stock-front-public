@@ -124,7 +124,7 @@ function createUnifiedSlice<T>(name: string, height = 40) {
                     state.data = [];
                     state.filteredData = [];
                     state.sortedData = [];
-                    state.searchQuery = '';
+                    if (name !== 'neighborSearch') state.searchQuery = '';
                     state.selectedRowIds = [];
                     state.sortMeta = {
                         order: '',

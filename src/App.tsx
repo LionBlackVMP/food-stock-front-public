@@ -9,6 +9,7 @@ const App = () => {
     useEffect(() => {
         const getAuthRes = async () => {
             await getAuth();
+
             setIsLoading(false);
         };
         getAuthRes();

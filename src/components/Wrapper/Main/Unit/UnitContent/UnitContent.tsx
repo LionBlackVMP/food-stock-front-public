@@ -70,7 +70,7 @@ export const UnitContent: FC = () => {
 
     useEffect(() => {
         if (id) dispatch(fetchUnitContent(id));
-    }, [dispatch]);
+    }, [dispatch, id]);
 
     const handlePaginationUpdate = (
         type: 'alerts' | 'close' | 'ended',

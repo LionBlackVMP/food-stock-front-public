@@ -1,91 +1,199 @@
-import {Button, Card, Col, Row, Table, TextInput, withTableSorting} from '@gravity-ui/uikit';
-import {FC, useState} from 'react';
+import {
+    Button,
+    Card,
+    Col,
+    Pagination,
+    Row,
+    Table,
+    TableSortState,
+    TextInput,
+    withTableSorting,
+} from '@gravity-ui/uikit';
+import {FC, useEffect, useMemo} from 'react';
 import {useNavigate, useParams} from 'react-router-dom';
 
 import styles from './NeighborSearch.module.scss';
+import {RootState} from '@/redux/store';
+import {useSelector} from 'react-redux';
+import {
+    getMeasurementUnit,
+    resizeChanged,
+    setCloseProducts,
+    setColor,
+    useAppDispatch,
+} from '@/hooks/hooks';
+import {
+    fetchNeighborSearch,
+    setPagination,
+    setSearchQuery,
+    setSortedData,
+    setfilteredData,
+} from '@/redux/slices/commonTables/neighborSearchSlice';
+
 const MyTable = withTableSorting(Table);
-
-const columns = [
-    {id: 'name', name: 'Название продукта', meta: {defaultSortOrder: 'desc', sort: true}},
-    {id: 'product', name: 'Остаток на складе соседа'},
-    {id: 'date', name: 'Название подразделения соседа'},
-    {
-        id: 'contact',
-        name: '',
-        template: () => (
-            <Button width="max" view="outlined-action" size="l">
-                Связаться
-            </Button>
-        ),
-    },
-];
-
-const data = [
-    {id: '1', name: 'Овощи и фрукты ', product: 'Морковка', selected: true, date: '11.7.2025'},
-    {id: '2', name: 'Кока кола', product: 'кола', selected: true, date: '11.1.2025'},
-    {id: '3', name: 'Бургерс компани', product: 'Бургеры', selected: true, date: '11.7.2025'},
-];
 
 export const NeighborSearch: FC = () => {
     const navigate = useNavigate();
+    const dispatch = useAppDispatch();
     const {id} = useParams();
-    const [searchQuery, setSearchQuery] = useState('');
-    const card = {
-        minHeight: '400px',
-        margin: '20px 0px',
-        padding: '20px',
+    const {filteredData, pagination, searchQuery, data} = useSelector(
+        (state: RootState) => state.neighborSearch,
+    );
+    useEffect(() => {
+        if (data.length > 0 && searchQuery) {
+            dispatch(setSearchQuery(searchQuery));
+        }
+    }, [data, searchQuery, dispatch]);
+    useEffect(() => {
+        if (id) dispatch(fetchNeighborSearch(id));
+    }, [dispatch, id]);
+
+    useEffect(() => {
+        const cleanup = resizeChanged(pagination, filteredData, setPagination, dispatch);
+        return cleanup;
+    }, [pagination, filteredData, setPagination, dispatch]);
+
+    const paginatedData = useMemo(() => {
+        const startIndex = (pagination.page - 1) * pagination.pageSize;
+        return filteredData.slice(startIndex, startIndex + pagination.pageSize);
+    }, [filteredData, pagination.page, pagination.pageSize]);
+
+    const handleSearchChange = (value: string) => {
+        dispatch(setSearchQuery(value));
     };
 
-    const navigates = {
-        padding: '20px 0 30px',
+    const handlePageChange = (page: number) => {
+        dispatch(setPagination({...pagination, page}));
     };
 
-    const text: React.CSSProperties = {
-        textAlign: 'center',
-    };
+    const columns = useMemo(() => {
+        return [
+            {
+                id: 'name',
+                name: 'Название продукта',
+                meta: {defaultSortOrder: 'desc', sort: true},
+            },
+            {
+                id: 'quantity',
+                name: 'Остаток на складе соседа',
+                align: 'end' as 'end',
+                template: (item: any) =>
+                    `${item.quantity} ${getMeasurementUnit(item.measurement_unit)}`,
+            },
+            {
+                id: 'unit_name',
+                name: 'Название подразделения соседа',
+                meta: {defaultSortOrder: 'desc', sort: true},
+            },
+            {
+                id: 'days_until_balance_runs_out',
+                name: 'Дата окончания',
+                meta: {
+                    defaultSortOrder: 'asc',
+                    sort: true,
+                },
+                template: (item: any) => {
+                    const daysLeft = item.days_until_balance_runs_out;
+                    const color = setColor(daysLeft);
 
-    const filterData = (query: string) => {
-        return data.filter((item) => item.name.toLowerCase().includes(query.toLowerCase()));
-    };
+                    return <span style={{color: color}}>{setCloseProducts(daysLeft)}</span>;
+                },
+            },
+            {
+                id: 'contact_phone',
+                name: 'Контакты',
+                meta: {defaultSortOrder: 'desc', sort: true},
+            },
+        ];
+    }, [filteredData]);
 
-    const filteredData = filterData(searchQuery);
+    const sortValues = (state: TableSortState) => {
+        if (state.length === 0) {
+            dispatch(setfilteredData(data));
+
+            return searchQuery && handleSearchChange(searchQuery);
+        }
+
+        const {order, column}: {order: 'asc' | 'desc'; column: string} = state[0];
+
+        dispatch(setSortedData({order, column}));
+    };
+    const handleRedirect = (url: string) => {
+        window.open(url, '_blank');
+    };
     return (
         <>
             <Row space="2">
                 <Col />
-                <Col s="11" m="10" l="9" xl="8" xxl="7" xxxl="6">
-                    <Card style={card}>
-                        <Row style={navigates} space="5">
-                            <Col style={text} s="7">
-                                контент текстовый здесь
-                            </Col>
-                            <Col s="5" m="4" l="4" xxxl="3">
-                                <Button
-                                    width="max"
-                                    view="outlined-action"
-                                    size="xl"
-                                    onClick={() => navigate(`/unit/${id}`)}
-                                >
-                                    Вернуться обратно
-                                </Button>
-                            </Col>
-                        </Row>
-                        <Col s="12">
-                            <Card view="clear">
-                                <Col className={styles.search} s="12">
+                <Col s="12">
+                    <Card className="cardContainer">
+                        <div>
+                            <h2 style={{textAlign: 'center'}}>Поиск у соседей</h2>
+                            <Row
+                                space="2"
+                                style={{
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    padding: '10px 0',
+                                }}
+                            >
+                                <Col s="6" m="6" l="6">
                                     <TextInput
+                                        className={styles.search}
                                         size="xl"
                                         hasClear
                                         placeholder="Поиск по имени"
                                         type="text"
                                         value={searchQuery}
-                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                        onChange={(e) => handleSearchChange(e.target.value)}
+                                    />
+                                </Col>
+                                <Col s="6" m="4" l="4" xxl="3" style={{textAlign: 'right'}}>
+                                    <Button
+                                        width="max"
+                                        view="outlined-action"
+                                        size="xl"
+                                        onClick={() => navigate(`/unit/${id}`)}
+                                    >
+                                        Вернуться обратно
+                                    </Button>
+                                </Col>
+                            </Row>
+
+                            <MyTable
+                                data={paginatedData}
+                                columns={columns}
+                                onSortStateChange={sortValues}
+                                width="max"
+                            />
+                        </div>
+                        <div>
+                            <Row space="2" style={{marginTop: 'auto', alignItems: 'center'}}>
+                                <Col s="12" m="6">
+                                    <Pagination
+                                        page={pagination.page}
+                                        pageSize={pagination.pageSize}
+                                        total={filteredData.length}
+                                        onUpdate={(page) => handlePageChange(page)}
                                     />
                                 </Col>
 
-                                <MyTable data={filteredData} columns={columns} width="max" />
-                            </Card>
-                        </Col>
+                                <Col s="12" m="6" style={{textAlign: 'left'}}>
+                                    <Button
+                                        width="max"
+                                        view="outlined-action"
+                                        size="xl"
+                                        onClick={() =>
+                                            handleRedirect(
+                                                'https://docs.google.com/spreadsheets/d/1vLXFeOd9fn8Ee-0QjvXK4aACO_leY8kvW70RjHKrSLc/edit?gid=1674554121#gid=1674554121',
+                                            )
+                                        }
+                                    >
+                                        Список альтернативных для покупки ингредиентов
+                                    </Button>
+                                </Col>
+                            </Row>
+                        </div>
                     </Card>
                     <Col />
                 </Col>

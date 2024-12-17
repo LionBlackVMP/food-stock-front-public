@@ -128,3 +128,8 @@ export const getInvoices = async (id: string, invoiceId: string) => {
 
     return response.data;
 };
+
+export const getNeighborSearch = async (id: string) => {
+    const response = await axiosInstance.get(`unit/${id}/neighbours`);
+    return response.data;
+};

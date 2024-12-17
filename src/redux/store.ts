@@ -1,5 +1,6 @@
 import {configureStore} from '@reduxjs/toolkit';
 import recentArrivals from './slices/commonTables/recentArrivalsSlice';
+import neighborSearch from './slices/commonTables/neighborSearchSlice';
 import stockOverview from './slices/commonTables/stockOverviewSlice';
 import orderHelper from './slices/commonTables/orderHelperSlice';
 import revisions from './slices/commonTables/revisionsSlice';
@@ -22,6 +23,7 @@ export const store = configureStore({
         revisions,
         invoices,
         recentArrivals,
+        neighborSearch,
     },
 });
 

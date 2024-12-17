@@ -42,7 +42,7 @@ const columns = [
 
 export const FormSchedule: React.FC<FormScheduleProps> = ({onClose}) => {
     const [scheduleData, setScheduleData] = useState(data);
-    const [selectedIds, setSelectedIds] = useState<string[]>([]); // Теперь строки
+    const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
     const handleSave = () => {
         const selectedRows = scheduleData.filter((row) => selectedIds.includes(row.id));

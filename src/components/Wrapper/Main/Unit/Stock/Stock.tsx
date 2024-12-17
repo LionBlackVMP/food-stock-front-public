@@ -3,7 +3,8 @@ import {FC} from 'react';
 import {useNavigate, useParams} from 'react-router-dom';
 import styles from './Stock.module.scss';
 import {CloseProduct, EndedProduct} from '../../../../../redux/slices/unitSlice';
-import {setCloseProducts, setEndedProducts} from '@/hooks/hooks';
+import {setCloseProducts, setEndedProducts, useAppDispatch} from '@/hooks/hooks';
+import {setSearchQuery} from '@/redux/slices/commonTables/neighborSearchSlice';
 interface StockProps {
     products: (CloseProduct | EndedProduct)[];
     isEnded: boolean;
@@ -19,8 +20,13 @@ const style = {
 
 export const Stock: FC<StockProps> = ({products, isEnded}) => {
     const navigate = useNavigate();
+    const dispatch = useAppDispatch();
     const {id} = useParams();
 
+    const findProduct = (value: string) => {
+        dispatch(setSearchQuery(value));
+        navigate(`/unit/${id}/neighborsearch`);
+    };
     const setTheme = (el: CloseProduct | EndedProduct) => {
         if ('days_before_end' in el) {
             if (el.days_before_end < 2) {
@@ -50,9 +56,9 @@ export const Stock: FC<StockProps> = ({products, isEnded}) => {
                             width="max"
                             view="outlined-action"
                             size="m"
-                            onClick={() => navigate(`/unit/${id}/neighborsearch`)}
+                            onClick={() => findProduct(el.name)}
                         >
-                            у соседей
+                            У соседей
                         </Button>
                     </div>
                 </Card>

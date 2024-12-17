@@ -27,15 +27,13 @@ export const HeaderContent: FC = () => {
 
     return (
         <Row style={style} space="0">
-            <Col s="1" />
-            <Col style={text} s="3">
-                {unit ? unit.name : 'Выберите подразделение'}
+            <Col style={text} s="12">
+                <h2>{unit ? unit.name : 'Выберите подразделение'}</h2>
             </Col>
-            <Col />
-            <Col style={text} s="3">
+
+            {/* <Col style={text} s="3">
                 Подписка активна до 12.10.2024
-            </Col>
-            <Col s="1" />
+            </Col> */}
         </Row>
     );
 };

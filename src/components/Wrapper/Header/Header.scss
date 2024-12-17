@@ -81,8 +81,9 @@ body {
     .settings-panel,
     .search-panel {
         width: 300px;
-        height: calc(100% - 40px);
-        padding: 20px;
+        height: 100%;
+        // padding: 20px;
+        overflow-y: auto;
     }
 
     .custom-background {

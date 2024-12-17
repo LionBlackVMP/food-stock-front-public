@@ -45,9 +45,15 @@ export const Dashboard: FC = () => {
         <div className="container">
             <Row space={{s: '4', m: '4', l: '5'}}>
                 {data.map((el) => (
-                    <Col key={el.id} s="12" m="4" l="3">
+                    <Col key={el.id} s="12" m="4" l="3" xxl="2">
                         <Link to={`/unit/${el.id}`} style={linkStyle}>
-                            <Card style={style} theme={getTheme(+el.stops_count)} size="l">
+                            <Card
+                                style={style}
+                                view="filled"
+                                // type="action"
+                                theme={getTheme(+el.stops_count)}
+                                size="l"
+                            >
                                 <CardInfo
                                     title={el.name}
                                     description={`Кол-во позиций в стопе: ${el.stops_count}`}
