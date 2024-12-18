@@ -1,165 +1,212 @@
-import {calculatePageSize, getSortedData} from '@/hooks/hooks';
-import {Draft, PayloadAction, createAsyncThunk, createSlice} from '@reduxjs/toolkit';
+import { calculatePageSize, getSortedData } from "@/hooks/hooks";
+import {
+  Draft,
+  PayloadAction,
+  createAsyncThunk,
+  createSlice,
+} from "@reduxjs/toolkit";
+import moment from "moment";
 
 export interface PaginationState {
-    page: number;
-    pageSize: number;
+  page: number;
+  pageSize: number;
 }
 
 interface SortMeta {
-    order: string;
-    column: string;
+  order: string;
+  column: string;
 }
 
 export const fetchData = (name: string) =>
-    createAsyncThunk(
-        `${name}/fetchData`,
-        async (params: {id: string; apiFunction: (id: string) => Promise<{data: any}>}) => {
-            const {id, apiFunction} = params;
-            const response = await apiFunction(id);
-            return response.data;
-        },
-    );
+  createAsyncThunk(
+    `${name}/fetchData`,
+    async (params: {
+      id: string;
+      apiFunction: (id: string) => Promise<{ data: any }>;
+    }) => {
+      const { id, apiFunction } = params;
+      const response = await apiFunction(id);
+      return response.data;
+    },
+  );
 export interface BaseState<T> {
-    data: T[];
-    filteredData: T[];
-    sortedData: T[];
-    loading: boolean;
-    error: string | null;
-    searchQuery: string;
-    pagination: PaginationState;
-    selectedRowIds: string[];
-    summ?: number;
-    sortMeta: SortMeta;
+  data: T[];
+  filteredData: T[];
+  sortedData: T[];
+  loading: boolean;
+  error: string | null;
+  searchQuery: string;
+  pagination: PaginationState;
+  selectedRowIds: string[];
+  summ?: number;
+  dateRange?: { start: { _timestamp: number }; end: { _timestamp: number } };
+  sortMeta: SortMeta;
 }
 
 function createUnifiedSlice<T>(name: string, height = 40) {
-    const pageSize = calculatePageSize(height);
-    const initialState: BaseState<T> = {
-        data: [],
-        filteredData: [],
-        sortedData: [],
-        loading: false,
-        error: null,
-        searchQuery: '',
-        pagination: {
+  const pageSize = calculatePageSize(height);
+  const initialState: BaseState<T> = {
+    data: [],
+    filteredData: [],
+    sortedData: [],
+    loading: false,
+    error: null,
+    searchQuery: "",
+    pagination: {
+      page: 1,
+      pageSize: pageSize,
+    },
+    selectedRowIds: [],
+    sortMeta: {
+      order: "",
+      column: "",
+    },
+    dateRange: {
+      start: {
+        _timestamp: 0,
+      },
+      end: {
+        _timestamp: 0,
+      },
+    },
+  };
+
+  const fetchDataThunk = fetchData(name);
+
+  const slice = createSlice({
+    name,
+    initialState,
+    reducers: {
+      setSearchQuery: (state, action: PayloadAction<string>) => {
+        state.searchQuery = action.payload;
+
+        if (!state.searchQuery) {
+          const sortedData = getSortedData(
+            state.sortMeta.column,
+            state.sortMeta.order,
+            state.data,
+          );
+
+          state.sortedData = sortedData;
+        }
+
+        state.filteredData = state.sortedData.filter((item) =>
+          JSON.stringify(item)
+            .toLowerCase()
+            .includes(action.payload.toLowerCase()),
+        );
+      },
+
+      setDateRange: (
+        state,
+        action: PayloadAction<{
+          start: { _timestamp: number };
+          end: { _timestamp: number };
+        }>,
+      ) => {
+        const { start, end } = action.payload;
+        if (!start._timestamp && !end._timestamp) return;
+
+        const startDate = moment(start._timestamp);
+        const endDate = moment(end._timestamp);
+
+        const filteredData = state.sortedData.filter((item) => {
+          const suppliedAtLocal = (item as any)?.supplied_at_local;
+          const itemDate = moment(suppliedAtLocal, "DD-MM-YYYY HH:mm:ss");
+
+          return itemDate.isBetween(startDate, endDate, undefined, "[]");
+        });
+        state.dateRange = {
+          start,
+          end,
+        };
+        state.filteredData = filteredData as Draft<T>[];
+      },
+
+      setfilteredData: (state, action: PayloadAction<T[]>) => {
+        state.filteredData = action.payload as Draft<T>[];
+        state.sortedData = action.payload as Draft<T>[];
+      },
+
+      setPagination: (state, action: PayloadAction<PaginationState>) => {
+        state.pagination = action.payload;
+      },
+      setSelectedRows: (state, action: PayloadAction<string[]>) => {
+        state.selectedRowIds = action.payload;
+      },
+
+      deleteSelectedRows: (state) => {
+        state.data = state.data.filter(
+          (_, index) => !state.selectedRowIds.includes(String(index)),
+        );
+        state.filteredData = state.filteredData.filter(
+          (_, index) => !state.selectedRowIds.includes(String(index)),
+        );
+        state.selectedRowIds = [];
+      },
+      setSortedData: (
+        state,
+        action: PayloadAction<{ order: "asc" | "desc"; column: string }>,
+      ) => {
+        const { order, column } = action.payload;
+
+        state.sortMeta.order = order;
+        state.sortMeta.column = column;
+
+        const sortedData = getSortedData(
+          state.sortMeta.column,
+          state.sortMeta.order,
+          state.filteredData,
+        );
+
+        state.filteredData = sortedData;
+        state.sortedData = sortedData;
+      },
+    },
+    extraReducers: (builder) => {
+      builder
+        .addCase(fetchDataThunk.pending, (state) => {
+          state.loading = true;
+          state.error = null;
+          state.data = [];
+          state.filteredData = [];
+          state.sortedData = [];
+          if (name !== "neighborSearch") state.searchQuery = "";
+          state.selectedRowIds = [];
+          state.sortMeta = {
+            order: "",
+            column: "",
+          };
+          state.pagination = {
+            ...state.pagination,
             page: 1,
-            pageSize: pageSize,
-        },
-        selectedRowIds: [],
-        sortMeta: {
-            order: '',
-            column: '',
-        },
-    };
+          };
+          state.summ = undefined;
+        })
 
-    const fetchDataThunk = fetchData(name);
+        .addCase(fetchDataThunk.fulfilled, (state, action) => {
+          const fetchFrom = action.type?.split("/");
+          state.loading = false;
 
-    const slice = createSlice({
-        name,
-        initialState,
-        reducers: {
-            setSearchQuery: (state, action: PayloadAction<string>) => {
-                state.searchQuery = action.payload;
+          if (fetchFrom && fetchFrom[0] === "stockOverview") {
+            state.data = action.payload.array;
+            state.filteredData = action.payload.array;
+            state.sortedData = action.payload.array;
+            state.summ = action.payload.summ;
+          } else {
+            state.data = action.payload;
+            state.filteredData = action.payload;
+            state.sortedData = action.payload;
+          }
+        })
+        .addCase(fetchDataThunk.rejected, (state, action) => {
+          state.loading = false;
+          state.error = action.error.message || "Ошибка загрузки данных";
+        });
+    },
+  });
 
-                if (!state.searchQuery) {
-                    const sortedData = getSortedData(
-                        state.sortMeta.column,
-                        state.sortMeta.order,
-                        state.data,
-                    );
-
-                    state.sortedData = sortedData;
-                }
-
-                state.filteredData = state.sortedData.filter((item) =>
-                    JSON.stringify(item).toLowerCase().includes(action.payload.toLowerCase()),
-                );
-            },
-            setfilteredData: (state, action: PayloadAction<T[]>) => {
-                state.filteredData = action.payload as Draft<T>[];
-                state.sortedData = action.payload as Draft<T>[];
-            },
-
-            setPagination: (state, action: PayloadAction<PaginationState>) => {
-                state.pagination = action.payload;
-            },
-            setSelectedRows: (state, action: PayloadAction<string[]>) => {
-                state.selectedRowIds = action.payload;
-            },
-
-            deleteSelectedRows: (state) => {
-                state.data = state.data.filter(
-                    (_, index) => !state.selectedRowIds.includes(String(index)),
-                );
-                state.filteredData = state.filteredData.filter(
-                    (_, index) => !state.selectedRowIds.includes(String(index)),
-                );
-                state.selectedRowIds = [];
-            },
-            setSortedData: (
-                state,
-                action: PayloadAction<{order: 'asc' | 'desc'; column: string}>,
-            ) => {
-                const {order, column} = action.payload;
-
-                state.sortMeta.order = order;
-                state.sortMeta.column = column;
-
-                const sortedData = getSortedData(
-                    state.sortMeta.column,
-                    state.sortMeta.order,
-                    state.filteredData,
-                );
-
-                state.filteredData = sortedData;
-                state.sortedData = sortedData;
-            },
-        },
-        extraReducers: (builder) => {
-            builder
-                .addCase(fetchDataThunk.pending, (state) => {
-                    state.loading = true;
-                    state.error = null;
-                    state.data = [];
-                    state.filteredData = [];
-                    state.sortedData = [];
-                    if (name !== 'neighborSearch') state.searchQuery = '';
-                    state.selectedRowIds = [];
-                    state.sortMeta = {
-                        order: '',
-                        column: '',
-                    };
-                    state.pagination = {
-                        ...state.pagination,
-                        page: 1,
-                    };
-                    state.summ = undefined;
-                })
-
-                .addCase(fetchDataThunk.fulfilled, (state, action) => {
-                    const fetchFrom = action.type?.split('/');
-                    state.loading = false;
-
-                    if (fetchFrom && fetchFrom[0] === 'stockOverview') {
-                        state.data = action.payload.array;
-                        state.filteredData = action.payload.array;
-                        state.sortedData = action.payload.array;
-                        state.summ = action.payload.summ;
-                    } else {
-                        state.data = action.payload;
-                        state.filteredData = action.payload;
-                        state.sortedData = action.payload;
-                    }
-                })
-                .addCase(fetchDataThunk.rejected, (state, action) => {
-                    state.loading = false;
-                    state.error = action.error.message || 'Ошибка загрузки данных';
-                });
-        },
-    });
-
-    return slice;
+  return slice;
 }
 
 export default createUnifiedSlice;

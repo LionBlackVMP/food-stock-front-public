@@ -1,24 +1,28 @@
-import createUnifiedSlice, {fetchData} from './tableSlice';
-import {getRecentArrivals} from '@/api/units';
+import createUnifiedSlice, { fetchData } from "./tableSlice";
+import { getRecentArrivals } from "@/api/units";
 
 interface RecentArrivals {
-    summ: number;
-    invoice_number: string;
-    supplied_at_local: string;
-    supplier_name: string;
+  summ: number;
+  invoice_number: string;
+  supplied_at_local: string;
+  supplier_name: string;
 }
 
-const recentArrivalsSlice = createUnifiedSlice<RecentArrivals>('recentArrivals', 55);
+const recentArrivalsSlice = createUnifiedSlice<RecentArrivals>(
+  "recentArrivals",
+  55,
+);
 export const fetchRecentArrivals = (id: string) =>
-    fetchData('recentArrivals')({apiFunction: getRecentArrivals, id});
+  fetchData("recentArrivals")({ apiFunction: getRecentArrivals, id });
 
 export const {
-    setSearchQuery,
-    setPagination,
-    setSelectedRows,
-    deleteSelectedRows,
-    setfilteredData,
-    setSortedData,
+  setSearchQuery,
+  setPagination,
+  setSelectedRows,
+  deleteSelectedRows,
+  setfilteredData,
+  setSortedData,
+  setDateRange,
 } = recentArrivalsSlice.actions;
 
 export default recentArrivalsSlice.reducer;

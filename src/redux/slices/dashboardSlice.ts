@@ -1,53 +1,55 @@
-import {createAsyncThunk, createSlice} from '@reduxjs/toolkit';
-import {getUnits} from '@/api/units';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { getUnits } from "@/api/units";
 
 interface Units {
-    id: string;
-    name: string;
-    stops_count: string;
+  id: string;
+  name: string;
+  stops_count: string;
 }
 
-export const fetchUnits = createAsyncThunk('units/fetchUnits', async () => {
-    const response = await getUnits();
+export const fetchUnits = createAsyncThunk("units/fetchUnits", async () => {
+  const response = await getUnits();
 
-    if (response.data) {
-        localStorage.setItem('units', JSON.stringify(response.data));
-    }
+  if (response.data) {
+    localStorage.setItem("units", JSON.stringify(response.data));
+  } else {
+    localStorage.removeItem("units");
+  }
 
-    return response.data;
+  return response.data;
 });
 
 interface UnitsState {
-    data: Units[];
-    loading: boolean;
-    error: string | null;
+  data: Units[];
+  loading: boolean;
+  error: string | null;
 }
 
 const initialState: UnitsState = {
-    data: JSON.parse(localStorage.getItem('units') || '[]'),
-    loading: false,
-    error: null,
+  data: JSON.parse(localStorage.getItem("units") || "[]"),
+  loading: false,
+  error: null,
 };
 
 const unitsSlice = createSlice({
-    name: 'units',
-    initialState,
-    reducers: {},
-    extraReducers: (builder) => {
-        builder
-            .addCase(fetchUnits.pending, (state) => {
-                state.loading = true;
-                state.error = null;
-            })
-            .addCase(fetchUnits.fulfilled, (state, action) => {
-                state.loading = false;
-                state.data = action.payload;
-            })
-            .addCase(fetchUnits.rejected, (state, action) => {
-                state.loading = false;
-                state.error = action.error.message || 'Ошибка загрузки данных';
-            });
-    },
+  name: "units",
+  initialState,
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchUnits.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchUnits.fulfilled, (state, action) => {
+        state.loading = false;
+        state.data = action.payload;
+      })
+      .addCase(fetchUnits.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message || "Ошибка загрузки данных";
+      });
+  },
 });
 
 export default unitsSlice.reducer;

@@ -57,7 +57,7 @@ const buttonsData: ButtonData[] = [
 ];
 
 const style: React.CSSProperties = {
-  height: "76vh",
+  height: "88vh",
   minHeight: "500px",
   margin: "0 10px 5px",
   display: "flex",
@@ -65,27 +65,18 @@ const style: React.CSSProperties = {
   alignSelf: "flex-start",
 };
 
-/*const styleRow = {
-    justifyContent: 'flex-end',
-    padding: '15px 0',
-}; */
-
 const titleStyle = {
   height: "40px",
   padding: "15px 7px 5px",
   fontSize: "18px",
   fontWeight: 500,
   flexGrow: "0",
-  // textAlign: 'center' as const,
 };
 const descriptionStyle = {
-  height: "20px",
   padding: "0px 7px 5px",
   fontSize: "14px",
   opacity: "0.5",
-  //fontWeight: 500,
   flexGrow: "0",
-  // textAlign: 'center' as const,
 };
 
 export const UnitContent: FC = () => {
@@ -216,10 +207,6 @@ export const UnitContent: FC = () => {
   useEffect(() => {
     dispatch(setFilteredAlerts());
   }, [alertsPagination, unit.alerts]);
-
-  // useEffect(() => {
-  //     dispatch(setFilteredCloseProducts());
-  // }, [closePagination, unit.close_products]);
 
   useEffect(() => {
     dispatch(setFilteredEndedProducts());

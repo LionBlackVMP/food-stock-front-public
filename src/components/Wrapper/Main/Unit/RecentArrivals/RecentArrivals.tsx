@@ -2,17 +2,18 @@ import {
   Button,
   Card,
   Col,
+  Modal,
   Pagination,
   Row,
   Table,
   TableSortState,
-  TextInput,
   withTableSorting,
 } from "@gravity-ui/uikit";
 import { FC, useEffect, useMemo, useState } from "react";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 
-import styles from "./RecentArrivals.module.scss";
+import { RangeCalendar } from "@gravity-ui/date-components";
+
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import {
@@ -24,8 +25,8 @@ import {
 } from "@/hooks/hooks";
 import {
   fetchRecentArrivals,
+  setDateRange,
   setPagination,
-  setSearchQuery,
   setSortedData,
   setfilteredData,
 } from "@/redux/slices/commonTables/recentArrivalsSlice";
@@ -36,10 +37,11 @@ export const RecentArrivals: FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
-  const { filteredData, pagination, searchQuery, data } = useSelector(
+  const { filteredData, pagination, data, dateRange } = useSelector(
     (state: RootState) => state.recentArrivals,
   );
   const [sum, setSum] = useState(0);
+  const [calendarVisible, setCalendarVisible] = useState(false); // Состояние для модального окна
 
   useEffect(() => {
     if (id) dispatch(fetchRecentArrivals(id));
@@ -50,8 +52,19 @@ export const RecentArrivals: FC = () => {
     setSum(totalSum);
   }, [filteredData]);
 
-  const handleSearchChange = (value: string) => {
-    dispatch(setSearchQuery(value));
+  const handleSearchChange = (value: any) => {
+    if (value && value.start && value.end) {
+      const startTimestamp = value.start._timestamp;
+      const endTimestamp = value.end._timestamp;
+
+      // Диспатчим значения start и end в экшен
+      dispatch(
+        setDateRange({
+          start: { _timestamp: startTimestamp },
+          end: { _timestamp: endTimestamp },
+        }),
+      );
+    }
   };
 
   const handlePageChange = (page: number) => {
@@ -79,7 +92,8 @@ export const RecentArrivals: FC = () => {
   const sortValues = (state: TableSortState) => {
     if (state.length === 0) {
       dispatch(setfilteredData(data));
-      return searchQuery && handleSearchChange(searchQuery);
+
+      return handleSearchChange(dateRange);
     }
 
     const { order, column }: { order: "asc" | "desc"; column: string } =
@@ -142,13 +156,13 @@ export const RecentArrivals: FC = () => {
         ),
       },
     ];
-  }, []);
+  }, [id, data]);
 
   return (
     <>
       <Row space="2">
         <Col />
-        <Col s="12" l="10" xxl="8" xxxl="7">
+        <Col s="12" xxl="10" xxxl="8">
           <Card className="cardContainer">
             <div>
               <h2 style={{ textAlign: "center" }}>Последние приходы</h2>
@@ -160,16 +174,15 @@ export const RecentArrivals: FC = () => {
                   padding: "20px 0",
                 }}
               >
-                <Col s="6" m="6" l="6">
-                  <TextInput
-                    className={styles.search}
+                <Col s="6" m="4" l="4" xxl="3">
+                  <Button
+                    width="max"
+                    view="outlined-action"
                     size="l"
-                    hasClear
-                    placeholder="Поиск по имени"
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => handleSearchChange(e.target.value)}
-                  />
+                    onClick={() => setCalendarVisible(true)} // Открытие модального окна
+                  >
+                    Открыть Календарь
+                  </Button>
                 </Col>
                 <Col s="6" m="4" l="4" xxl="3" style={{ textAlign: "right" }}>
                   <Button
@@ -228,6 +241,31 @@ export const RecentArrivals: FC = () => {
         </Col>
         <Col />
       </Row>
+
+      <Modal open={calendarVisible} onClose={() => setCalendarVisible(false)}>
+        <RangeCalendar
+          size="m"
+          onUpdate={(value) => {
+            handleSearchChange(value);
+          }}
+        />
+        {/* <Button
+          width="max"
+          view="outlined-action"
+          size="m"
+          onClick={() => {
+            dispatch(
+              setDateRange({
+                start: { _timestamp: 0 },
+                end: { _timestamp: 0 },
+              }),
+            );
+          }}
+        >
+          Очистить даты
+        </Button> */}
+      </Modal>
+
       <Outlet />
     </>
   );
