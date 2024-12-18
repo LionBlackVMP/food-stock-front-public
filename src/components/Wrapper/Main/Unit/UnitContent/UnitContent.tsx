@@ -53,7 +53,7 @@ const buttonsData: ButtonData[] = [
   },
   { label: "Последние ревизии", view: "outlined-action", route: "/revisions" },
   { label: "Калькулятор ВЗ", view: "outlined-action", route: "" },
-  { label: "Настройки", view: "outlined", route: "/settings" },
+  { label: "Настройки", view: "outlined", route: "#" },
 ];
 
 const style: React.CSSProperties = {
