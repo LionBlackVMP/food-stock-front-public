@@ -5,7 +5,7 @@ import { Stock } from "../Stock";
 import { useNavigate, useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { useAppDispatch } from "@/hooks/hooks";
+import { calculatePageSize, useAppDispatch } from "@/hooks/hooks";
 import {
   fetchUnitContent,
   setAlertsPagination,
@@ -15,6 +15,7 @@ import {
   setFilteredCloseProducts,
   setFilteredEndedProducts,
 } from "@/redux/slices/unitSlice";
+import debounce from "lodash.debounce";
 interface ButtonData {
   label: string;
   view:
@@ -55,7 +56,7 @@ const buttonsData: ButtonData[] = [
 ];
 
 const style: React.CSSProperties = {
-  minHeight: "720px",
+  minHeight: "65vh",
   display: "flex",
   flexDirection: "column",
   justifyContent: "space-between",
@@ -166,6 +167,71 @@ export const UnitContent: FC = () => {
     },
   ];
 
+  useEffect(() => {
+    dispatch(setFilteredCloseProducts());
+
+    const handleResize = debounce(() => {
+      const pageSize = calculatePageSize(80);
+      const startIndex = (closePagination.page - 1) * pageSize;
+
+      if (
+        startIndex >= unit?.close_products.length &&
+        closePagination.page > 1
+      ) {
+        dispatch(
+          setClosePagination({
+            pageSize,
+            page: closePagination.page - 1,
+          }),
+        );
+      } else {
+        dispatch(
+          setClosePagination({
+            ...closePagination,
+            pageSize,
+          }),
+        );
+      }
+    }, 200);
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [closePagination]);
+
+  useEffect(() => {
+    const handleResize = debounce(() => {
+      const pageSize = calculatePageSize(80);
+      const startIndex = (endedPagination.page - 1) * endedPagination.pageSize;
+
+      if (
+        startIndex >= unit?.ended_products.length &&
+        endedPagination.page > 1
+      ) {
+        dispatch(
+          setEndedPagination({
+            pageSize,
+            page: endedPagination.page - 1,
+          }),
+        );
+      } else {
+        dispatch(
+          setEndedPagination({
+            ...endedPagination,
+            pageSize,
+          }),
+        );
+      }
+    }, 200);
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [endedPagination]);
   return (
     <>
       <Row space="2">
@@ -205,7 +271,6 @@ export const UnitContent: FC = () => {
               unit?.alerts.length,
             )}
         </Col>
-
         {cardConfig.map(
           (
             {

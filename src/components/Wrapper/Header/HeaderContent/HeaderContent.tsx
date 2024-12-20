@@ -20,7 +20,11 @@ export const HeaderContent: FC = () => {
   return (
     <Row style={style} space="0">
       <Col style={text} s="12">
-        <h2>{unit ? unit.name : "Выберите подразделение"}</h2>
+        {data.length === 0 ? (
+          ""
+        ) : (
+          <h2>{unit ? unit.name : "Выберите подразделение"}</h2>
+        )}
       </Col>
     </Row>
   );

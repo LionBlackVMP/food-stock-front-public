@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { getUnitContent } from "@/api/units";
+import { calculatePageSize } from "@/hooks/hooks";
 
 export interface AlertType {
   header: string;
@@ -22,52 +23,52 @@ export const fetchUnitContent = createAsyncThunk(
   async (id: string) => {
     const response = await getUnitContent(id);
 
-    // response.data.alerts.push(
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    //   {
-    //     header: "Уведомление",
-    //     text: "Новое обновление доступно для загрузки.",
-    //   },
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    //   {
-    //     header: "Уведомление",
-    //     text: "Новое обновление доступно для загрузки.",
-    //   },
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    //   {
-    //     header: "Уведомление",
-    //     text: "Новое обновление доступно для загрузки.",
-    //   },
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    // );
+    response.data.alerts.push(
+      {
+        header: "Ошибка подключения",
+        text: "Не удалось подключиться к серверу. Попробуйте позже.",
+      },
+      {
+        header: "Недостаточно прав",
+        text: "У вас недостаточно прав для выполнения данного действия.",
+      },
+      {
+        header: "Уведомление",
+        text: "Новое обновление доступно для загрузки.",
+      },
+      {
+        header: "Ошибка подключения",
+        text: "Не удалось подключиться к серверу. Попробуйте позже.",
+      },
+      {
+        header: "Недостаточно прав",
+        text: "У вас недостаточно прав для выполнения данного действия.",
+      },
+      {
+        header: "Уведомление",
+        text: "Новое обновление доступно для загрузки.",
+      },
+      {
+        header: "Ошибка подключения",
+        text: "Не удалось подключиться к серверу. Попробуйте позже.",
+      },
+      {
+        header: "Недостаточно прав",
+        text: "У вас недостаточно прав для выполнения данного действия.",
+      },
+      {
+        header: "Уведомление",
+        text: "Новое обновление доступно для загрузки.",
+      },
+      {
+        header: "Ошибка подключения",
+        text: "Не удалось подключиться к серверу. Попробуйте позже.",
+      },
+      {
+        header: "Недостаточно прав",
+        text: "У вас недостаточно прав для выполнения данного действия.",
+      },
+    );
 
     return response.data;
   },
@@ -96,6 +97,8 @@ interface UnitState {
   filteredEndedProducts: EndedProduct[];
 }
 
+const pageSize = calculatePageSize(80);
+
 const initialState: UnitState = {
   unit: {
     alerts: [],
@@ -110,11 +113,11 @@ const initialState: UnitState = {
   },
   closePagination: {
     page: 1,
-    pageSize: 8,
+    pageSize: pageSize,
   },
   endedPagination: {
     page: 1,
-    pageSize: 8,
+    pageSize: pageSize,
   },
   filteredAlerts: [],
   filteredCloseProducts: [],
@@ -126,7 +129,6 @@ export const unitSlice = createSlice({
   initialState,
   reducers: {
     setAlertsPagination: (state, action) => {
-      console.log("sad");
       state.alertsPagination = action.payload;
     },
     setClosePagination: (state, action) => {
