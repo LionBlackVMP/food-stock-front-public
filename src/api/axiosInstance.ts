@@ -26,9 +26,10 @@ axiosInstance.interceptors.response.use(
     return response;
   },
   (error) => {
+    if (error.response && error.response.status === 403)
+      window.location.href = "/dashboard";
     if (error.response && error.response.status === 401) {
-      store.dispatch(setLoginStatus(false)); // Обновляем статус авторизации
-      localStorage.clear();
+      store.dispatch(setLoginStatus(false));
     }
     return Promise.reject(error);
   },

@@ -5,7 +5,7 @@ import { Stock } from "../Stock";
 import { useNavigate, useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { calculatePageSize, useAppDispatch } from "@/hooks/hooks";
+import { useAppDispatch } from "@/hooks/hooks";
 import {
   fetchUnitContent,
   setAlertsPagination,
@@ -15,8 +15,6 @@ import {
   setFilteredCloseProducts,
   setFilteredEndedProducts,
 } from "@/redux/slices/unitSlice";
-import debounce from "lodash.debounce";
-
 interface ButtonData {
   label: string;
   view:
@@ -31,7 +29,7 @@ interface ButtonData {
     | "outlined-utility"
     | "outlined-action"
     | "raised"
-    | undefined; // добавьте undefined, если поле может быть не задано
+    | undefined;
   route: string;
 }
 
@@ -57,16 +55,13 @@ const buttonsData: ButtonData[] = [
 ];
 
 const style: React.CSSProperties = {
-  height: "88vh",
-  minHeight: "500px",
-  margin: "0 10px 5px",
+  minHeight: "720px",
   display: "flex",
   flexDirection: "column",
-  alignSelf: "flex-start",
+  justifyContent: "space-between",
 };
 
 const titleStyle = {
-  height: "40px",
   padding: "15px 7px 5px",
   fontSize: "18px",
   fontWeight: 500,
@@ -76,7 +71,6 @@ const descriptionStyle = {
   padding: "0px 7px 5px",
   fontSize: "14px",
   opacity: "0.5",
-  flexGrow: "0",
 };
 
 export const UnitContent: FC = () => {
@@ -95,10 +89,22 @@ export const UnitContent: FC = () => {
 
   useEffect(() => {
     if (id) dispatch(fetchUnitContent(id));
-  }, [dispatch, id]);
+  }, [dispatch]);
+
+  useEffect(() => {
+    dispatch(setFilteredAlerts());
+  }, [alertsPagination, unit]);
+
+  useEffect(() => {
+    dispatch(setFilteredCloseProducts());
+  }, [closePagination, unit]);
+
+  useEffect(() => {
+    dispatch(setFilteredEndedProducts());
+  }, [endedPagination, unit]);
 
   const handlePaginationUpdate = (
-    type: "alerts" | "close" | "ended",
+    type: string,
     page: number,
     pageSize: number,
   ) => {
@@ -114,81 +120,15 @@ export const UnitContent: FC = () => {
     }
   };
 
-  useEffect(() => {
-    dispatch(setFilteredCloseProducts());
-
-    const handleResize = debounce(() => {
-      const pageSize = calculatePageSize(70);
-      const startIndex = (closePagination.page - 1) * pageSize;
-
-      if (
-        startIndex >= unit?.close_products.length &&
-        closePagination.page > 1
-      ) {
-        dispatch(
-          setClosePagination({
-            pageSize,
-            page: closePagination.page - 1,
-          }),
-        );
-      } else {
-        dispatch(
-          setClosePagination({
-            ...closePagination,
-            pageSize,
-          }),
-        );
-      }
-    }, 200);
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [closePagination]);
-
-  useEffect(() => {
-    const handleResize = debounce(() => {
-      const pageSize = calculatePageSize(70);
-      const startIndex = (endedPagination.page - 1) * endedPagination.pageSize;
-
-      if (
-        startIndex >= unit?.ended_products.length &&
-        endedPagination.page > 1
-      ) {
-        dispatch(
-          setEndedPagination({
-            pageSize,
-            page: endedPagination.page - 1,
-          }),
-        );
-      } else {
-        dispatch(
-          setEndedPagination({
-            ...endedPagination,
-            pageSize,
-          }),
-        );
-      }
-    }, 200);
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [endedPagination]);
-
   const renderPagination = (
-    type: "alerts" | "close" | "ended",
+    type: string,
     page: number,
     pageSize: number,
     total: number | undefined,
   ) => (
     <div
       style={{
-        marginTop: "auto",
+        marginTop: "10px",
         display: "flex",
         justifyContent: "center",
       }}
@@ -204,59 +144,25 @@ export const UnitContent: FC = () => {
       />
     </div>
   );
-  useEffect(() => {
-    dispatch(setFilteredAlerts());
-  }, [alertsPagination, unit.alerts]);
 
-  useEffect(() => {
-    dispatch(setFilteredEndedProducts());
-  }, [endedPagination, unit.ended_products]);
-
-  const cardData = [
+  const cardConfig = [
     {
-      title: "Уведомления",
-      description: "Здесь пока ничего нет, но вы держитесь",
-      content: (
-        <>
-          <UnitAlerts alerts={filteredAlerts} />
-          {renderPagination(
-            "alerts",
-            alertsPagination.page,
-            alertsPagination.pageSize,
-            unit?.alerts.length,
-          )}
-        </>
-      ),
-    },
-    {
-      title: "Cкоро закончится",
+      title: "Скоро закончатся",
       description: "Все ингредиенты и продукты, которым осталось меньше 3 дней",
-      content: (
-        <>
-          <Stock products={filteredCloseProducts} isEnded={false} />
-          {renderPagination(
-            "close",
-            closePagination.page,
-            closePagination.pageSize,
-            unit?.close_products.length,
-          )}
-        </>
-      ),
+      products: filteredCloseProducts,
+      isEnded: false,
+      paginationType: "close",
+      pagination: closePagination,
+      totalItems: unit?.close_products.length,
     },
     {
       title: "Продукты в стопе",
       description: "Все ингредиенты и продукты, которые поставлены в стоп",
-      content: (
-        <>
-          <Stock products={filteredEndedProducts} isEnded={true} />
-          {renderPagination(
-            "ended",
-            endedPagination.page,
-            endedPagination.pageSize,
-            unit?.ended_products.length,
-          )}
-        </>
-      ),
+      products: filteredEndedProducts,
+      isEnded: true,
+      paginationType: "ended",
+      pagination: endedPagination,
+      totalItems: unit?.ended_products.length,
     },
   ];
 
@@ -276,20 +182,70 @@ export const UnitContent: FC = () => {
           </Col>
         ))}
       </Row>
+      <Row space="2">
+        <Col s="12">
+          <Card view="clear">
+            <Card view="clear">
+              <Col style={titleStyle}>Уведомления</Col>
+              <Col style={descriptionStyle}>
+                {unit?.alerts.length === 0
+                  ? "Здесь пока ничего нет, но вы держитесь"
+                  : ""}
+              </Col>
+              <Row space="2">
+                <UnitAlerts alerts={filteredAlerts} />
+              </Row>
+            </Card>
+          </Card>
+          {unit?.alerts.length > 0 &&
+            renderPagination(
+              "alerts",
+              alertsPagination.page,
+              alertsPagination.pageSize,
+              unit?.alerts.length,
+            )}
+        </Col>
 
-      <Card style={{ marginTop: "15px" }}>
-        <Row space="0">
-          {cardData.map(({ title, description, content }, index) => (
-            <Col s="12" l="4" key={index}>
+        {cardConfig.map(
+          (
+            {
+              title,
+              description,
+              products,
+              isEnded,
+              paginationType,
+              pagination,
+              totalItems,
+            },
+            index,
+          ) => (
+            <Col s="12" l="6" key={index}>
               <Card view="clear" style={style}>
-                <Col style={titleStyle}>{title}</Col>
-                <Col style={descriptionStyle}>{description}</Col>
-                {content}
+                <Card view="clear">
+                  <Col style={titleStyle}>{title}</Col>
+                  <Col style={descriptionStyle}>{description}</Col>
+                  <Stock products={products} isEnded={isEnded} />
+                </Card>
+                <Col s="12">
+                  <Card
+                    view="clear"
+                    style={{
+                      marginBottom: "15px",
+                    }}
+                  >
+                    {renderPagination(
+                      paginationType,
+                      pagination.page,
+                      pagination.pageSize,
+                      totalItems,
+                    )}
+                  </Card>
+                </Col>
               </Card>
             </Col>
-          ))}
-        </Row>
-      </Card>
+          ),
+        )}
+      </Row>
     </>
   );
 };

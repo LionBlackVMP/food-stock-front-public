@@ -9,13 +9,6 @@ interface Units {
 
 export const fetchUnits = createAsyncThunk("units/fetchUnits", async () => {
   const response = await getUnits();
-
-  if (response.data) {
-    localStorage.setItem("units", JSON.stringify(response.data));
-  } else {
-    localStorage.removeItem("units");
-  }
-
   return response.data;
 });
 
@@ -26,7 +19,7 @@ interface UnitsState {
 }
 
 const initialState: UnitsState = {
-  data: JSON.parse(localStorage.getItem("units") || "[]"),
+  data: [],
   loading: false,
   error: null,
 };

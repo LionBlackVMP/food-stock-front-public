@@ -7,19 +7,11 @@ import { useParams } from "react-router-dom";
 export const HeaderContent: FC = () => {
   const { id } = useParams();
   const data = useSelector((state: RootState) => state.units.data);
-  // Ищем подразделение в данных из Redux или в localStorage
-  let unit = data.find((el) => el.id === id);
-  const localUnits = JSON.parse(localStorage.getItem("units") || "null");
-
-  // Если в Redux данных нет, ищем в localStorage
-  if (!unit && localUnits) {
-    unit = localUnits.find((el: { id: string }) => el.id === id) || null;
-  }
+  const unit = data.find((el) => el.id === id);
 
   const text: React.CSSProperties = {
     textAlign: "center",
   };
-
   const style = {
     alignItems: "center",
     flex: "1 1 auto",

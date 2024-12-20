@@ -1,11 +1,9 @@
-import { FC, useEffect } from "react";
+import { FC } from "react";
 import { Card, Col, Row } from "@gravity-ui/uikit";
 import { CardInfo } from "./CardInfo";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { fetchUnits } from "@/redux/slices/dashboardSlice";
-import { useAppDispatch } from "@/hooks/hooks";
 
 const style = {
   height: "120px",
@@ -28,14 +26,9 @@ const getTheme = (count: number) => {
 };
 
 export const Dashboard: FC = () => {
-  const dispatch = useAppDispatch();
   const { data, loading, error } = useSelector(
     (state: RootState) => state.units,
   );
-
-  useEffect(() => {
-    dispatch(fetchUnits());
-  }, [dispatch, data.length]);
 
   if (loading) return <div>Loading...</div>;
   if (error) return <div>Error: {error}</div>;
