@@ -56,6 +56,7 @@ export const OrderHelper: FC = () => {
   const [open, setOpen] = useState(false);
   const { filteredData, pagination, searchQuery, selectedRowIds, data } =
     useSelector((state: RootState) => state.orderHelper);
+  const isButtonDisabled = selectedRowIds.length === 0;
 
   useEffect(() => {
     if (id) dispatch(fetchOrderHelper(id));
@@ -180,6 +181,7 @@ export const OrderHelper: FC = () => {
                   view="outlined-success"
                   size="l"
                   onClick={() => setOpen(true)}
+                  disabled={isButtonDisabled}
                 >
                   Учесть выбранное
                 </Button>
@@ -212,22 +214,22 @@ export const OrderHelper: FC = () => {
                   <Col s="5" m="4">
                     <Button
                       width="max"
-                      view="outlined-success"
+                      view="outlined-danger"
                       size="l"
-                      onClick={handleDelete}
+                      onClick={() => setOpen(false)}
                     >
-                      Да
+                      Нет
                     </Button>
                   </Col>
                   <Col s="2" m="4" />
                   <Col s="5" m="4">
                     <Button
                       width="max"
-                      view="outlined-danger"
+                      view="outlined-success"
                       size="l"
-                      onClick={() => setOpen(false)}
+                      onClick={handleDelete}
                     >
-                      Нет
+                      Да
                     </Button>
                   </Col>
                 </Row>

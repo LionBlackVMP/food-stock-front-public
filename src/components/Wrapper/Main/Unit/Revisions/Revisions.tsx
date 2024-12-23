@@ -28,6 +28,7 @@ import {
   setfilteredData,
 } from "@/redux/slices/commonTables/revisionsSlice";
 import { RangeCalendar } from "@gravity-ui/date-components";
+import moment from "moment";
 
 const MyTable = withTableSorting(Table);
 
@@ -93,21 +94,51 @@ export const Revisions: FC = () => {
   const translatePeriod = (period: string): string => {
     if (period === "Day") return "День";
     if (period === "Week") return "Неделя";
-    if (period === "Mouth") return "Месяц";
+    if (period === "Month") return "Месяц";
     return period;
   };
+
+  const getColoredDate = (
+    row: {
+      type_of_periodicity: string;
+      end_date: string;
+      change_date: string;
+    },
+    name: string,
+  ) => {
+    const period = row.type_of_periodicity;
+    const endDate = removeSecondsFromDate(row.end_date); // Дата без секунд
+    const changeDate = removeSecondsFromDate(row.change_date); // Дата без секунд
+    const query = name === "end_date" ? endDate : changeDate;
+    const endDateObj = moment(endDate, "DD-MM-YYYY HH:mm"); // Указываем формат даты
+    const changeDateObj = moment(changeDate, "DD-MM-YYYY HH:mm");
+    const diffInHours = Math.abs(endDateObj.diff(changeDateObj, "hours", true));
+    const isYellow =
+      ["Week", "Month"].includes(period) &&
+      (diffInHours > 3 || endDateObj.isSame(changeDateObj));
+
+    return (
+      <span style={{ color: isYellow ? "#FFC56C" : "inherit" }}>{query}</span>
+    );
+  };
+
   const columns = useMemo(() => {
     return [
       {
         id: "end_date",
         name: "Дата и время завершения ревизии",
-        template: (row: any) => removeSecondsFromDate(row.end_date),
+        template: (row: any) => {
+          return getColoredDate(row, "end_date");
+        },
       },
       {
         id: "change_date",
         name: "Дата изменения ревизии",
-        template: (row: any) => removeSecondsFromDate(row.change_date),
+        template: (row: any) => {
+          return getColoredDate(row, "change_date");
+        },
       },
+
       {
         id: "type_of_periodicity",
         name: "Период ревизии",

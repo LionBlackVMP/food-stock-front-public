@@ -53,7 +53,7 @@ const buttonsData: ButtonData[] = [
   },
   { label: "Последние ревизии", view: "outlined-action", route: "/revisions" },
   {
-    label: "Калькулятор Заказа",
+    label: "Калькулятор заказа",
     view: "outlined-action",
     blank:
       "https://officemanager.dodopizza.ru/OfficeManager/StockDeliveryCalculation",
@@ -93,10 +93,9 @@ export const UnitContent: FC = () => {
     filteredCloseProducts,
     filteredEndedProducts,
   } = useSelector((state: RootState) => state.unit);
-
   useEffect(() => {
     if (id) dispatch(fetchUnitContent(id));
-  }, [dispatch]);
+  }, [dispatch, id]);
 
   useEffect(() => {
     dispatch(setFilteredAlerts());

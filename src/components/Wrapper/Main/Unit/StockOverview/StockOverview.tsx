@@ -1,6 +1,7 @@
 import {
   Button,
   Card,
+  Checkbox,
   Col,
   Pagination,
   Row,
@@ -122,6 +123,18 @@ export const StockOverview: FC = () => {
           const color = setColor(daysLeft);
           const dateClosed = setDateClosed(item, daysLeft);
           return <span style={{ color: color }}>{dateClosed}</span>;
+        },
+      },
+      {
+        id: "встопе",
+        name: "В стопе",
+        meta: {
+          defaultSortOrder: "asc",
+          sort: true,
+        },
+        align: "center" as "center",
+        template: () => {
+          return <Checkbox size="l" disabled />;
         },
       },
       {
