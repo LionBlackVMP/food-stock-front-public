@@ -263,3 +263,12 @@ export const resizeChanged = <T extends PaginationState>(
     window.removeEventListener("resize", handleResize);
   };
 };
+
+export const formatPhoneNumber = (phone: string): string => {
+  const digits = phone.replace(/\D+/g, "");
+  const formatted = digits.replace(/^8/, "7");
+  return formatted.replace(
+    /^7(\d{3})(\d{3})(\d{2})(\d{2})$/,
+    "+7 ($1) $2-$3-$4",
+  );
+};

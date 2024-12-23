@@ -18,6 +18,7 @@ import styles from "./NeighborSearch.module.scss";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import {
+  formatPhoneNumber,
   getMeasurementUnit,
   resizeChanged,
   setCloseProducts,
@@ -112,6 +113,9 @@ export const NeighborSearch: FC = () => {
         id: "contact_phone",
         name: "Контакты",
         meta: { defaultSortOrder: "desc", sort: true },
+        template: (item: any) => {
+          return formatPhoneNumber(item.contact_phone);
+        },
       },
     ];
   }, [filteredData]);
@@ -182,7 +186,7 @@ export const NeighborSearch: FC = () => {
                 space="2"
                 style={{ marginTop: "auto", alignItems: "center" }}
               >
-                <Col s="12" m="6">
+                <Col s="12" m="3">
                   <Pagination
                     page={pagination.page}
                     pageSize={pagination.pageSize}
@@ -190,8 +194,15 @@ export const NeighborSearch: FC = () => {
                     onUpdate={(page) => handlePageChange(page)}
                   />
                 </Col>
-
-                <Col s="12" m="6" style={{ textAlign: "left" }}>
+                <Col />
+                <Col
+                  s="12"
+                  m="8"
+                  l="6"
+                  xxl="4"
+                  xxxl="3"
+                  style={{ textAlign: "left" }}
+                >
                   <Button
                     width="max"
                     view="outlined-action"

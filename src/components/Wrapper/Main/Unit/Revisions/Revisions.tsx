@@ -2,17 +2,16 @@ import {
   Button,
   Card,
   Col,
+  Modal,
   Pagination,
   Row,
   Table,
   TableSortState,
-  TextInput,
   withTableSorting,
 } from "@gravity-ui/uikit";
-import { FC, useEffect, useMemo } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import styles from "./Revisions.module.scss";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import {
@@ -23,11 +22,12 @@ import {
 
 import {
   fetchRevisions,
+  setDateRange,
   setPagination,
-  setSearchQuery,
   setSortedData,
   setfilteredData,
 } from "@/redux/slices/commonTables/revisionsSlice";
+import { RangeCalendar } from "@gravity-ui/date-components";
 
 const MyTable = withTableSorting(Table);
 
@@ -35,16 +35,26 @@ export const Revisions: FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
-  const { filteredData, pagination, searchQuery, data } = useSelector(
+  const { filteredData, pagination, dateRange, data } = useSelector(
     (state: RootState) => state.revisions,
   );
-
+  const [calendarVisible, setCalendarVisible] = useState(false);
   useEffect(() => {
     if (id) dispatch(fetchRevisions(id));
   }, [dispatch, id]);
 
-  const handleSearchChange = (value: string) => {
-    dispatch(setSearchQuery(value));
+  const handleSearchChange = (value: any) => {
+    if (value && value.start && value.end) {
+      const startTimestamp = value.start._timestamp;
+      const endTimestamp = value.end._timestamp;
+
+      dispatch(
+        setDateRange({
+          start: { _timestamp: startTimestamp },
+          end: { _timestamp: endTimestamp },
+        }),
+      );
+    }
   };
 
   const handlePageChange = (page: number) => {
@@ -71,7 +81,7 @@ export const Revisions: FC = () => {
   const sortValues = (state: TableSortState) => {
     if (state.length === 0) {
       dispatch(setfilteredData(data));
-      return searchQuery && handleSearchChange(searchQuery);
+      return handleSearchChange(dateRange);
     }
 
     const { order, column }: { order: "asc" | "desc"; column: string } =
@@ -123,16 +133,15 @@ export const Revisions: FC = () => {
                   padding: "20px 0",
                 }}
               >
-                <Col s="6" m="6" l="6">
-                  <TextInput
-                    className={styles.search}
+                <Col s="6" m="4" l="4" xxl="3">
+                  <Button
+                    width="max"
+                    view="outlined-action"
                     size="l"
-                    hasClear
-                    placeholder="Поиск по имени"
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => handleSearchChange(e.target.value)}
-                  />
+                    onClick={() => setCalendarVisible(true)} // Открытие модального окна
+                  >
+                    Открыть Календарь
+                  </Button>
                 </Col>
                 <Col s="6" m="4" l="4" xxl="3" style={{ textAlign: "right" }}>
                   <Button
@@ -194,6 +203,29 @@ export const Revisions: FC = () => {
           <Col />
         </Col>
         <Col />
+        <Modal open={calendarVisible} onClose={() => setCalendarVisible(false)}>
+          <RangeCalendar
+            size="m"
+            onUpdate={(value) => {
+              handleSearchChange(value);
+            }}
+          />
+          {/* <Button
+                  width="max"
+                  view="outlined-action"
+                  size="m"
+                  onClick={() => {
+                    dispatch(
+                      setDateRange({
+                        start: { _timestamp: 0 },
+                        end: { _timestamp: 0 },
+                      }),
+                    );
+                  }}
+                >
+                  Очистить даты
+                </Button> */}
+        </Modal>
       </Row>
     </>
   );

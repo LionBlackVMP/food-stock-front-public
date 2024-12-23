@@ -31,7 +31,8 @@ interface ButtonData {
     | "outlined-action"
     | "raised"
     | undefined;
-  route: string;
+  route?: string;
+  blank?: string;
 }
 
 const buttonsData: ButtonData[] = [
@@ -51,7 +52,12 @@ const buttonsData: ButtonData[] = [
     route: "/stockoverview",
   },
   { label: "Последние ревизии", view: "outlined-action", route: "/revisions" },
-  { label: "Калькулятор ВЗ", view: "outlined-action", route: "" },
+  {
+    label: "Калькулятор Заказа",
+    view: "outlined-action",
+    blank:
+      "https://officemanager.dodopizza.ru/OfficeManager/StockDeliveryCalculation",
+  },
   { label: "Настройки", view: "outlined", route: "#" },
 ];
 
@@ -235,13 +241,19 @@ export const UnitContent: FC = () => {
   return (
     <>
       <Row space="2">
-        {buttonsData.map(({ label, view, route }) => (
-          <Col s="12" m="6" l="2" key={route}>
+        {buttonsData.map(({ label, view, route, blank }) => (
+          <Col s="12" m="6" l="2" key={route || blank}>
             <Button
               width="max"
               view={view}
               size="xl"
-              onClick={() => navigate(`/unit/${id}${route}`)}
+              onClick={() => {
+                if (route) {
+                  navigate(`/unit/${id}${route}`);
+                } else {
+                  window.open(blank, "_blank");
+                }
+              }}
             >
               {label}
             </Button>

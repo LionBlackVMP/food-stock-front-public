@@ -111,7 +111,12 @@ function createUnifiedSlice<T>(name: string, height = 40) {
         const endDate = moment(end._timestamp);
 
         const filteredData = state.sortedData.filter((item) => {
-          const suppliedAtLocal = (item as any)?.supplied_at_local;
+          let suppliedAtLocal;
+          if (name === "revisions") {
+            suppliedAtLocal = (item as any)?.end_date;
+          } else {
+            suppliedAtLocal = (item as any)?.supplied_at_local;
+          }
           const itemDate = moment(suppliedAtLocal, "DD-MM-YYYY HH:mm:ss");
 
           return itemDate.isBetween(startDate, endDate, undefined, "[]");

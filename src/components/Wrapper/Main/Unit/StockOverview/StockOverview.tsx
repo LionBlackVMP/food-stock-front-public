@@ -70,6 +70,16 @@ export const StockOverview: FC = () => {
     dispatch(setPagination({ ...pagination, page }));
   };
 
+  const setDateClosed = (
+    item: { avg_weekend_expense: any; avg_weekday_expense: any },
+    daysLeft: number,
+  ) => {
+    if (item.avg_weekend_expense && item.avg_weekday_expense) {
+      return setCloseProducts(daysLeft);
+    } else {
+      return "Не определено";
+    }
+  };
   const columns = useMemo(() => {
     return [
       {
@@ -110,10 +120,8 @@ export const StockOverview: FC = () => {
         template: (item: any) => {
           const daysLeft = item.days_until_balance_runs_out;
           const color = setColor(daysLeft);
-
-          return (
-            <span style={{ color: color }}>{setCloseProducts(daysLeft)}</span>
-          );
+          const dateClosed = setDateClosed(item, daysLeft);
+          return <span style={{ color: color }}>{dateClosed}</span>;
         },
       },
       {
