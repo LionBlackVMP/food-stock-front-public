@@ -7,7 +7,6 @@ import { useParams } from "react-router-dom";
 export const HeaderContent: FC = () => {
   const { id } = useParams();
   const data = useSelector((state: RootState) => state.units.data);
-
   const unit = data.find((el) => el.id === id);
 
   const text: React.CSSProperties = {

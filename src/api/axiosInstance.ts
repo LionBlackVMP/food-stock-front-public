@@ -5,7 +5,7 @@ import { store } from "@/redux/store";
 import { setLoginStatus } from "@/redux/slices/authSlice";
 
 const MAX_RETRIES = 3; // Максимальное количество попыток
-const RETRY_DELAY = 1000; // Задержка перед повторной попыткой (в миллисекундах)
+const RETRY_DELAY = 2000; // Задержка перед повторной попыткой (в миллисекундах)
 const axiosInstance = axios.create({
   baseURL: BACKEND_URL,
   headers: {
@@ -23,7 +23,7 @@ const retryRequest = async (error: any, retries: number): Promise<any> => {
   if (
     error.code === "ECONNABORTED" || // Таймаут
     (error.response &&
-      error.response.status >= 400 &&
+      error.response.status >= 500 &&
       error.response.status < 600) // Статус-коды 5xx
   ) {
     await delay(RETRY_DELAY); // Ждём перед повторной отправкой
