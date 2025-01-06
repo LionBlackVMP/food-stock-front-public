@@ -10,13 +10,13 @@
     
     --g-font-family-sans: 'Nunito';
     --g-font-family-monospace: 'Roboto Mono', 'Menlo', 'Monaco', 'Consolas', 'Ubuntu Mono', 'Liberation Mono', 'DejaVu Sans Mono', 'Courier New', 'Courier', monospace;
-    --g-text-body-short-font-size: 12px;
-    --g-text-body-1-font-size: 12px;
+    --g-text-body-short-font-size: 14px;
+    --g-text-body-1-font-size: 14px;
     --g-text-body-2-font-size: 16px;
     --g-text-body-3-font-size: 18px;
     --g-text-caption-1-font-size: 8px;
     --g-text-caption-2-font-size: 10px;
-    --g-text-subheader-font-weight: 500;
+    --g-text-subheader-font-weight: 700;
     
     
     --g-color-private-brand-50: rgba(255,92,92,0.1);
@@ -145,7 +145,7 @@
         
         
         --g-color-base-brand: rgb(255,92,92);
-        --g-color-base-background: rgb(255,255,255);
+        --g-color-base-background: rgb(236, 236, 236);
         --g-color-base-brand-hover: var(--g-color-private-brand-600-solid);
         --g-color-base-selection: var(--g-color-private-brand-200);
         --g-color-base-selection-hover: var(--g-color-private-brand-300);
@@ -297,4 +297,10 @@ h2, h3 {
 
 .g-card_size_l {
     --_--border-radius: 5px;
+}
+
+
+.g-root_theme_light .g-card_theme_danger {
+    --_--border-color: var(--g-color-line-danger);
+    --_--background-color: var(--g-color-private-red-400-solid);
 }
