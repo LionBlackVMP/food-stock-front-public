@@ -37,7 +37,7 @@ export const RecentArrivals: FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
-  const { filteredData, pagination, data, dateRange } = useSelector(
+  const { filteredData, pagination, data, dateRange, lastUpdate } = useSelector(
     (state: RootState) => state.recentArrivals,
   );
   const [sum, setSum] = useState(0);
@@ -57,7 +57,6 @@ export const RecentArrivals: FC = () => {
       const startTimestamp = value.start._timestamp;
       const endTimestamp = value.end._timestamp;
 
-      // Диспатчим значения start и end в экшен
       dispatch(
         setDateRange({
           start: { _timestamp: startTimestamp },
@@ -166,6 +165,14 @@ export const RecentArrivals: FC = () => {
           <Card className="cardContainer">
             <div>
               <h2 style={{ textAlign: "center" }}>Последние приходы</h2>
+              <Row
+                space="2"
+                style={{ alignItems: "right", justifyContent: "space-between" }}
+              >
+                <Col s="12" style={{ textAlign: "right", opacity: 0.5 }}>
+                  Данные обновлены: {lastUpdate}
+                </Col>
+              </Row>
               <Row
                 space="2"
                 style={{

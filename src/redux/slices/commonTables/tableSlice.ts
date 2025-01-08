@@ -26,6 +26,7 @@ export const fetchData = (name: string) =>
     }) => {
       const { id, apiFunction } = params;
       const response = await apiFunction(id);
+
       return response.data;
     },
   );
@@ -39,6 +40,7 @@ export interface BaseState<T> {
   pagination: PaginationState;
   selectedRowIds: string[];
   summ?: number;
+  lastUpdate?: string;
   dateRange?: { start: { _timestamp: number }; end: { _timestamp: number } };
   sortMeta: SortMeta;
 }
@@ -49,6 +51,7 @@ function createUnifiedSlice<T>(name: string, height = 40) {
     data: [],
     filteredData: [],
     sortedData: [],
+    lastUpdate: "",
     loading: false,
     error: null,
     searchQuery: "",
@@ -72,7 +75,6 @@ function createUnifiedSlice<T>(name: string, height = 40) {
   };
 
   const fetchDataThunk = fetchData(name);
-
   const slice = createSlice({
     name,
     initialState,
@@ -188,21 +190,30 @@ function createUnifiedSlice<T>(name: string, height = 40) {
           };
           state.summ = undefined;
         })
-
         .addCase(fetchDataThunk.fulfilled, (state, action) => {
+          /* eslint-disable camelcase */
           const fetchFrom = action.type?.split("/");
           state.loading = false;
+          if (
+            fetchFrom &&
+            ["stockOverview", "recentArrivals", "revisions"].includes(
+              fetchFrom[0],
+            )
+          ) {
+            const { array, summ, last_update } = action.payload;
 
-          if (fetchFrom && fetchFrom[0] === "stockOverview") {
-            state.data = action.payload.array;
-            state.filteredData = action.payload.array;
-            state.sortedData = action.payload.array;
-            state.summ = action.payload.summ;
+            state.data = array;
+            state.filteredData = array;
+            state.sortedData = array;
+
+            if (summ) state.summ = summ;
+            if (last_update) state.lastUpdate = last_update;
           } else {
             state.data = action.payload;
             state.filteredData = action.payload;
             state.sortedData = action.payload;
           }
+          /* eslint-enable camelcase */
         })
         .addCase(fetchDataThunk.rejected, (state, action) => {
           state.loading = false;

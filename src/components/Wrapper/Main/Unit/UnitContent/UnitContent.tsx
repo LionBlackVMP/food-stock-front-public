@@ -62,7 +62,7 @@ const buttonsData: ButtonData[] = [
 ];
 
 const style: React.CSSProperties = {
-  minHeight: "65vh",
+  minHeight: "80vh",
   display: "flex",
   flexDirection: "column",
   justifyContent: "space-between",
@@ -176,7 +176,7 @@ export const UnitContent: FC = () => {
     dispatch(setFilteredCloseProducts());
 
     const handleResize = debounce(() => {
-      const pageSize = calculatePageSize(80);
+      const pageSize = calculatePageSize(70);
       const startIndex = (closePagination.page - 1) * pageSize;
 
       if (
@@ -208,7 +208,7 @@ export const UnitContent: FC = () => {
 
   useEffect(() => {
     const handleResize = debounce(() => {
-      const pageSize = calculatePageSize(80);
+      const pageSize = calculatePageSize(70);
       const startIndex = (endedPagination.page - 1) * endedPagination.pageSize;
 
       if (

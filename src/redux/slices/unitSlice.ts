@@ -97,7 +97,7 @@ interface UnitState {
   filteredEndedProducts: EndedProduct[];
 }
 
-const pageSize = calculatePageSize(80);
+const pageSize = calculatePageSize(70);
 
 const initialState: UnitState = {
   unit: {

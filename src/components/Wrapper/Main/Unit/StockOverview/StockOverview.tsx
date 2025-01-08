@@ -1,7 +1,7 @@
 import {
   Button,
   Card,
-  Checkbox,
+  // Checkbox,
   Col,
   Pagination,
   Row,
@@ -39,10 +39,8 @@ export const StockOverview: FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
-  // const tableContainerRef = useRef<HTMLDivElement>(null);
-  const { filteredData, pagination, searchQuery, summ, data } = useSelector(
-    (state: RootState) => state.stockOverview,
-  );
+  const { filteredData, pagination, searchQuery, summ, data, lastUpdate } =
+    useSelector((state: RootState) => state.stockOverview);
 
   useEffect(() => {
     if (id) dispatch(fetchStockOverview(id));
@@ -125,18 +123,18 @@ export const StockOverview: FC = () => {
           return <span style={{ color: color }}>{dateClosed}</span>;
         },
       },
-      {
-        id: "встопе",
-        name: "В стопе",
-        meta: {
-          defaultSortOrder: "asc",
-          sort: true,
-        },
-        align: "center" as "center",
-        template: () => {
-          return <Checkbox size="l" disabled />;
-        },
-      },
+      // {
+      //   id: "встопе",
+      //   name: "В стопе",
+      //   meta: {
+      //     defaultSortOrder: "asc",
+      //     sort: true,
+      //   },
+      //   align: "center" as "center",
+      //   template: () => {
+      //     return <Checkbox size="l" disabled />;
+      //   },
+      // },
       {
         id: "price_per_unit",
         name: `Цена за единицу`,
@@ -180,6 +178,14 @@ export const StockOverview: FC = () => {
           <Card className="cardContainer">
             <div>
               <h2 style={{ textAlign: "center" }}>Складские остатки</h2>
+              <Row
+                space="2"
+                style={{ alignItems: "right", justifyContent: "space-between" }}
+              >
+                <Col s="12" style={{ textAlign: "right", opacity: 0.5 }}>
+                  Данные обновлены: {lastUpdate}
+                </Col>
+              </Row>
               <Row
                 space="2"
                 style={{

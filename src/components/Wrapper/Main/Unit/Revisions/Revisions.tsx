@@ -36,7 +36,7 @@ export const Revisions: FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
-  const { filteredData, pagination, dateRange, data } = useSelector(
+  const { filteredData, pagination, dateRange, data, lastUpdate } = useSelector(
     (state: RootState) => state.revisions,
   );
   const [calendarVisible, setCalendarVisible] = useState(false);
@@ -156,6 +156,14 @@ export const Revisions: FC = () => {
           <Card className="cardContainer">
             <div>
               <h2 style={{ textAlign: "center" }}>Последние ревизии</h2>
+              <Row
+                space="2"
+                style={{ alignItems: "right", justifyContent: "space-between" }}
+              >
+                <Col s="12" style={{ textAlign: "right", opacity: 0.5 }}>
+                  Данные обновлены: {lastUpdate}
+                </Col>
+              </Row>
               <Row
                 space="2"
                 style={{
