@@ -4,7 +4,6 @@ on:
   push:
     branches: [stage]
 
-	
 jobs:
    deploy:
     runs-on: self-hosted
