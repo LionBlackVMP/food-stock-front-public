@@ -22,7 +22,7 @@ jobs:
         with:
             token: ${{ secrets.TELEGRAM_TOKEN }}
             to: ${{ secrets.TELEGRAM_CHAT_ID }}
-            message: "Пуш в фронтенда ${{github.event.ref}}:\n
+            message: "Пуш в фронтенда ${{github.event.ref}} ${{github.event.repository.name}}:\n
              • [${{github.event.head_commit.message}}](${{github.event.head_commit.url}}) от [${{github.event.sender.login}}](${{github.event.sender.repos_url}})"
       - name: Send Telegram Message Success
         uses: cbrgm/telegram-github-action@v1
@@ -30,7 +30,7 @@ jobs:
         with:
           token: ${{ secrets.TELEGRAM_TOKEN }}
           to: ${{ secrets.TELEGRAM_CHAT_ID }}
-          message: "Неудачный деплой фронтенда в ${{github.event.base_ref}}:\n
+          message: "Неудачный деплой фронтенда в ${{github.event.ref}} ${{github.event.repository.name}}:\n
              • [${{github.event.head_commit.message}}](${{github.event.head_commit.url}}) от [${{github.event.sender.login}}](${{github.event.sender.repos_url}})\n
              • [URL коммита](${{github.event.head_commit.url}})\n
              • [URL джобы](${{github.server_url}}/${{github.repository}}/actions/runs/${{github.run_id}})"
@@ -39,6 +39,6 @@ jobs:
         if:  success() && steps.compose.outcome == 'success'
         with:
               token: ${{ secrets.TELEGRAM_TOKEN }}
-              to: ${{ secrets.TELEGRAM_CHAT_ID }}
+              to: ${{ secrets.TELEGRAM_CHAT_TESTERS_ID }}
               message: "🟢 [Flow Control Stage](https://fc-stage.anrera.ru) обновился. Могли быть улучшения, исправления и новый функционал. Проверьте пожалуйста, что все работает штатно, если это не так, сообщите в этот чат"
      
