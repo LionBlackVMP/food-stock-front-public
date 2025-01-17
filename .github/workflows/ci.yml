@@ -34,3 +34,11 @@ jobs:
              • [${{github.event.head_commit.message}}](${{github.event.head_commit.url}}) от [${{github.event.sender.login}}](${{github.event.sender.repos_url}})\n
              • [URL коммита](${{github.event.head_commit.url}})\n
              • [URL джобы](${{github.server_url}}/${{github.repository}}/actions/runs/${{github.run_id}})"
+      - name: Send Telegram Message Success Testers
+        uses: cbrgm/telegram-github-action@v1
+        if:  success() && steps.compose.outcome == 'success'
+        with:
+              token: ${{ secrets.TELEGRAM_TOKEN }}
+              to: ${{ secrets.TELEGRAM_CHAT_ID }}
+              message: "🟢 [Flow Control Stage](https://fc-stage.anrera.ru) обновился. Могли быть улучшения, исправления и новый функционал. Проверьте пожалуйста, что все работает штатно, если это не так, сообщите в этот чат"
+     
