@@ -115,12 +115,9 @@ export const updatedSettings = createAsyncThunk<
 >("settings/updatedRevisionsFrequency", async ({ unitId }, { getState }) => {
   // Получение supplier из Redux-состояния
   const { data } = getState().settings;
-  const formatPhoneNumber = (phone: string) =>
-    phone.replace(/\D/g, "").slice(1);
 
-  const formattedPhone = formatPhoneNumber(data.contact_phone);
   await putSettings(unitId, {
-    contact_phone: formattedPhone,
+    contact_phone: data.contact_phone,
     revision_frequency: data.revision_frequency,
   });
 });
@@ -173,31 +170,17 @@ const unitSettingsSlice = createSlice({
       state.pagination = action.payload;
     },
     setContactPhone: (state, action: PayloadAction<string>) => {
-      // Убираем все символы, кроме цифр
-      // const format = "(+7) xxx xxx xx xx";
-      const phone = action.payload.split(" ");
+      const regNum = action.payload
+        .replace(/[^\d+]/g, "") // Убираем все, кроме цифр и "+"
+        .replace(/(?!^\+)\+/g, ""); // Убираем "+" в любом месте, кроме начала строки
 
-      phone.splice(0, 1);
-
-      const onlyNumbers = action.payload;
-      // const onlyNumbers = phone.join("").replace(/\D/g, "");
-
-      // for (let i = 0; onlyNumbers.length < i; i++) {
-      //   format = format.replace('x', numbers[i]);
-      // }
-      const splittedPhone = state.data.contact_phone?.split("");
-
-      if (!state.data.contact_phone) {
-        state.data.contact_phone = "(+7) " + onlyNumbers;
-      } else if (onlyNumbers) {
-        if (splittedPhone.length === 18) return;
-        if ([7, 11, 14].includes(splittedPhone?.length)) {
-          state.data.contact_phone = onlyNumbers + " ";
-        } else {
-          state.data.contact_phone = onlyNumbers;
-        }
+      if (regNum.split("").length > 12) return;
+      if (regNum.startsWith("+")) {
+        state.data.contact_phone = regNum;
+      } else if (regNum.startsWith("8")) {
+        state.data.contact_phone = "+7" + regNum.slice(1);
       } else {
-        state.data.contact_phone = onlyNumbers;
+        state.data.contact_phone = regNum ? "+" + regNum : regNum;
       }
     },
     setIsDaily: (state, action: PayloadAction<boolean>) => {

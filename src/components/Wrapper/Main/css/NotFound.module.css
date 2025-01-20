@@ -1,0 +1,11 @@
+.root {
+  margin-top: 120px;
+  text-align: center;
+}
+.root .description {
+  font-size: 26px;
+  padding: 50px 0;
+}
+.root .description .error {
+  padding: 50px 0;
+}/*# sourceMappingURL=NotFound.module.css.map */

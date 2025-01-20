@@ -18,7 +18,6 @@ import {
   setSchedule,
   setStockType,
   setSuplier,
-  setTime,
 } from "@/redux/slices/unitSettingsSlice";
 import { useParams } from "react-router-dom";
 
@@ -123,18 +122,7 @@ export const FormElement: FC<FormProps> = ({ onClose }) => {
             onUpdate={handleInputChange}
           />
         </Col>
-        <Col s="12" m="6" l="6" className={styles.select}>
-          <TextInput
-            label="Время (HH:MM)"
-            id="time"
-            value={supplierTime?.time || "0"}
-            onChange={(e) => dispatch(setTime(e.target.value))}
-            size="xl"
-            //@ts-ignore
-            type="time"
-            hasClear={true}
-          />
-        </Col>
+
         <Col s="12" m="12" l="12" className={styles.select}>
           <div className={styles.radioButtons}>
             <label>График поставки </label>

@@ -1,0 +1,17 @@
+.itemName,
+.itemStock,
+.checkAuction {
+  padding: 15px 5px;
+}
+
+.itemName {
+  flex: 50;
+}
+
+.itemStock {
+  flex: 35;
+}
+
+.checkAuction {
+  flex: 15;
+}/*# sourceMappingURL=Stock.module.css.map */

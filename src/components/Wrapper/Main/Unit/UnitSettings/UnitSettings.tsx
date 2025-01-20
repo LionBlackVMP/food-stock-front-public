@@ -80,6 +80,11 @@ export const UnitSettings: FC = () => {
   const isDaily = data.revision_frequency[0];
   const isWeekly = data.revision_frequency[1];
   const isMonthly = data.revision_frequency[2];
+  const phone = data.contact_phone
+    ? data.contact_phone.startsWith("+")
+      ? data.contact_phone
+      : "+" + data.contact_phone
+    : "";
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     dispatch(setContactPhone(e.target.value));
@@ -285,7 +290,7 @@ export const UnitSettings: FC = () => {
                       hasClear
                       placeholder="(+7) 921 123 32 52"
                       type="text"
-                      value={data?.contact_phone}
+                      value={phone}
                       onChange={handleChange}
                     />
                   </Col>

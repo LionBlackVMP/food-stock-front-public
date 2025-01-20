@@ -58,7 +58,7 @@ const buttonsData: ButtonData[] = [
     blank:
       "https://officemanager.dodopizza.ru/OfficeManager/StockDeliveryCalculation",
   },
-  { label: "Настройки", view: "outlined", route: "#" },
+  { label: "Настройки", view: "outlined", route: "/settings" },
 ];
 
 const style: React.CSSProperties = {
