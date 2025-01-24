@@ -11,6 +11,7 @@ import { PaginationState } from "./commonTables/tableSlice";
 import { PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 interface IncomeSchedule {
+  id: string;
   day_id: number;
   end_time: string;
   start_time: string;
@@ -66,6 +67,7 @@ interface UnitSettings {
   pagination: PaginationState;
   supplier: Supplier;
   summ?: number;
+  modalStatus: boolean;
 }
 
 export const fetchSetings = createAsyncThunk<GetUnitSettingsData, string>(
@@ -143,7 +145,7 @@ const initialState: UnitSettings = {
       time: "00:00",
     },
   },
-
+  modalStatus: false,
   filteredData: [],
   loading: false,
   error: null,
@@ -209,6 +211,12 @@ const unitSettingsSlice = createSlice({
     setSchedule: (state, action) => {
       state.supplier.frequency_income = action.payload;
     },
+    setModalStatus: (state, action) => {
+      state.modalStatus = action.payload;
+    },
+    setIncomeSchedule: (state, action) => {
+      state.supplier.income_schedule = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -270,10 +278,12 @@ export const {
   setTime,
   setSuplier,
   setSchedule,
+  setModalStatus,
   setStockType,
   setIsDaily,
   setIsWeekly,
   setIsMonthly,
+  setIncomeSchedule,
 } = unitSettingsSlice.actions;
 
 export default unitSettingsSlice.reducer;

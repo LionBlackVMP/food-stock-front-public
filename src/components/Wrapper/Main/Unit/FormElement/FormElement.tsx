@@ -15,6 +15,7 @@ import { FormSchedule } from "./FormSchedule";
 import {
   createNewSupplier,
   setDays,
+  setModalStatus,
   setSchedule,
   setStockType,
   setSuplier,
@@ -30,7 +31,7 @@ interface FormProps {
 
 export const FormElement: FC<FormProps> = ({ onClose }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const { availableSuppliers, supplier } = useSelector(
+  const { availableSuppliers, supplier, modalStatus } = useSelector(
     (state: RootState) => state.settings,
   );
   const { id } = useParams();
@@ -50,11 +51,11 @@ export const FormElement: FC<FormProps> = ({ onClose }) => {
   };
 
   const openScheduleModal = () => {
-    dispatch(setSchedule(true));
+    dispatch(setModalStatus(true));
   };
 
   const closeScheduleModal = () => {
-    dispatch(setSchedule(false));
+    dispatch(setModalStatus(false));
   };
 
   return (
@@ -131,7 +132,7 @@ export const FormElement: FC<FormProps> = ({ onClose }) => {
               content="Ненормированный"
               size="l"
               checked={!frequencyIncome}
-              onChange={() => dispatch(setSchedule(true))}
+              onChange={() => dispatch(setSchedule(false))}
             />
             <Radio
               value="option 1"
@@ -156,8 +157,8 @@ export const FormElement: FC<FormProps> = ({ onClose }) => {
             </div>
           </div>
         </Col>
-        {frequencyIncome && (
-          <Modal open={frequencyIncome} onClose={closeScheduleModal}>
+        {modalStatus && (
+          <Modal open={modalStatus} onClose={closeScheduleModal}>
             <FormSchedule onClose={closeScheduleModal} />
           </Modal>
         )}
