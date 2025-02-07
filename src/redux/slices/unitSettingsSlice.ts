@@ -11,7 +11,7 @@ import { PaginationState } from "./commonTables/tableSlice";
 import { PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 export interface IncomeSchedule {
-  id: string;
+  id?: string;
   day_id: number;
   end_time: string;
   start_time: string;
@@ -106,6 +106,7 @@ export const createNewSupplier = createAsyncThunk<
   if (supplier.supplierTime) {
     daysInSeconds = parseInt(supplier.supplierTime.days, 10) * 86400;
   }
+
   const suppliers = { ...supplier, seconds_before_order: daysInSeconds };
   delete suppliers.supplierTime;
   await createSupplier(unitId, suppliers);
@@ -230,6 +231,18 @@ const unitSettingsSlice = createSlice({
     setIncomeSchedule: (state, action) => {
       state.supplier.income_schedule = action.payload;
     },
+    prepareIncomeSchedule: (state) => {
+      if (state.supplier.frequency_income) {
+        const updatedIncomeSchedule = state.supplier.income_schedule.map(
+          // eslint-disable-next-line camelcase
+          ({ id, ...rest }) => {
+            const { day_id: _dayId, ...restOfRest } = rest;
+            return { day_id: +String(id), ...restOfRest };
+          },
+        );
+        state.supplier.income_schedule = updatedIncomeSchedule;
+      }
+    },
     clearSupplierTime: (state) => {
       if (state.supplier.supplierTime) {
         state.supplier.supplierTime.days = "0";
@@ -314,6 +327,7 @@ export const {
   setIsWeekly,
   setIsMonthly,
   setIncomeSchedule,
+  prepareIncomeSchedule,
   clearSupplierTime,
   clearFetchStatus,
 } = unitSettingsSlice.actions;

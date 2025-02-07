@@ -166,7 +166,7 @@ export const UnitSettings: FC = () => {
   };
 
   useEffect(() => {
-    if (!open && !["", "loading"].includes(fetchStatus.createSupplier)) {
+    if (!["", "loading"].includes(fetchStatus.createSupplier)) {
       if (fetchStatus.createSupplier === "success") setCardTheme("success");
       if (fetchStatus.createSupplier === "error") setCardTheme("danger");
 

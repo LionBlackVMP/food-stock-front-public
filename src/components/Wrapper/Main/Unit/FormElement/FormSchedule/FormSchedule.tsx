@@ -38,13 +38,12 @@ export const FormSchedule: React.FC<FormScheduleProps> = ({ onClose }) => {
   const [scheduleData, setScheduleData] = useState(days);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const incomeSchedule = supplier.income_schedule;
-  console.log(incomeSchedule);
-  // Предзаполняем данные из income_schedule
+
   useEffect(() => {
     if (incomeSchedule?.length) {
       setScheduleData((prevData) =>
         prevData.map((row) => {
-          const found = incomeSchedule.find((item) => item.day_id === +row.id);
+          const found = incomeSchedule.find((item) => item.id === row.id);
           return found
             ? {
                 ...row,
@@ -55,7 +54,7 @@ export const FormSchedule: React.FC<FormScheduleProps> = ({ onClose }) => {
             : row;
         }),
       );
-      setSelectedIds(incomeSchedule.map((item) => item.id));
+      setSelectedIds(incomeSchedule.map((item) => item.id as string));
     }
   }, [incomeSchedule]);
 
@@ -76,7 +75,7 @@ export const FormSchedule: React.FC<FormScheduleProps> = ({ onClose }) => {
     const selectedRows = scheduleData
       .filter((row) => selectedIds.includes(row.id))
       .map(({ id, start_time, end_time }) => ({
-        day_id: +id,
+        id,
         start_time,
         end_time,
       }));
@@ -148,7 +147,7 @@ export const FormSchedule: React.FC<FormScheduleProps> = ({ onClose }) => {
         <Col s="12">
           <div className={styles.buttons}>
             <Button onClick={handleSave} view="outlined-success" size="xl">
-              Сохранить
+              Выбрать
             </Button>
             <Button onClick={onClose} view="outlined-danger" size="xl">
               Закрыть

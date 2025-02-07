@@ -15,6 +15,7 @@ import { FormSchedule } from "./FormSchedule";
 import {
   createNewSupplier,
   fetchSetings,
+  prepareIncomeSchedule,
   setDays,
   setModalStatus,
   setSchedule,
@@ -40,8 +41,9 @@ export const FormElement: FC<FormProps> = ({ onClose }) => {
   const frequencyIncome = supplier.frequency_income;
   const currentRow = null;
 
-  const handleSubmit = () => {
-    dispatch(createNewSupplier({ unitId: id as string }));
+  const handleSubmit = async () => {
+    if (frequencyIncome) dispatch(prepareIncomeSchedule());
+    await dispatch(createNewSupplier({ unitId: id as string }));
     dispatch(fetchSetings(id as string));
     onClose();
   };
