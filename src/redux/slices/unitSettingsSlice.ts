@@ -10,7 +10,7 @@ import { PaginationState } from "./commonTables/tableSlice";
 
 import { PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
-interface IncomeSchedule {
+export interface IncomeSchedule {
   id: string;
   day_id: number;
   end_time: string;
@@ -57,6 +57,10 @@ interface GetUnitSettingsData {
   availableSuppliers: AvailableSuppliers;
 }
 
+interface FetchStatus {
+  createSupplier: string;
+  updateSupplier: string;
+}
 interface UnitSettings {
   data: UnitSettingsData;
   availableSuppliers: AvailableSuppliers;
@@ -68,6 +72,7 @@ interface UnitSettings {
   supplier: Supplier;
   summ?: number;
   modalStatus: boolean;
+  fetchStatus: FetchStatus;
 }
 
 export const fetchSetings = createAsyncThunk<GetUnitSettingsData, string>(
@@ -77,6 +82,10 @@ export const fetchSetings = createAsyncThunk<GetUnitSettingsData, string>(
       getUnitSettings(id),
       getAvailableSuppliers(id),
     ]);
+
+    availableSuppliers.data.stocks.sort(
+      (a: { id: number }, b: { id: number }) => a.id - b.id,
+    );
 
     return {
       unitSettings: unitSettings.data,
@@ -144,6 +153,10 @@ const initialState: UnitSettings = {
       days: "0",
       time: "00:00",
     },
+  },
+  fetchStatus: {
+    createSupplier: "",
+    updateSupplier: "",
   },
   modalStatus: false,
   filteredData: [],
@@ -217,6 +230,14 @@ const unitSettingsSlice = createSlice({
     setIncomeSchedule: (state, action) => {
       state.supplier.income_schedule = action.payload;
     },
+    clearSupplierTime: (state) => {
+      if (state.supplier.supplierTime) {
+        state.supplier.supplierTime.days = "0";
+      }
+    },
+    clearFetchStatus: (state) => {
+      state.fetchStatus.createSupplier = "";
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -265,6 +286,15 @@ const unitSettingsSlice = createSlice({
       .addCase(deleteSuplierRow.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message || "Ошибка удаления данных";
+      })
+      .addCase(createNewSupplier.pending, (state) => {
+        state.fetchStatus.createSupplier = "loading";
+      })
+      .addCase(createNewSupplier.fulfilled, (state) => {
+        state.fetchStatus.createSupplier = "success";
+      })
+      .addCase(createNewSupplier.rejected, (state) => {
+        state.fetchStatus.createSupplier = "error";
       });
   },
 });
@@ -284,6 +314,8 @@ export const {
   setIsWeekly,
   setIsMonthly,
   setIncomeSchedule,
+  clearSupplierTime,
+  clearFetchStatus,
 } = unitSettingsSlice.actions;
 
 export default unitSettingsSlice.reducer;

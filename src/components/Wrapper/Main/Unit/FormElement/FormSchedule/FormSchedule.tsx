@@ -16,6 +16,7 @@ import {
   setModalStatus,
   setSchedule,
 } from "@/redux/slices/unitSettingsSlice";
+import { getDays } from "@/hooks/hooks";
 
 const MyTable = withTableSelection(Table);
 
@@ -28,41 +29,22 @@ const hourOptions = Array.from({ length: 24 }, (_, index) => {
   return { value: `${hour}:00`, content: `${hour}:00` };
 });
 
-const initialData = [
-  {
-    id: "0",
-    day: "Понедельник",
-    start_time: "",
-    end_time: "",
-    selected: false,
-  },
-  { id: "1", day: "Вторник", start_time: "", end_time: "", selected: false },
-  { id: "2", day: "Среда", start_time: "", end_time: "", selected: false },
-  { id: "3", day: "Четверг", start_time: "", end_time: "", selected: false },
-  { id: "4", day: "Пятница", start_time: "", end_time: "", selected: false },
-  { id: "5", day: "Суббота", start_time: "", end_time: "", selected: false },
-  {
-    id: "6",
-    day: "Воскресенье",
-    start_time: "",
-    end_time: "",
-    selected: false,
-  },
-];
+const days = getDays();
 
 export const FormSchedule: React.FC<FormScheduleProps> = ({ onClose }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { supplier } = useSelector((state: RootState) => state.settings);
 
-  const [scheduleData, setScheduleData] = useState(initialData);
+  const [scheduleData, setScheduleData] = useState(days);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const incomeSchedule = supplier.income_schedule;
+  console.log(incomeSchedule);
   // Предзаполняем данные из income_schedule
   useEffect(() => {
     if (incomeSchedule?.length) {
       setScheduleData((prevData) =>
         prevData.map((row) => {
-          const found = incomeSchedule.find((item) => item.id === row.id);
+          const found = incomeSchedule.find((item) => item.day_id === +row.id);
           return found
             ? {
                 ...row,
@@ -93,7 +75,11 @@ export const FormSchedule: React.FC<FormScheduleProps> = ({ onClose }) => {
   const handleSave = () => {
     const selectedRows = scheduleData
       .filter((row) => selectedIds.includes(row.id))
-      .map(({ id, start_time, end_time }) => ({ id, start_time, end_time }));
+      .map(({ id, start_time, end_time }) => ({
+        day_id: +id,
+        start_time,
+        end_time,
+      }));
 
     dispatch(setIncomeSchedule(selectedRows));
     dispatch(setSchedule(true));

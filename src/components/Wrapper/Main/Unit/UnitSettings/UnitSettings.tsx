@@ -18,7 +18,10 @@ import { RootState } from "../../../../../redux/store";
 import styles from "./UnitSettings.module.scss";
 import { FormElement } from "../FormElement";
 import {
+  IncomeSchedule,
   Supplier,
+  clearFetchStatus,
+  clearSupplierTime,
   deleteSuplierRow,
   fetchSetings,
   setContactPhone,
@@ -33,7 +36,37 @@ import { useParams } from "react-router-dom";
 import { formatTimeToDaysAndHours, useAppDispatch } from "@/hooks/hooks";
 
 const MyTable = withTableSorting(withTableActions(Table));
+const days = [
+  {
+    id: 0,
+    day: "Пн",
+  },
+  { id: 1, day: "Вт" },
+  { id: 2, day: "Ср" },
+  { id: 3, day: "Чт" },
+  { id: 4, day: "Пт" },
+  { id: 5, day: "Сб" },
+  {
+    id: 6,
+    day: "Вс",
+  },
+];
 
+const getDay = (row: {
+  income_schedule: IncomeSchedule[];
+  frequency_income: boolean;
+}) => {
+  if (row.frequency_income) {
+    const res: (string | undefined)[] = [];
+    row.income_schedule.forEach((el) => {
+      const day = days.find((days) => days.id === el.day_id);
+      res.push(day?.day);
+    });
+
+    return res.join("/");
+  }
+  return "";
+};
 const columns = [
   {
     id: "name",
@@ -52,19 +85,29 @@ const columns = [
       <>
         График поставок
         <br />
-        (регулярный / ненормированный)
+        (ненормированный / регулярный)
       </>
+    ),
+    template: (row: any) => (
+      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        {row.frequency_income ? "регулярный" : "ненормированный"}
+      </div>
     ),
     meta: { defaultSortOrder: "desc", sort: true },
   },
   {
-    id: "stock_name",
+    id: "stock_type",
     name: "Вид поставки",
     meta: { defaultSortOrder: "desc", sort: true },
   },
   {
     id: "day_id",
     name: "Дни поставок",
+    template: (row: any) => (
+      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        {getDay(row)}
+      </div>
+    ),
     meta: { defaultSortOrder: "desc", sort: true },
   },
 ];
@@ -72,9 +115,11 @@ const columns = [
 export const UnitSettings: FC = () => {
   const dispatch = useAppDispatch();
   const { id } = useParams();
-  const { filteredData, pagination, searchQuery, data } = useSelector(
-    (state: RootState) => state.settings,
+  const [cardTheme, setCardTheme] = useState<"normal" | "success" | "danger">(
+    "normal",
   );
+  const { filteredData, pagination, searchQuery, data, fetchStatus } =
+    useSelector((state: RootState) => state.settings);
   const [open, setOpen] = useState(false);
   const [rowIndex, setRowIndex] = useState<number | null>(null);
   const isDaily = data.revision_frequency[0];
@@ -117,7 +162,21 @@ export const UnitSettings: FC = () => {
   const handleCloseModal = () => {
     setOpen(false);
     setRowIndex(null);
+    dispatch(clearSupplierTime());
   };
+
+  useEffect(() => {
+    if (!open && !["", "loading"].includes(fetchStatus.createSupplier)) {
+      if (fetchStatus.createSupplier === "success") setCardTheme("success");
+      if (fetchStatus.createSupplier === "error") setCardTheme("danger");
+
+      setTimeout(() => {
+        setCardTheme("normal");
+      }, 3000);
+
+      dispatch(clearFetchStatus());
+    }
+  }, [fetchStatus.createSupplier]);
 
   const deleteRow = (row: Supplier) => {
     if (id) dispatch(deleteSuplierRow({ unitId: id, id: row.id as number }));
@@ -173,7 +232,7 @@ export const UnitSettings: FC = () => {
         <Col s="12">
           <Row space="2">
             <Col s="12" l="12" xl="8" xxxl="9">
-              <Card className="cardContainer">
+              <Card className="cardContainer" theme={cardTheme}>
                 <div>
                   <h2 style={{ textAlign: "center" }}>
                     Настройки подразделения

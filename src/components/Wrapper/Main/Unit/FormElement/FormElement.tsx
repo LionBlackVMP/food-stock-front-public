@@ -14,6 +14,7 @@ import { AppDispatch, RootState } from "../../../../../redux/store";
 import { FormSchedule } from "./FormSchedule";
 import {
   createNewSupplier,
+  fetchSetings,
   setDays,
   setModalStatus,
   setSchedule,
@@ -41,6 +42,7 @@ export const FormElement: FC<FormProps> = ({ onClose }) => {
 
   const handleSubmit = () => {
     dispatch(createNewSupplier({ unitId: id as string }));
+    dispatch(fetchSetings(id as string));
     onClose();
   };
 

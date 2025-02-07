@@ -272,3 +272,27 @@ export const formatPhoneNumber = (phone: string): string => {
     "+7 ($1) $2-$3-$4",
   );
 };
+
+export const getDays = () => {
+  return [
+    {
+      id: "0",
+      day: "Понедельник",
+      start_time: "",
+      end_time: "",
+      selected: false,
+    },
+    { id: "1", day: "Вторник", start_time: "", end_time: "", selected: false },
+    { id: "2", day: "Среда", start_time: "", end_time: "", selected: false },
+    { id: "3", day: "Четверг", start_time: "", end_time: "", selected: false },
+    { id: "4", day: "Пятница", start_time: "", end_time: "", selected: false },
+    { id: "5", day: "Суббота", start_time: "", end_time: "", selected: false },
+    {
+      id: "6",
+      day: "Воскресенье",
+      start_time: "",
+      end_time: "",
+      selected: false,
+    },
+  ];
+};

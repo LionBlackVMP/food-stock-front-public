@@ -1,12 +1,9 @@
 import axiosInstance from "./axiosInstance";
 
 export const getUnits = async () => {
-  try {
-    const response = await axiosInstance.get("units");
-    return response.data;
-  } catch (error) {
-    console.log(error);
-  }
+  const response = await axiosInstance.get("units");
+
+  return response.data;
 };
 
 export const getUnitContent = async (id: string) => {
@@ -28,21 +25,15 @@ export const getOrderHelper = async (id: string) => {
 };
 
 export const getStockOverview = async (id: string) => {
-  try {
-    const response = await axiosInstance.get(`unit/${id}/inventory_stocks`);
-    return response.data;
-  } catch (error) {
-    console.log(error);
-  }
+  const response = await axiosInstance.get(`unit/${id}/inventory_stocks`);
+
+  return response.data;
 };
 
 export const getRevisions = async (id: string) => {
-  try {
-    const response = await axiosInstance.get(`unit/${id}/revisions`);
-    return response.data;
-  } catch (error) {
-    console.log(error);
-  }
+  const response = await axiosInstance.get(`unit/${id}/revisions`);
+
+  return response.data;
 };
 
 export const getUnitSettings = async (id: string) => {
@@ -55,6 +46,7 @@ export const getAvailableSuppliers = async (unitId: string) => {
   const response = await axiosInstance.get(
     `unit/${unitId}/available_suppliers`,
   );
+
   return response.data;
 };
 
@@ -69,8 +61,8 @@ export const putSettings = async (unitId: string, supplier: any) => {
 };
 
 export const createSupplier = async (unitId: string, supplier: any) => {
+  console.log(supplier);
   await axiosInstance.post(`unit/${unitId}/supplier`, supplier);
-  // сделать ретерн чтобы перезагружалась страница после сохзраненеия
 };
 
 export const getRecentArrivals = async (id: string) => {
