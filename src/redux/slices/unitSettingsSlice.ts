@@ -5,6 +5,7 @@ import {
   getAvailableSuppliers,
   getUnitSettings,
   putSettings,
+  putSupplier,
 } from "./../../api/units";
 import { PaginationState } from "./commonTables/tableSlice";
 
@@ -21,7 +22,8 @@ export interface Supplier {
   frequency_income: boolean;
   income_schedule: IncomeSchedule[];
   seconds_before_order: number;
-  stock_type: number;
+  stock_type: number | null;
+  stock_type_id: number;
   supplier_id: string;
   id?: number;
   name?: string;
@@ -94,11 +96,11 @@ export const fetchSetings = createAsyncThunk<GetUnitSettingsData, string>(
   },
 );
 
-export const createNewSupplier = createAsyncThunk<
+export const upsertSupplier = createAsyncThunk<
   void, // Что возвращает ваш thunk (в данном случае ничего, поэтому `void`)
   { unitId: string }, // Тип параметра, передаваемого в thunk
   { state: RootState } // Тип состояния Redux
->("settings/createNewSupplier", async ({ unitId }, { getState }) => {
+>("settings/upsertSupplier ", async ({ unitId }, { getState }) => {
   // Получение supplier из Redux-состояния
   const { supplier } = getState().settings;
   let daysInSeconds;
@@ -109,7 +111,12 @@ export const createNewSupplier = createAsyncThunk<
 
   const suppliers = { ...supplier, seconds_before_order: daysInSeconds };
   delete suppliers.supplierTime;
-  await createSupplier(unitId, suppliers);
+  if (supplier.id) {
+    await putSupplier(unitId, suppliers, supplier.id); // Если id существует, обновляем
+  } else {
+    await createSupplier(unitId, suppliers); // Если id нет, создаем нового поставщика
+  }
+  // await createSupplier(unitId, suppliers);
 });
 
 export const deleteSuplierRow = createAsyncThunk<
@@ -148,7 +155,8 @@ const initialState: UnitSettings = {
     frequency_income: false,
     income_schedule: [],
     seconds_before_order: 0,
-    stock_type: 0,
+    stock_type: null,
+    stock_type_id: 0,
     supplier_id: "",
     supplierTime: {
       days: "0",
@@ -208,6 +216,9 @@ const unitSettingsSlice = createSlice({
     setIsMonthly: (state, action: PayloadAction<boolean>) => {
       state.data.revision_frequency[2] = action.payload;
     },
+    updateSupplier: (state, action) => {
+      state.supplier = action.payload;
+    },
     setSuplier: (state, action) => {
       state.supplier.supplier_id = action.payload;
     },
@@ -243,13 +254,11 @@ const unitSettingsSlice = createSlice({
         state.supplier.income_schedule = updatedIncomeSchedule;
       }
     },
-    clearSupplierTime: (state) => {
-      if (state.supplier.supplierTime) {
-        state.supplier.supplierTime.days = "0";
-      }
-    },
     clearFetchStatus: (state) => {
       state.fetchStatus.createSupplier = "";
+    },
+    clearSupplier: (state) => {
+      state.supplier = { ...initialState.supplier };
     },
   },
   extraReducers: (builder) => {
@@ -300,13 +309,13 @@ const unitSettingsSlice = createSlice({
         state.loading = false;
         state.error = action.error.message || "Ошибка удаления данных";
       })
-      .addCase(createNewSupplier.pending, (state) => {
+      .addCase(upsertSupplier.pending, (state) => {
         state.fetchStatus.createSupplier = "loading";
       })
-      .addCase(createNewSupplier.fulfilled, (state) => {
+      .addCase(upsertSupplier.fulfilled, (state) => {
         state.fetchStatus.createSupplier = "success";
       })
-      .addCase(createNewSupplier.rejected, (state) => {
+      .addCase(upsertSupplier.rejected, (state) => {
         state.fetchStatus.createSupplier = "error";
       });
   },
@@ -319,6 +328,7 @@ export const {
   setContactPhone,
   setDays,
   setTime,
+  updateSupplier,
   setSuplier,
   setSchedule,
   setModalStatus,
@@ -328,8 +338,8 @@ export const {
   setIsMonthly,
   setIncomeSchedule,
   prepareIncomeSchedule,
-  clearSupplierTime,
   clearFetchStatus,
+  clearSupplier,
 } = unitSettingsSlice.actions;
 
 export default unitSettingsSlice.reducer;

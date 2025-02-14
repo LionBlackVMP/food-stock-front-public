@@ -7,12 +7,9 @@ export const getUnits = async () => {
 };
 
 export const getUnitContent = async (id: string) => {
-  try {
-    const response = await axiosInstance.get(`unit/${id}`);
-    return response.data;
-  } catch (error) {
-    console.log(error);
-  }
+  const response = await axiosInstance.get(`unit/${id}`);
+
+  return response.data;
 };
 
 export const getOrderHelper = async (id: string) => {
@@ -61,8 +58,15 @@ export const putSettings = async (unitId: string, supplier: any) => {
 };
 
 export const createSupplier = async (unitId: string, supplier: any) => {
-  console.log(supplier);
   await axiosInstance.post(`unit/${unitId}/supplier`, supplier);
+};
+
+export const putSupplier = async (
+  unitId: string,
+  supplier: any,
+  id: number,
+) => {
+  await axiosInstance.put(`unit/${unitId}/supplier/${id}`, supplier);
 };
 
 export const getRecentArrivals = async (id: string) => {

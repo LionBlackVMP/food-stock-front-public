@@ -39,7 +39,6 @@ export const Invoices: FC = () => {
   const [sum, setSum] = useState(0);
 
   useEffect(() => {
-    console.log(invoiceId);
     if (id && invoiceId) {
       dispatch(fetchInvoices({ id, invoiceId }));
     }

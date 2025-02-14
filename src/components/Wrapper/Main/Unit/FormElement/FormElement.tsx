@@ -1,4 +1,4 @@
-import { FC, Fragment } from "react";
+import { FC, Fragment, useEffect } from "react";
 import {
   Button,
   Col,
@@ -13,7 +13,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../../../redux/store";
 import { FormSchedule } from "./FormSchedule";
 import {
-  createNewSupplier,
   fetchSetings,
   prepareIncomeSchedule,
   setDays,
@@ -21,6 +20,8 @@ import {
   setSchedule,
   setStockType,
   setSuplier,
+  updateSupplier,
+  upsertSupplier,
 } from "@/redux/slices/unitSettingsSlice";
 import { useParams } from "react-router-dom";
 
@@ -31,22 +32,51 @@ interface FormProps {
   deliveryTypes: string[];
 }
 
-export const FormElement: FC<FormProps> = ({ onClose }) => {
+export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const { availableSuppliers, supplier, modalStatus } = useSelector(
+  const { availableSuppliers, supplier, modalStatus, data } = useSelector(
     (state: RootState) => state.settings,
   );
   const { id } = useParams();
   const supplierTime = supplier.supplierTime;
   const frequencyIncome = supplier.frequency_income;
-  const currentRow = null;
 
   const handleSubmit = async () => {
     if (frequencyIncome) dispatch(prepareIncomeSchedule());
-    await dispatch(createNewSupplier({ unitId: id as string }));
+    await dispatch(upsertSupplier({ unitId: id as string }));
     dispatch(fetchSetings(id as string));
     onClose();
   };
+
+  useEffect(() => {
+    if (rowIndex !== null) {
+      const editedSupplier = data.suppliers[rowIndex];
+      const supplierData = JSON.parse(JSON.stringify(supplier));
+
+      const daysInSeconds = editedSupplier.seconds_before_order || 0;
+      const days = Math.floor(daysInSeconds / 86400);
+
+      // Заменяем значения, не меняя названия ключей
+      supplierData.frequency_income = editedSupplier.frequency_income;
+      supplierData.supplierTime.days = String(days);
+      supplierData.stock_type = editedSupplier.stock_type_id;
+      supplierData.id = editedSupplier.id;
+      supplierData.supplier_id = editedSupplier.supplier_id;
+
+      // Преобразуем income_schedule, чтобы сохранить структуру supplierData
+      if (editedSupplier.income_schedule) {
+        supplierData.income_schedule = editedSupplier.income_schedule.map(
+          (item) => ({
+            id: String(item.day_id), // Преобразуем id в строку
+            start_time: item.start_time.slice(0, 5), // Оставляем только часы и минуты
+            end_time: item.end_time.slice(0, 5), // Оставляем только часы и минуты
+          }),
+        );
+      }
+
+      dispatch(updateSupplier(supplierData));
+    }
+  }, []);
 
   const handleInputChange = (value: string) => {
     const validValue = value.replace(/[^0-9]/g, "");
@@ -72,7 +102,7 @@ export const FormElement: FC<FormProps> = ({ onClose }) => {
         </Col>
         <Col s="12" m="12" l="12" className={styles.select}>
           <Select
-            defaultValue={[currentRow || ""]}
+            value={[supplier.supplier_id]}
             filterable={true}
             options={availableSuppliers.suppliers.map((supplier) => ({
               value: supplier.id,
@@ -95,7 +125,9 @@ export const FormElement: FC<FormProps> = ({ onClose }) => {
         </Col>
         <Col s="12" m="12" l="12" className={styles.select}>
           <Select
-            defaultValue={[currentRow || ""]}
+            value={[
+              String(supplier.stock_type !== null ? supplier.stock_type : ""),
+            ]}
             filterable={true}
             options={availableSuppliers.stocks.map((supplier) => ({
               value: supplier.id.toString(),

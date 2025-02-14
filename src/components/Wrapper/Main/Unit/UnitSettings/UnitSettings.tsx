@@ -21,7 +21,7 @@ import {
   IncomeSchedule,
   Supplier,
   clearFetchStatus,
-  clearSupplierTime,
+  clearSupplier,
   deleteSuplierRow,
   fetchSetings,
   setContactPhone,
@@ -156,13 +156,16 @@ export const UnitSettings: FC = () => {
 
   const handleEditRow = (index: number) => {
     setRowIndex(index);
-    setOpen(true);
+
+    setTimeout(() => {
+      setOpen(true);
+    }, 100);
   };
 
   const handleCloseModal = () => {
     setOpen(false);
     setRowIndex(null);
-    dispatch(clearSupplierTime());
+    dispatch(clearSupplier());
   };
 
   useEffect(() => {
