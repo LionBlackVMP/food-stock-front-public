@@ -34,7 +34,6 @@ const days = getDays();
 export const FormSchedule: React.FC<FormScheduleProps> = ({ onClose }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { supplier } = useSelector((state: RootState) => state.settings);
-
   const [scheduleData, setScheduleData] = useState(days);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const incomeSchedule = supplier.income_schedule;

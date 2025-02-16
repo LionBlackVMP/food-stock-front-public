@@ -1,30 +1,30 @@
-import {configureStore} from '@reduxjs/toolkit';
-import recentArrivals from './slices/commonTables/recentArrivalsSlice';
-import neighborSearch from './slices/commonTables/neighborSearchSlice';
-import stockOverview from './slices/commonTables/stockOverviewSlice';
-import orderHelper from './slices/commonTables/orderHelperSlice';
-import revisions from './slices/commonTables/revisionsSlice';
-import settings from './slices/unitSettingsSlice';
-import wrapper from './slices/wrapperSlice';
-import invoices from './slices/invoicesSlice';
-import units from './slices/dashboardSlice';
-import unit from './slices/unitSlice';
-import auth from './slices/authSlice';
+import { configureStore } from "@reduxjs/toolkit";
+import recentArrivals from "./slices/commonTables/recentArrivalsSlice";
+import neighborSearch from "./slices/commonTables/neighborSearchSlice";
+import stockOverview from "./slices/commonTables/stockOverviewSlice";
+import orderHelper from "./slices/commonTables/orderHelperSlice";
+import revisions from "./slices/commonTables/revisionsSlice";
+import settings from "./slices/unitSettingsSlice";
+import wrapper from "./slices/wrapperSlice";
+import invoices from "./slices/invoicesSlice";
+import units from "./slices/dashboardSlice";
+import unit from "./slices/unitSlice";
+import auth from "./slices/authSlice";
 
 export const store = configureStore({
-    reducer: {
-        settings,
-        wrapper,
-        units,
-        unit,
-        orderHelper,
-        auth,
-        stockOverview,
-        revisions,
-        invoices,
-        recentArrivals,
-        neighborSearch,
-    },
+  reducer: {
+    settings,
+    wrapper,
+    units,
+    unit,
+    orderHelper,
+    auth,
+    stockOverview,
+    revisions,
+    invoices,
+    recentArrivals,
+    neighborSearch,
+  },
 });
 
 export type RootState = ReturnType<typeof store.getState>;

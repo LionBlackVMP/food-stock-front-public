@@ -152,7 +152,7 @@ export const Header: FC<HeaderProps> = ({
             content: (
               <div className="components-panel">
                 <h4 style={{ marginLeft: "10px" }}>Список подразделений</h4>
-                {data.map((el) => (
+                {data.map((el: any) => (
                   <Link
                     to={`/unit/${el.id}`}
                     style={linkStyle}

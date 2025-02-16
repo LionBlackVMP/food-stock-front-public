@@ -66,7 +66,11 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
       // Преобразуем income_schedule, чтобы сохранить структуру supplierData
       if (editedSupplier.income_schedule) {
         supplierData.income_schedule = editedSupplier.income_schedule.map(
-          (item) => ({
+          (item: {
+            day_id: any;
+            start_time: string | any[];
+            end_time: string | any[];
+          }) => ({
             id: String(item.day_id), // Преобразуем id в строку
             start_time: item.start_time.slice(0, 5), // Оставляем только часы и минуты
             end_time: item.end_time.slice(0, 5), // Оставляем только часы и минуты
@@ -104,10 +108,12 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
           <Select
             value={[supplier.supplier_id]}
             filterable={true}
-            options={availableSuppliers.suppliers.map((supplier) => ({
-              value: supplier.id,
-              content: supplier.name,
-            }))}
+            options={availableSuppliers.suppliers.map(
+              (supplier: { id: any; name: any }) => ({
+                value: supplier.id,
+                content: supplier.name,
+              }),
+            )}
             size="xl"
             width="max"
             label="Поставщик"
@@ -129,10 +135,12 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
               String(supplier.stock_type !== null ? supplier.stock_type : ""),
             ]}
             filterable={true}
-            options={availableSuppliers.stocks.map((supplier) => ({
-              value: supplier.id.toString(),
-              content: supplier.name,
-            }))}
+            options={availableSuppliers.stocks.map(
+              (supplier: { id: { toString: () => any }; name: any }) => ({
+                value: supplier.id.toString(),
+                content: supplier.name,
+              }),
+            )}
             size="xl"
             width="max"
             label="Вид поставки"
@@ -152,10 +160,10 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
           <TextInput
             size="xl"
             id="days"
-            placeholder="0"
+            placeholder="1"
             label="Количество дней"
             type="number"
-            value={supplierTime?.days || "0"}
+            value={supplierTime?.days !== "0" ? supplierTime?.days : "1"}
             onUpdate={handleInputChange}
           />
         </Col>

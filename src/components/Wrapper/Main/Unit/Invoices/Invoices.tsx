@@ -45,7 +45,10 @@ export const Invoices: FC = () => {
   }, [dispatch, invoiceId]);
 
   useEffect(() => {
-    const totalSum = filteredData.reduce((acc, item) => acc + item.summ, 0);
+    const totalSum = filteredData.reduce(
+      (acc: any, item: { summ: any }) => acc + item.summ,
+      0,
+    );
     setSum(totalSum);
   }, [filteredData]);
 

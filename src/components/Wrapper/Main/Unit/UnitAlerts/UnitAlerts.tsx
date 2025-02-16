@@ -7,6 +7,20 @@ export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
     margin: "4px 4px 1px 14px",
   };
 
+  const getAlertTheme = (type: number) => {
+    switch (type) {
+      case 0:
+        return "info";
+      case 1:
+        return "success";
+      case 2:
+        return "warning";
+      case 3:
+        return "danger";
+      default:
+        return "normal";
+    }
+  };
   return (
     <>
       {alerts.map((el, index) => (
@@ -22,7 +36,7 @@ export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
             key={index}
             layout="horizontal"
             title={el.header}
-            theme="danger" // Вы можете добавить логику для определения темы
+            theme={getAlertTheme(el.type)} // Вы можете добавить логику для определения темы
             message={el.text}
             style={style}
           />

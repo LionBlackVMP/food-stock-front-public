@@ -156,11 +156,13 @@ export const UnitSettings: FC = () => {
 
   const handleEditRow = (index: number) => {
     setRowIndex(index);
-
-    setTimeout(() => {
-      setOpen(true);
-    }, 100);
   };
+
+  useEffect(() => {
+    if (rowIndex !== null) {
+      setOpen(true);
+    }
+  }, [rowIndex]);
 
   const handleCloseModal = () => {
     setOpen(false);

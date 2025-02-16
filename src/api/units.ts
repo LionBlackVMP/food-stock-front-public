@@ -13,12 +13,9 @@ export const getUnitContent = async (id: string) => {
 };
 
 export const getOrderHelper = async (id: string) => {
-  try {
-    const response = await axiosInstance.get(`unit/${id}/accounting`);
-    return response.data;
-  } catch (error) {
-    console.log(error);
-  }
+  const response = await axiosInstance.get(`unit/${id}/accounting`);
+
+  return response.data;
 };
 
 export const getStockOverview = async (id: string) => {
@@ -86,5 +83,6 @@ export const getInvoices = async (id: string, invoiceId: string) => {
 
 export const getNeighborSearch = async (id: string) => {
   const response = await axiosInstance.get(`unit/${id}/neighbours`);
+
   return response.data;
 };

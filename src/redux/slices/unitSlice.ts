@@ -16,6 +16,7 @@ export interface CloseProduct {
 export interface EndedProduct {
   end_time: string;
   name: string;
+  reason: string;
 }
 
 export const fetchUnitContent = createAsyncThunk(
@@ -173,20 +174,8 @@ export const unitSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchUnitContent.pending, (state) => {
+        Object.assign(state, initialState);
         state.loading = true;
-        state.error = null;
-        state.unit = {
-          alerts: [],
-          close_products: [],
-          ended_products: [],
-        };
-
-        state.loading = false;
-        state.error = null;
-
-        state.filteredAlerts = [];
-        state.filteredCloseProducts = [];
-        state.filteredEndedProducts = [];
       })
       .addCase(fetchUnitContent.fulfilled, (state, action) => {
         state.loading = false;
