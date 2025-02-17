@@ -1,3 +1,4 @@
+import { getSortedData } from "@/hooks/hooks";
 import { RootState } from "../store";
 import {
   createSupplier,
@@ -7,7 +8,7 @@ import {
   putSettings,
   putSupplier,
 } from "./../../api/units";
-import { PaginationState } from "./commonTables/tableSlice";
+import { PaginationState, SortMeta } from "./commonTables/tableSlice";
 
 import { PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
@@ -60,12 +61,15 @@ interface GetUnitSettingsData {
 }
 
 interface FetchStatus {
-  createSupplier: string;
-  updateSupplier: string;
+  [key: string]: string;
+  suppliers: string;
+  deleteSupplier: string;
+  unitSettings: string;
 }
 interface UnitSettings {
   data: UnitSettingsData;
   availableSuppliers: AvailableSuppliers;
+  sortedData: Supplier[];
   filteredData: Supplier[];
   loading: boolean;
   error: string | null;
@@ -75,6 +79,7 @@ interface UnitSettings {
   summ?: number;
   modalStatus: boolean;
   fetchStatus: FetchStatus;
+  sortMeta: SortMeta;
 }
 
 export const fetchSetings = createAsyncThunk<GetUnitSettingsData, string>(
@@ -164,11 +169,17 @@ const initialState: UnitSettings = {
     },
   },
   fetchStatus: {
-    createSupplier: "",
-    updateSupplier: "",
+    suppliers: "",
+    deleteSupplier: "",
+    unitSettings: "",
+  },
+  sortMeta: {
+    order: "",
+    column: "",
   },
   modalStatus: false,
   filteredData: [],
+  sortedData: [],
   loading: false,
   error: null,
   searchQuery: "",
@@ -184,14 +195,47 @@ const unitSettingsSlice = createSlice({
   reducers: {
     setSearchQuery: (state, action: PayloadAction<string>) => {
       state.searchQuery = action.payload;
-      state.filteredData = state.data.suppliers.filter((item) =>
+
+      if (!state.searchQuery) {
+        const sortedData = getSortedData(
+          state.sortMeta.column,
+          state.sortMeta.order,
+          state.data.suppliers,
+        );
+
+        state.sortedData = sortedData;
+      }
+
+      state.filteredData = state.sortedData.filter((item) =>
         JSON.stringify(item)
           .toLowerCase()
           .includes(action.payload.toLowerCase()),
       );
     },
+    setfilteredData: (state, action) => {
+      state.filteredData = action.payload;
+      state.sortedData = action.payload;
+    },
     setPagination: (state, action: PayloadAction<PaginationState>) => {
       state.pagination = action.payload;
+    },
+    setSortedData: (
+      state,
+      action: PayloadAction<{ order: "asc" | "desc"; column: string }>,
+    ) => {
+      const { order, column } = action.payload;
+
+      state.sortMeta.order = order;
+      state.sortMeta.column = column;
+
+      const sortedData = getSortedData(
+        state.sortMeta.column,
+        state.sortMeta.order,
+        state.filteredData,
+      );
+
+      state.filteredData = sortedData;
+      state.sortedData = sortedData;
     },
     setContactPhone: (state, action: PayloadAction<string>) => {
       const regNum = action.payload
@@ -254,8 +298,8 @@ const unitSettingsSlice = createSlice({
         state.supplier.income_schedule = updatedIncomeSchedule;
       }
     },
-    clearFetchStatus: (state) => {
-      state.fetchStatus.createSupplier = "";
+    clearFetchStatus: (state, action) => {
+      state.fetchStatus[action.payload as string] = "";
     },
     clearSupplier: (state) => {
       state.supplier = { ...initialState.supplier };
@@ -274,6 +318,7 @@ const unitSettingsSlice = createSlice({
           stocks: [],
         };
         state.filteredData = [];
+        state.sortedData = [];
         state.searchQuery = "";
         state.pagination = {
           ...state.pagination,
@@ -284,9 +329,10 @@ const unitSettingsSlice = createSlice({
       })
       .addCase(fetchSetings.fulfilled, (state, action) => {
         state.loading = false;
-
         state.data = action.payload.unitSettings;
         state.filteredData = action.payload.unitSettings.suppliers;
+        state.sortedData = action.payload.unitSettings.suppliers;
+
         state.availableSuppliers = action.payload.availableSuppliers;
       })
       .addCase(fetchSetings.rejected, (state, action) => {
@@ -295,36 +341,52 @@ const unitSettingsSlice = createSlice({
       })
       .addCase(deleteSuplierRow.pending, (state) => {
         state.loading = true;
+        state.fetchStatus.suppliers = "loading";
       })
       .addCase(deleteSuplierRow.fulfilled, (state, action) => {
         state.loading = false;
+        state.fetchStatus.suppliers = "success";
         state.data.suppliers = state.data.suppliers.filter(
           (row) => row.id !== action.payload,
         );
         state.filteredData = state.filteredData.filter(
           (row) => row.id !== action.payload,
         );
+        state.sortedData = state.sortedData.filter(
+          (row) => row.id !== action.payload,
+        );
       })
       .addCase(deleteSuplierRow.rejected, (state, action) => {
         state.loading = false;
+        state.fetchStatus.suppliers = "error";
         state.error = action.error.message || "Ошибка удаления данных";
       })
       .addCase(upsertSupplier.pending, (state) => {
-        state.fetchStatus.createSupplier = "loading";
+        state.fetchStatus.suppliers = "loading";
       })
       .addCase(upsertSupplier.fulfilled, (state) => {
-        state.fetchStatus.createSupplier = "success";
+        state.fetchStatus.suppliers = "success";
       })
       .addCase(upsertSupplier.rejected, (state) => {
-        state.fetchStatus.createSupplier = "error";
+        state.fetchStatus.suppliers = "error";
+      })
+      .addCase(updatedSettings.pending, (state) => {
+        state.fetchStatus.unitSettings = "loading";
+      })
+      .addCase(updatedSettings.fulfilled, (state) => {
+        state.fetchStatus.unitSettings = "success";
+      })
+      .addCase(updatedSettings.rejected, (state) => {
+        state.fetchStatus.unitSettings = "error";
       });
   },
 });
 
-// Экспортируем действия и редьюсер
 export const {
   setSearchQuery,
   setPagination,
+  setfilteredData,
+  setSortedData,
   setContactPhone,
   setDays,
   setTime,

@@ -154,7 +154,7 @@ export const UnitContent: FC = () => {
   const cardConfig = [
     {
       title: "Скоро закончатся",
-      description: "Все ингредиенты и продукты, которым осталось меньше 3 дней",
+      description: "Все ингредиенты, которым осталось меньше 3 дней",
       products: filteredCloseProducts,
       isEnded: false,
       paginationType: "close",

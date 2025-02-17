@@ -12,7 +12,7 @@ export interface PaginationState {
   pageSize: number;
 }
 
-interface SortMeta {
+export interface SortMeta {
   order: string;
   column: string;
 }
@@ -81,7 +81,6 @@ function createUnifiedSlice<T>(name: string, height = 40) {
     reducers: {
       setSearchQuery: (state, action: PayloadAction<string>) => {
         state.searchQuery = action.payload;
-
         if (!state.searchQuery) {
           const sortedData = getSortedData(
             state.sortMeta.column,

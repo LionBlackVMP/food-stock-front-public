@@ -13,6 +13,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../../../redux/store";
 import { FormSchedule } from "./FormSchedule";
 import {
+  Supplier,
   fetchSetings,
   prepareIncomeSchedule,
   setDays,
@@ -50,7 +51,9 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
 
   useEffect(() => {
     if (rowIndex !== null) {
-      const editedSupplier = data.suppliers[rowIndex];
+      const editedSupplier = data.suppliers.find(
+        (el) => el.id === rowIndex,
+      ) as Supplier;
       const supplierData = JSON.parse(JSON.stringify(supplier));
 
       const daysInSeconds = editedSupplier.seconds_before_order || 0;

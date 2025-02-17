@@ -1,7 +1,7 @@
 import {
   Button,
   Card,
-  // Checkbox,
+  Checkbox,
   Col,
   Pagination,
   Row,
@@ -58,6 +58,7 @@ export const StockOverview: FC = () => {
 
   const paginatedData = useMemo(() => {
     const startIndex = (pagination.page - 1) * pagination.pageSize;
+
     return filteredData.slice(startIndex, startIndex + pagination.pageSize);
   }, [filteredData, pagination.page, pagination.pageSize]);
 
@@ -123,18 +124,18 @@ export const StockOverview: FC = () => {
           return <span style={{ color: color }}>{dateClosed}</span>;
         },
       },
-      // {
-      //   id: "встопе",
-      //   name: "В стопе",
-      //   meta: {
-      //     defaultSortOrder: "asc",
-      //     sort: true,
-      //   },
-      //   align: "center" as "center",
-      //   template: () => {
-      //     return <Checkbox size="l" disabled />;
-      //   },
-      // },
+      {
+        id: "встопе",
+        name: "В стопе",
+        meta: {
+          defaultSortOrder: "asc",
+          sort: true,
+        },
+        align: "center" as "center",
+        template: (item: any) => {
+          return <Checkbox size="l" checked={item.is_stopped} disabled />;
+        },
+      },
       {
         id: "price_per_unit",
         name: `Цена за единицу`,

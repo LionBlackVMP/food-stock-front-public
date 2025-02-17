@@ -7,6 +7,7 @@ import {
   Pagination,
   Row,
   Table,
+  TableSortState,
   TextInput,
   withTableActions,
   withTableSorting,
@@ -30,9 +31,11 @@ import {
   setIsWeekly,
   setPagination,
   setSearchQuery,
+  setSortedData,
+  setfilteredData,
   updatedSettings,
 } from "@/redux/slices/unitSettingsSlice";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { formatTimeToDaysAndHours, useAppDispatch } from "@/hooks/hooks";
 
 const MyTable = withTableSorting(withTableActions(Table));
@@ -114,10 +117,20 @@ const columns = [
 
 export const UnitSettings: FC = () => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const { id } = useParams();
-  const [cardTheme, setCardTheme] = useState<"normal" | "success" | "danger">(
-    "normal",
-  );
+  // const [cardTheme, setCardTheme] = useState<"normal" | "success" | "danger">(
+  //   "normal",
+  // );
+
+  const [cardTheme, setCardTheme] = useState<{
+    suppliers: "normal" | "success" | "danger";
+    unitSettings: "normal" | "success" | "danger";
+  }>({
+    suppliers: "normal",
+    unitSettings: "normal",
+  });
+
   const { filteredData, pagination, searchQuery, data, fetchStatus } =
     useSelector((state: RootState) => state.settings);
   const [open, setOpen] = useState(false);
@@ -170,18 +183,42 @@ export const UnitSettings: FC = () => {
     dispatch(clearSupplier());
   };
 
-  useEffect(() => {
-    if (!["", "loading"].includes(fetchStatus.createSupplier)) {
-      if (fetchStatus.createSupplier === "success") setCardTheme("success");
-      if (fetchStatus.createSupplier === "error") setCardTheme("danger");
+  // const checkFetchStatus = (fetchStatus: string, fetchType: string) => {
+  //   if (!["", "loading"].includes(fetchStatus)) {
+  //     if (fetchStatus === "success") setCardTheme("success");
+  //     if (fetchStatus === "error") setCardTheme("danger");
+
+  //     setTimeout(() => {
+  //       setCardTheme("normal");
+  //     }, 3000);
+
+  //     dispatch(clearFetchStatus(fetchType));
+  //   }
+  // };
+  const checkFetchStatus = (fetchStatus: string, fetchType: string) => {
+    if (!["", "loading"].includes(fetchStatus)) {
+      // Если fetchStatus - успех
+      if (fetchStatus === "success")
+        setCardTheme((prev) => ({ ...prev, [fetchType]: "success" }));
+      // Если fetchStatus - ошибка
+      if (fetchStatus === "error")
+        setCardTheme((prev) => ({ ...prev, [fetchType]: "danger" }));
 
       setTimeout(() => {
-        setCardTheme("normal");
+        setCardTheme((prev) => ({ ...prev, [fetchType]: "normal" }));
       }, 3000);
 
-      dispatch(clearFetchStatus());
+      dispatch(clearFetchStatus(fetchType));
     }
-  }, [fetchStatus.createSupplier]);
+  };
+
+  useEffect(() => {
+    checkFetchStatus(fetchStatus.unitSettings, "unitSettings");
+  }, [fetchStatus.unitSettings]);
+
+  useEffect(() => {
+    checkFetchStatus(fetchStatus.suppliers, "suppliers");
+  }, [fetchStatus.suppliers]);
 
   const deleteRow = (row: Supplier) => {
     if (id) dispatch(deleteSuplierRow({ unitId: id, id: row.id as number }));
@@ -190,11 +227,11 @@ export const UnitSettings: FC = () => {
   const handleWeeklyChange = () => dispatch(setIsWeekly(!isWeekly));
   const handleMonthlyChange = () => dispatch(setIsMonthly(!isMonthly));
 
-  const getRowActions = (row: Supplier, index: number) => {
+  const getRowActions = (row: Supplier) => {
     return [
       {
         text: "Изменить",
-        handler: () => handleEditRow(index),
+        handler: () => handleEditRow(row.id as number),
       },
       {
         text: "Удалить",
@@ -230,18 +267,52 @@ export const UnitSettings: FC = () => {
     },
   ];
 
+  const sortValues = (state: TableSortState) => {
+    if (state.length === 0) {
+      dispatch(setfilteredData(data.suppliers));
+
+      return searchQuery && handleSearchChange(searchQuery);
+    }
+
+    const { order, column }: { order: "asc" | "desc"; column: string } =
+      state[0];
+
+    dispatch(setSortedData({ order, column }));
+  };
+
   return (
     <>
       <Row space="2">
         <Col />
         <Col s="12">
           <Row space="2">
-            <Col s="12" l="12" xl="8" xxxl="9">
-              <Card className="cardContainer" theme={cardTheme}>
+            <Col s="12" xxxl="9">
+              <Card className="cardContainer" theme={cardTheme.suppliers}>
                 <div>
                   <h2 style={{ textAlign: "center" }}>
                     Настройки подразделения
                   </h2>
+                  <Row
+                    space="2"
+                    style={{
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "10px 0",
+                    }}
+                  >
+                    <Col />
+                    <Col s="6" style={{ textAlign: "right" }}>
+                      <Button
+                        className={styles.addUnitButton}
+                        width="max"
+                        view="outlined-action"
+                        size="xl"
+                        onClick={() => navigate(`/unit/${id}`)}
+                      >
+                        Вернуться обратно
+                      </Button>
+                    </Col>
+                  </Row>
                   <Row
                     space="2"
                     style={{
@@ -261,13 +332,7 @@ export const UnitSettings: FC = () => {
                         onChange={(e) => handleSearchChange(e.target.value)}
                       />
                     </Col>
-                    <Col
-                      s="6"
-                      m="4"
-                      l="4"
-                      xxl="3"
-                      style={{ textAlign: "right" }}
-                    >
+                    <Col s="6" style={{ textAlign: "right" }}>
                       <Button
                         className={styles.addUnitButton}
                         width="max"
@@ -286,6 +351,7 @@ export const UnitSettings: FC = () => {
                     rowActionsSize="xl"
                     // @ts-ignore
                     getRowActions={getRowActions}
+                    onSortStateChange={sortValues}
                     width="max"
                   />
                   {open && (
@@ -312,24 +378,17 @@ export const UnitSettings: FC = () => {
                         onUpdate={handlePageChange}
                       />
                     </Col>
-                    <Col s="12" m="6" style={{ textAlign: "right" }}>
-                      <Button
-                        className={styles.addUnitButton}
-                        width="max"
-                        view="outlined-action"
-                        size="xl"
-                      >
-                        Some button
-                      </Button>
-                    </Col>
                   </Row>
                 </div>
               </Card>
               <Col />
             </Col>
-            <Col s="12" l="12" xl="4" xxxl="3">
-              <Card className="cardContainer" theme="normal">
-                <Row space="2">
+            <Col s="12" xxxl="3">
+              <Card
+                className={styles.cardSettings}
+                theme={cardTheme.unitSettings}
+              >
+                <Row space="2" className={styles.elements}>
                   <Col s="12" m="12" l="12">
                     <div>Какие ревизии проводятся в пиццерии: </div>
                   </Col>
@@ -345,11 +404,10 @@ export const UnitSettings: FC = () => {
                     </Col>
                   ))}
                 </Row>
-                <Row space="2">
-                  <Col s="12" m="10" l="8">
+                <Row space="2" className={styles.elements}>
+                  <Col m="12" l="5" xxl="4" xxxl="12">
                     <TextInput
                       size="l"
-                      className={styles.tel}
                       label="Контакт пиццерии:"
                       hasClear
                       placeholder="(+7) 921 123 32 52"
@@ -359,10 +417,10 @@ export const UnitSettings: FC = () => {
                     />
                   </Col>
                 </Row>
-                <Row space="2">
-                  <Col s="6" m="6" l="4">
+                <Row space="2" className={styles.elements}>
+                  <Col />
+                  <Col m="12" l="3" xxxl="12">
                     <Button
-                      className={styles.saveButton}
                       width="max"
                       view="outlined-success"
                       size="xl"
