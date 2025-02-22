@@ -1,4 +1,4 @@
-import { getSortedData } from "@/hooks/hooks";
+import { calculatePageSize, getSortedData } from "@/hooks/hooks";
 import { RootState } from "../store";
 import {
   createSupplier,
@@ -145,7 +145,7 @@ export const updatedSettings = createAsyncThunk<
     revision_frequency: data.revision_frequency,
   });
 });
-
+const pageSize = calculatePageSize(44);
 const initialState: UnitSettings = {
   data: {
     contact_phone: "",
@@ -185,7 +185,7 @@ const initialState: UnitSettings = {
   searchQuery: "",
   pagination: {
     page: 1,
-    pageSize: 16,
+    pageSize: pageSize,
   },
 };
 

@@ -36,7 +36,11 @@ import {
   updatedSettings,
 } from "@/redux/slices/unitSettingsSlice";
 import { useNavigate, useParams } from "react-router-dom";
-import { formatTimeToDaysAndHours, useAppDispatch } from "@/hooks/hooks";
+import {
+  formatTimeToDaysAndHours,
+  resizeChanged,
+  useAppDispatch,
+} from "@/hooks/hooks";
 
 const MyTable = withTableSorting(withTableActions(Table));
 const days = [
@@ -160,12 +164,28 @@ export const UnitSettings: FC = () => {
     dispatch(setPagination({ ...pagination, page }));
   };
 
-  const paginatedData = useMemo(() => {
-    const { page, pageSize } = pagination;
-    const startIndex = (page - 1) * pageSize;
+  // const paginatedData = useMemo(() => {
+  //   const { page, pageSize } = pagination;
+  //   const startIndex = (page - 1) * pageSize;
 
-    return filteredData.slice(startIndex, startIndex + pageSize);
-  }, [filteredData, pagination]);
+  //   return filteredData.slice(startIndex, startIndex + pageSize);
+  // }, [filteredData, pagination]);
+
+  useEffect(() => {
+    const cleanup = resizeChanged(
+      pagination,
+      filteredData,
+      setPagination,
+      dispatch,
+    );
+    return cleanup;
+  }, [pagination, filteredData, setPagination, dispatch]);
+
+  const paginatedData = useMemo(() => {
+    const startIndex = (pagination.page - 1) * pagination.pageSize;
+
+    return filteredData.slice(startIndex, startIndex + pagination.pageSize);
+  }, [filteredData, pagination.page, pagination.pageSize]);
 
   const handleEditRow = (index: number) => {
     setRowIndex(index);
@@ -183,18 +203,6 @@ export const UnitSettings: FC = () => {
     dispatch(clearSupplier());
   };
 
-  // const checkFetchStatus = (fetchStatus: string, fetchType: string) => {
-  //   if (!["", "loading"].includes(fetchStatus)) {
-  //     if (fetchStatus === "success") setCardTheme("success");
-  //     if (fetchStatus === "error") setCardTheme("danger");
-
-  //     setTimeout(() => {
-  //       setCardTheme("normal");
-  //     }, 3000);
-
-  //     dispatch(clearFetchStatus(fetchType));
-  //   }
-  // };
   const checkFetchStatus = (fetchStatus: string, fetchType: string) => {
     if (!["", "loading"].includes(fetchStatus)) {
       // Если fetchStatus - успех
