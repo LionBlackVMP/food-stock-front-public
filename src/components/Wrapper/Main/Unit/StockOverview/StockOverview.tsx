@@ -5,15 +5,14 @@ import {
   Col,
   Pagination,
   Row,
+  Switch,
   Table,
   TableSortState,
   TextInput,
   withTableSorting,
 } from "@gravity-ui/uikit";
-import { FC, useEffect, useMemo } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
-import styles from "./StockOverview.module.scss";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import {
@@ -26,6 +25,8 @@ import {
   useAppDispatch,
 } from "@/hooks/hooks";
 import {
+  clearFetchStatus,
+  excludeIngredient,
   fetchStockOverview,
   setPagination,
   setSearchQuery,
@@ -39,8 +40,20 @@ export const StockOverview: FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
-  const { filteredData, pagination, searchQuery, summ, data, lastUpdate } =
-    useSelector((state: RootState) => state.stockOverview);
+  const {
+    filteredData,
+    pagination,
+    searchQuery,
+    summ,
+    data,
+    lastUpdate,
+    fetchStatus,
+  } = useSelector((state: RootState) => state.stockOverview);
+
+  const [cardTheme, setCardTheme] = useState<"normal" | "success" | "danger">(
+    "normal",
+  );
+  const [hideExcludedItems, setHideExcludedItems] = useState<boolean>(true);
 
   useEffect(() => {
     if (id) dispatch(fetchStockOverview(id));
@@ -52,15 +65,21 @@ export const StockOverview: FC = () => {
       filteredData,
       setPagination,
       dispatch,
+      43,
     );
     return cleanup;
   }, [pagination, filteredData, setPagination, dispatch]);
 
+  const visibleData = useMemo(() => {
+    return hideExcludedItems
+      ? filteredData.filter((row) => !row.is_exclude)
+      : filteredData;
+  }, [filteredData, hideExcludedItems]);
+
   const paginatedData = useMemo(() => {
     const startIndex = (pagination.page - 1) * pagination.pageSize;
-
-    return filteredData.slice(startIndex, startIndex + pagination.pageSize);
-  }, [filteredData, pagination.page, pagination.pageSize]);
+    return visibleData.slice(startIndex, startIndex + pagination.pageSize);
+  }, [visibleData, pagination.page, pagination.pageSize]);
 
   const handleSearchChange = (value: string) => {
     dispatch(setSearchQuery(value));
@@ -69,6 +88,25 @@ export const StockOverview: FC = () => {
   const handlePageChange = (page: number) => {
     dispatch(setPagination({ ...pagination, page }));
   };
+
+  const checkFetchStatus = (fetchStatus: string) => {
+    if (!["", "loading"].includes(fetchStatus)) {
+      // Если fetchStatus - успех
+      if (fetchStatus === "success") setCardTheme("success");
+      // Если fetchStatus - ошибка
+      if (fetchStatus === "error") setCardTheme("danger");
+
+      setTimeout(() => {
+        setCardTheme("normal");
+      }, 3000);
+
+      dispatch(clearFetchStatus());
+    }
+  };
+
+  useEffect(() => {
+    checkFetchStatus(fetchStatus);
+  }, [fetchStatus]);
 
   const setDateClosed = (
     item: { avg_weekend_expense: any; avg_weekday_expense: any },
@@ -79,6 +117,21 @@ export const StockOverview: FC = () => {
     } else {
       return "Не определено";
     }
+  };
+
+  const handleToggle = () => {
+    setHideExcludedItems((prev) => !prev);
+  };
+
+  const changeExclude = (item: { is_exclude: boolean; id: string }) => {
+    const params = {
+      unitId: id as string,
+      ingredientId: item.id,
+      excludeStatus: {
+        is_exclude: !item.is_exclude,
+      },
+    };
+    dispatch(excludeIngredient(params));
   };
   const columns = useMemo(() => {
     return [
@@ -96,19 +149,19 @@ export const StockOverview: FC = () => {
           `${item.quantity} ${getMeasurementUnit(item.measurement_unit)}`,
       },
       {
-        id: "avg_weekday_expense",
-        name: "Средний расход в будни",
-        align: "end" as "end",
-        template: (item: any) =>
-          getLocalNumber(item.avg_weekday_expense, item.currency),
-      },
-
-      {
         id: "avg_weekend_expense",
-        name: "Средний расход в выходные",
+        name: () => (
+          <>
+            Ср. расход в <br /> будни / выходные
+          </>
+        ),
         align: "end" as "end",
-        template: (item: any) =>
-          getLocalNumber(item.avg_weekend_expense, item.currency),
+        template: (item: any) => (
+          <span>
+            {getLocalNumber(item.avg_weekday_expense, item.currency)} /{" "}
+            {getLocalNumber(item.avg_weekend_expense, item.currency)}
+          </span>
+        ),
       },
       {
         id: "days_until_balance_runs_out",
@@ -125,7 +178,34 @@ export const StockOverview: FC = () => {
         },
       },
       {
-        id: "встопе",
+        id: "is_exclude",
+        name: () => (
+          <>
+            Исключить <br />
+            или Вернуть
+          </>
+        ),
+
+        meta: {
+          defaultSortOrder: "asc",
+          sort: true,
+        },
+        align: "center" as "center",
+        template: (item: any) => {
+          return (
+            <Button
+              width="max"
+              view={item.is_exclude ? "outlined-success" : "outlined-action"}
+              size="s"
+              onClick={() => changeExclude(item)}
+            >
+              {item.is_exclude ? "Вернуть" : "Исключить"}
+            </Button>
+          );
+        },
+      },
+      {
+        id: "is_stopped",
         name: "В стопе",
         meta: {
           defaultSortOrder: "asc",
@@ -170,13 +250,13 @@ export const StockOverview: FC = () => {
 
     dispatch(setSortedData({ order, column }));
   };
-
+  console.log(data);
   return (
     <>
       <Row space="2">
         <Col />
         <Col s="12">
-          <Card className="cardContainer">
+          <Card className="cardContainer" theme={cardTheme}>
             <div>
               <h2 style={{ textAlign: "center" }}>Складские остатки</h2>
               <Row
@@ -195,9 +275,9 @@ export const StockOverview: FC = () => {
                   padding: "10px 0",
                 }}
               >
-                <Col s="6" m="6" l="6">
+                <Col s="6" m="6" l="3">
                   <TextInput
-                    className={styles.search}
+                    // className={styles.search}
                     size="l"
                     hasClear
                     placeholder="Поиск по имени"
@@ -206,7 +286,16 @@ export const StockOverview: FC = () => {
                     onChange={(e) => handleSearchChange(e.target.value)}
                   />
                 </Col>
-                <Col s="6" m="4" l="4" xxl="3" style={{ textAlign: "right" }}>
+                <Col>
+                  <Switch
+                    size="l"
+                    onChange={handleToggle}
+                    defaultChecked={hideExcludedItems}
+                  >
+                    Скрыть исключенные продукты
+                  </Switch>
+                </Col>
+                <Col s="12" m="6" l="4" xxl="3" style={{ textAlign: "right" }}>
                   <Button
                     width="max"
                     view="outlined-action"
@@ -234,7 +323,7 @@ export const StockOverview: FC = () => {
                   <Pagination
                     page={pagination.page}
                     pageSize={pagination.pageSize}
-                    total={filteredData.length}
+                    total={visibleData.length}
                     onUpdate={(page) => handlePageChange(page)}
                   />
                 </Col>
@@ -267,7 +356,7 @@ export const StockOverview: FC = () => {
                     }}
                   >
                     {" "}
-                    Сумма склада:
+                    Сумма склада:{" "}
                     {filteredData[0]?.currency &&
                       getFormattedCurrency(summ ?? 0, filteredData[0].currency)}
                   </Card>
@@ -286,7 +375,7 @@ export const StockOverview: FC = () => {
                     }}
                   >
                     {" "}
-                    Лимит склада:
+                    Лимит склада:{" "}
                     {filteredData[0]?.currency &&
                       getFormattedCurrency(summ ?? 0, filteredData[0].currency)}
                   </Card>

@@ -66,6 +66,17 @@ export const putSupplier = async (
   await axiosInstance.put(`unit/${unitId}/supplier/${id}`, supplier);
 };
 
+export const putExlcudeIngredient = async (
+  unitId: string,
+  ingredientId: string,
+  excludeStatus: any,
+) => {
+  await axiosInstance.put(
+    `unit/${unitId}/exclude_ingredient/${ingredientId}`,
+    excludeStatus,
+  );
+};
+
 export const getRecentArrivals = async (id: string) => {
   const response = await axiosInstance.get(`unit/${id}/last_incomes`);
   return response.data;

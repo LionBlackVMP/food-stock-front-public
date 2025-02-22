@@ -43,9 +43,14 @@ export interface BaseState<T> {
   lastUpdate?: string;
   dateRange?: { start: { _timestamp: number }; end: { _timestamp: number } };
   sortMeta: SortMeta;
+  fetchStatus: string;
 }
 
-function createUnifiedSlice<T>(name: string, height = 40) {
+function createUnifiedSlice<T>(
+  name: string,
+  height = 40,
+  extraReducers?: (builder: any) => void,
+) {
   const pageSize = calculatePageSize(height);
   const initialState: BaseState<T> = {
     data: [],
@@ -72,6 +77,7 @@ function createUnifiedSlice<T>(name: string, height = 40) {
         _timestamp: 0,
       },
     },
+    fetchStatus: "",
   };
 
   const fetchDataThunk = fetchData(name);
@@ -168,6 +174,9 @@ function createUnifiedSlice<T>(name: string, height = 40) {
         state.filteredData = sortedData;
         state.sortedData = sortedData;
       },
+      clearFetchStatus: (state) => {
+        state.fetchStatus = "";
+      },
     },
     extraReducers: (builder) => {
       builder
@@ -218,6 +227,10 @@ function createUnifiedSlice<T>(name: string, height = 40) {
           state.loading = false;
           state.error = action.error.message || "Ошибка загрузки данных";
         });
+
+      if (extraReducers) {
+        extraReducers(builder);
+      }
     },
   });
 
