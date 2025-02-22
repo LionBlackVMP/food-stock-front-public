@@ -21,7 +21,7 @@ export interface StockOverviewData {
 
 const stockOverviewSlice = createUnifiedSlice<StockOverviewData>(
   "stockOverview",
-  43,
+  47,
   (builder) => {
     builder.addCase(
       excludeIngredient.pending,

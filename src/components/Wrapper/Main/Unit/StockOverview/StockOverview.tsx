@@ -65,7 +65,7 @@ export const StockOverview: FC = () => {
       filteredData,
       setPagination,
       dispatch,
-      43,
+      47,
     );
     return cleanup;
   }, [pagination, filteredData, setPagination, dispatch]);
