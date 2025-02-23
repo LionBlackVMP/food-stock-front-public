@@ -47,7 +47,7 @@ const getCorrectText = (
   return `${!text ? "Осталось" : "Хватит на"} ${value} ${many}`;
 };
 
-const getRemainingTimeText = (
+export const getRemainingTimeText = (
   days: number,
   hours: number,
   daysText: string,

@@ -36,11 +36,8 @@ import {
   updatedSettings,
 } from "@/redux/slices/unitSettingsSlice";
 import { useNavigate, useParams } from "react-router-dom";
-import {
-  formatTimeToDaysAndHours,
-  resizeChanged,
-  useAppDispatch,
-} from "@/hooks/hooks";
+import { resizeChanged, useAppDispatch } from "@/hooks/hooks";
+import { Instruction } from "../Instruction";
 
 const MyTable = withTableSorting(withTableActions(Table));
 const days = [
@@ -74,6 +71,57 @@ const getDay = (row: {
   }
   return "";
 };
+
+const formatTimeToDaysAndHours = (seconds: number): string => {
+  const secondsInHour = 3600;
+  const secondsInDay = 86400;
+
+  const days = Math.floor(seconds / secondsInDay);
+  const hours = Math.floor((seconds % secondsInDay) / secondsInHour);
+
+  const daysText = getCorrectTextUnitSettings(days, "день", "дня", "дней");
+  const hoursText = getCorrectTextUnitSettings(hours, "час", "часа", "часов");
+
+  return getRemainingTimeText(days, hours, daysText, hoursText);
+};
+
+const getRemainingTimeText = (
+  days: number,
+  hours: number,
+  daysText: string,
+  hoursText: string,
+): string => {
+  const hoursShortText = hoursText.split(" ");
+  hoursShortText.splice(0, 1).join();
+
+  if (days > 0 && hours > 0) {
+    return ` ${daysText} и ${hoursShortText.join(" ")}`;
+  } else if (days > 0) {
+    return ` ${daysText}`;
+  } else if (hours > 0) {
+    return ` ${hoursText}`;
+  } else {
+    return "Заказать сегодня";
+  }
+};
+
+const getCorrectTextUnitSettings = (
+  value: number,
+  one: string,
+  few: string,
+  many: string,
+): string => {
+  const lastDigit = value % 10;
+  const isTeen = Math.floor((value % 100) / 10) === 1;
+
+  if (value === 0) return "";
+  if (!isTeen) {
+    if (lastDigit === 1) return `Заказать за ${value} ${one}`;
+    if (lastDigit >= 2 && lastDigit <= 4) return `Заказать за ${value} ${few}`;
+  }
+  return `Заказать за ${value} ${many}`;
+};
+
 const columns = [
   {
     id: "name",
@@ -123,9 +171,6 @@ export const UnitSettings: FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { id } = useParams();
-  // const [cardTheme, setCardTheme] = useState<"normal" | "success" | "danger">(
-  //   "normal",
-  // );
 
   const [cardTheme, setCardTheme] = useState<{
     suppliers: "normal" | "success" | "danger";
@@ -138,6 +183,7 @@ export const UnitSettings: FC = () => {
   const { filteredData, pagination, searchQuery, data, fetchStatus } =
     useSelector((state: RootState) => state.settings);
   const [open, setOpen] = useState(false);
+  const [openInstruction, setOpenInstruction] = useState(false);
   const [rowIndex, setRowIndex] = useState<number | null>(null);
   const isDaily = data.revision_frequency[0];
   const isWeekly = data.revision_frequency[1];
@@ -163,13 +209,6 @@ export const UnitSettings: FC = () => {
   const handlePageChange = (page: number) => {
     dispatch(setPagination({ ...pagination, page }));
   };
-
-  // const paginatedData = useMemo(() => {
-  //   const { page, pageSize } = pagination;
-  //   const startIndex = (page - 1) * pageSize;
-
-  //   return filteredData.slice(startIndex, startIndex + pageSize);
-  // }, [filteredData, pagination]);
 
   useEffect(() => {
     const cleanup = resizeChanged(
@@ -329,9 +368,9 @@ export const UnitSettings: FC = () => {
                       padding: "10px 0",
                     }}
                   >
-                    <Col s="6" m="6" l="6">
+                    <Col s="6" m="6" l="3">
                       <TextInput
-                        className={styles.search}
+                        // className={styles.search}
                         size="xl"
                         hasClear
                         placeholder="Поиск по имени"
@@ -340,6 +379,26 @@ export const UnitSettings: FC = () => {
                         onChange={(e) => handleSearchChange(e.target.value)}
                       />
                     </Col>
+                    <Col>
+                      <Button
+                        width="max"
+                        view="outlined-info"
+                        size="xl"
+                        onClick={() => setOpenInstruction(true)}
+                      >
+                        Инструкция
+                      </Button>
+                    </Col>
+                    {openInstruction && (
+                      <Modal
+                        open={openInstruction}
+                        onClose={() => setOpenInstruction(false)}
+                      >
+                        <Instruction
+                          onClose={() => setOpenInstruction(false)}
+                        />
+                      </Modal>
+                    )}
                     <Col s="6" style={{ textAlign: "right" }}>
                       <Button
                         className={styles.addUnitButton}
