@@ -58,6 +58,10 @@ export const createSupplier = async (unitId: string, supplier: any) => {
   await axiosInstance.post(`unit/${unitId}/supplier`, supplier);
 };
 
+export const changeTheme = async (theme: any) => {
+  await axiosInstance.post(`color_mode`, { theme });
+};
+
 export const putSupplier = async (
   unitId: string,
   supplier: any,

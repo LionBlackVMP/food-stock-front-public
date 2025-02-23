@@ -14,9 +14,10 @@ import "./Header.scss";
 import { AsideHeader, MenuItem } from "@gravity-ui/navigation";
 import { Link, Outlet } from "react-router-dom";
 import { HeaderContent } from "./HeaderContent";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { toggleTheme } from "@/redux/slices/wrapperSlice";
+import { updateThemeOnServer } from "@/redux/slices/wrapperSlice";
+import { useAppDispatch } from "@/hooks/hooks";
 
 enum Panel {
   Components = "components",
@@ -71,7 +72,7 @@ export const Header: FC<HeaderProps> = ({
     },
   ]);
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const theme = useSelector((state: RootState) => state.wrapper.theme);
   const isDark = theme === "dark";
   const { data } = useSelector((state: RootState) => state.units);
@@ -113,7 +114,10 @@ export const Header: FC<HeaderProps> = ({
       title: "Сменить тему", // Название элемента
       icon: isDark ? Sun : Moon, // Иконка (в зависимости от темы)
       current: false, // Флаг для того, чтобы показывать текущий элемент (здесь можно оставить false, если это не требуется)
-      onItemClick: () => dispatch(toggleTheme()), // Действие при клике
+      onItemClick: () => {
+        const newTheme = isDark ? "light" : "dark";
+        dispatch(updateThemeOnServer(newTheme)); // Отправляем новый цвет на сервер
+      },
     },
   ];
 

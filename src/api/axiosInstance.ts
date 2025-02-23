@@ -1,7 +1,7 @@
 // axiosInstance.ts
 import axios from "axios";
 import { BACKEND_URL } from "../../consts";
-import { store } from "@/redux/store";
+import { AppDispatch } from "@/redux/store";
 import { setLoginStatus } from "@/redux/slices/authSlice";
 
 const MAX_RETRIES = 3; // Максимальное количество попыток
@@ -32,40 +32,36 @@ const retryRequest = async (error: any, retries: number): Promise<any> => {
 
   return Promise.reject(error); // Если ошибка не подходит под условия, возвращаем её
 };
+export const setupInterceptors = (dispatch: AppDispatch) => {
+  axiosInstance.interceptors.response.use(
+    (response) => {
+      dispatch(setLoginStatus(true));
+      return response;
+    },
+    (error) => {
+      if (error.response && error.response.status === 403)
+        window.location.href = "/dashboard";
+      if (error.response && error.response.status === 401) {
+        dispatch(setLoginStatus(false));
+      }
+      // Логика для повторных попыток
+      const config = error.config;
+      if (!config._retryCount) {
+        config._retryCount = 0; // Инициализация счётчика попыток
+      }
+      if (config._retryCount < MAX_RETRIES) {
+        config._retryCount += 1; // Увеличиваем счётчик попыток
+        return retryRequest(error, MAX_RETRIES - config._retryCount); // Повторная попытка
+      }
+
+      return Promise.reject(error); // Если превышено количество попыток, возвращаем ошибку
+    },
+  );
+};
 
 axiosInstance.interceptors.request.use(
-  (config) => {
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  },
-);
-
-axiosInstance.interceptors.response.use(
-  (response) => {
-    store.dispatch(setLoginStatus(true));
-    return response;
-  },
-  (error) => {
-    if (error.response && error.response.status === 403)
-      window.location.href = "/dashboard";
-    if (error.response && error.response.status === 401) {
-      store.dispatch(setLoginStatus(false));
-    }
-
-    // Логика для повторных попыток
-    const config = error.config;
-    if (!config._retryCount) {
-      config._retryCount = 0; // Инициализация счётчика попыток
-    }
-    if (config._retryCount < MAX_RETRIES) {
-      config._retryCount += 1; // Увеличиваем счётчик попыток
-      return retryRequest(error, MAX_RETRIES - config._retryCount); // Повторная попытка
-    }
-
-    return Promise.reject(error); // Если превышено количество попыток, возвращаем ошибку
-  },
+  (config) => config,
+  (error) => Promise.reject(error),
 );
 
 export default axiosInstance;

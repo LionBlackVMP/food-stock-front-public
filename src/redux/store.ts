@@ -1,4 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
+import { setupInterceptors } from "@/api/axiosInstance";
+
 import recentArrivals from "./slices/commonTables/recentArrivalsSlice";
 import neighborSearch from "./slices/commonTables/neighborSearchSlice";
 import stockOverview from "./slices/commonTables/stockOverviewSlice";
@@ -26,6 +28,8 @@ export const store = configureStore({
     neighborSearch,
   },
 });
+
+setupInterceptors(store.dispatch);
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

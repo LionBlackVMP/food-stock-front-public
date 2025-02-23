@@ -108,6 +108,16 @@ export const StockOverview: FC = () => {
     checkFetchStatus(fetchStatus);
   }, [fetchStatus]);
 
+  const isWithinLimit = (item: {
+    quantity: number;
+    avg_weekend_expense: number;
+    avg_weekday_expense: number;
+  }) => {
+    const avgPerDay = item.avg_weekend_expense + item.avg_weekday_expense;
+    const remainingDays = item.quantity / avgPerDay;
+
+    return !(remainingDays > 370);
+  };
   const setDateClosed = (
     item: {
       quantity: number;
@@ -119,7 +129,8 @@ export const StockOverview: FC = () => {
     if (
       item.avg_weekend_expense &&
       item.avg_weekday_expense &&
-      item.quantity > 0
+      item.quantity > 0 &&
+      isWithinLimit(item)
     ) {
       return setCloseProducts(daysLeft, true);
     } else {
