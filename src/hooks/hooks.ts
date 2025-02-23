@@ -32,16 +32,19 @@ const getCorrectText = (
   one: string,
   few: string,
   many: string,
+  text = false,
 ): string => {
   const lastDigit = value % 10;
   const isTeen = Math.floor((value % 100) / 10) === 1;
 
   if (value === 0) return "";
   if (!isTeen) {
-    if (lastDigit === 1) return `Остался ${value} ${one}`;
-    if (lastDigit >= 2 && lastDigit <= 4) return `Осталось ${value} ${few}`;
+    if (lastDigit === 1)
+      return `${!text ? "Остался" : "Хватит на"} ${value} ${one}`;
+    if (lastDigit >= 2 && lastDigit <= 4)
+      return `${!text ? "Осталось" : "Хватит на"} ${value} ${few}`;
   }
-  return `Осталось ${value} ${many}`;
+  return `${!text ? "Осталось" : "Хватит на"} ${value} ${many}`;
 };
 
 const getRemainingTimeText = (
@@ -64,11 +67,12 @@ const getRemainingTimeText = (
   }
 };
 
-export const setCloseProducts = (time: number): string => {
+export const setCloseProducts = (time: number, text: boolean): string => {
   if (time === 0) {
-    return "Осталось меньше дня";
+    return text ? "Закончится сегодня" : "Осталось меньше дня";
   }
-  return getCorrectText(time, "день", "дня", "дней");
+
+  return getCorrectText(time, "день", "дня", "дней", text);
 };
 
 export const formatTimeToDaysAndHours = (seconds: number): string => {

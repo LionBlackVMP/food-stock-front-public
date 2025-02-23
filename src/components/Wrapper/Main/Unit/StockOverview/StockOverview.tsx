@@ -109,11 +109,19 @@ export const StockOverview: FC = () => {
   }, [fetchStatus]);
 
   const setDateClosed = (
-    item: { avg_weekend_expense: any; avg_weekday_expense: any },
+    item: {
+      quantity: number;
+      avg_weekend_expense: number;
+      avg_weekday_expense: number;
+    },
     daysLeft: number,
   ) => {
-    if (item.avg_weekend_expense && item.avg_weekday_expense) {
-      return setCloseProducts(daysLeft);
+    if (
+      item.avg_weekend_expense &&
+      item.avg_weekday_expense &&
+      item.quantity > 0
+    ) {
+      return setCloseProducts(daysLeft, true);
     } else {
       return "Не определено";
     }
@@ -165,7 +173,7 @@ export const StockOverview: FC = () => {
       },
       {
         id: "days_until_balance_runs_out",
-        name: "Дата окончания",
+        name: "На сколько хватит",
         meta: {
           defaultSortOrder: "asc",
           sort: true,
@@ -173,6 +181,7 @@ export const StockOverview: FC = () => {
         template: (item: any) => {
           const daysLeft = item.days_until_balance_runs_out;
           const color = setColor(daysLeft);
+
           const dateClosed = setDateClosed(item, daysLeft);
           return <span style={{ color: color }}>{dateClosed}</span>;
         },
@@ -250,7 +259,7 @@ export const StockOverview: FC = () => {
 
     dispatch(setSortedData({ order, column }));
   };
-  console.log(data);
+
   return (
     <>
       <Row space="2">
