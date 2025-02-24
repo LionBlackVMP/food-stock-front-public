@@ -370,7 +370,6 @@ export const UnitSettings: FC = () => {
                   >
                     <Col s="6" m="6" l="3">
                       <TextInput
-                        // className={styles.search}
                         size="xl"
                         hasClear
                         placeholder="Поиск по имени"
@@ -403,7 +402,7 @@ export const UnitSettings: FC = () => {
                       <Button
                         className={styles.addUnitButton}
                         width="max"
-                        view="outlined-action"
+                        view="outlined-success"
                         size="xl"
                         onClick={() => setOpen(true)}
                       >

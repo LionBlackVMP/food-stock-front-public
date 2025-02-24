@@ -102,12 +102,15 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
   return (
     <div className={[styles.select, styles.container].join(" ")}>
       <Row space="2">
-        <Col s="12" m="12" l="12" className={styles.select}>
+        <Col s="12" className={styles.select}>
           <h3 className={[styles.select, styles.header].join(" ")}>
             Добавление / изменение поставщика
           </h3>
         </Col>
-        <Col s="12" m="12" l="12" className={styles.select}>
+        <Col s="4" className={styles.text}>
+          Выберете поставщикa:
+        </Col>
+        <Col s="8" className={styles.select}>
           <Select
             value={[supplier.supplier_id]}
             filterable={true}
@@ -119,7 +122,6 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
             )}
             size="xl"
             width="max"
-            label="Поставщик"
             id="supplier"
             renderPopup={({ renderList, renderFilter }) => (
               <Fragment>
@@ -132,7 +134,10 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
             onUpdate={(el) => dispatch(setSuplier(el[0]))}
           />
         </Col>
-        <Col s="12" m="12" l="12" className={styles.select}>
+        <Col s="4" className={styles.text}>
+          Что поставляет:
+        </Col>
+        <Col s="8" className={styles.select}>
           <Select
             value={[
               String(supplier.stock_type !== null ? supplier.stock_type : ""),
@@ -146,7 +151,6 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
             )}
             size="xl"
             width="max"
-            label="Вид поставки"
             id="deliveryType"
             renderPopup={({ renderList, renderFilter }) => (
               <Fragment>
@@ -159,21 +163,23 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
             onUpdate={(el) => dispatch(setStockType(+el[0]))}
           />
         </Col>
-        <Col s="12" m="6" l="6" className={styles.select}>
+        <Col s="4">
+          За сколько дней до планируемой поставки нужно сделать заказ
+        </Col>
+        <Col s="8" className={styles.select}>
           <TextInput
             size="xl"
             id="days"
             placeholder="1"
-            label="Количество дней"
             type="number"
             value={supplierTime?.days !== "0" ? supplierTime?.days : "1"}
             onUpdate={handleInputChange}
           />
         </Col>
-
-        <Col s="12" m="12" l="12" className={styles.select}>
+        <Col s="12" className={styles.select}>
           <div className={styles.radioButtons}>
             <label>График поставки </label>
+
             <Radio
               value="option 1"
               content="Ненормированный"
@@ -190,7 +196,17 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
             />
           </div>
         </Col>
-        <Col s="12" m="12" l="12" className={styles.select}>
+        <Col s="12">
+          <Col>
+            Постоянный - тот поставщик, который заказывается постоянно, но не
+            систематически.
+          </Col>
+          <Col>
+            Регулярный - тот поставщик, который заказывается согласно графику
+            поставок (систематически)
+          </Col>
+        </Col>
+        <Col s="12" className={styles.select}>
           <div className={styles.buttons}>
             <div>
               <Button onClick={handleSubmit} view="outlined-success" size="xl">
