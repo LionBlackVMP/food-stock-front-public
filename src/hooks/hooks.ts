@@ -67,7 +67,7 @@ export const getRemainingTimeText = (
   }
 };
 
-export const setCloseProducts = (time: number, text: boolean): string => {
+export const setCloseProducts = (time: number, text = false): string => {
   if (time === 0) {
     return text ? "Закончится сегодня" : "Осталось меньше дня";
   }
