@@ -237,6 +237,7 @@ export const UnitContent: FC = () => {
       window.removeEventListener("resize", handleResize);
     };
   }, [endedPagination]);
+
   return (
     <>
       <Row space="2">

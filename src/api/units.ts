@@ -62,6 +62,21 @@ export const changeTheme = async (theme: any) => {
   await axiosInstance.post(`color_mode`, { theme });
 };
 
+export const deleteAlert = async (
+  unitId: string,
+  id: number,
+): Promise<void> => {
+  await axiosInstance.delete(`unit/${unitId}/alerts/${id}`);
+};
+
+export const postAlert = async (
+  unitId: string,
+  id: number,
+  button: any,
+): Promise<void> => {
+  await axiosInstance.post(`unit/${unitId}/alerts/action/${id}`, button);
+};
+
 export const putSupplier = async (
   unitId: string,
   supplier: any,

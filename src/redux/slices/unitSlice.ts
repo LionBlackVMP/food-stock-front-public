@@ -1,11 +1,21 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { getUnitContent } from "@/api/units";
+import { deleteAlert, getUnitContent, postAlert } from "@/api/units";
 import { calculatePageSize } from "@/hooks/hooks";
 
+export interface ButtonItem {
+  id: number;
+  text: string;
+  external_link?: string;
+  is_inventory_stock?: boolean;
+}
+
 export interface AlertType {
+  id: number;
   header: string;
   text: string;
   type: number;
+  is_hideable: boolean;
+  buttons?: ButtonItem[]; // Опциональное поле
 }
 
 export interface CloseProduct {
@@ -23,57 +33,28 @@ export const fetchUnitContent = createAsyncThunk(
   "unit/fetchUnitContent",
   async (id: string) => {
     const response = await getUnitContent(id);
-
-    // response.data.alerts.push(
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    //   {
-    //     header: "Уведомление",
-    //     text: "Новое обновление доступно для загрузки.",
-    //   },
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    //   {
-    //     header: "Уведомление",
-    //     text: "Новое обновление доступно для загрузки.",
-    //   },
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    //   {
-    //     header: "Уведомление",
-    //     text: "Новое обновление доступно для загрузки.",
-    //   },
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    // );
-
     return response.data;
   },
 );
+
+export const removeAlert = createAsyncThunk<
+  number, // Тип возвращаемого значения (id)
+  { unitId: string; id: number }
+>("unit/removeAlert", async ({ unitId, id }) => {
+  await deleteAlert(unitId, id);
+  return id;
+});
+
+export const postActionAlert = createAsyncThunk<
+  number, // Тип возвращаемого значения (id)
+  { unitId: string; id: number; buttonId: number }
+>("unit/postActionAlert", async ({ unitId, id, buttonId }) => {
+  const button = {
+    button_id: buttonId,
+  };
+  await postAlert(unitId, id, button);
+  return id;
+});
 
 interface PaginationState {
   page: number;
@@ -196,6 +177,24 @@ export const unitSlice = createSlice({
       })
       .addCase(fetchUnitContent.rejected, (state, action) => {
         state.loading = false;
+        state.error = action.error.message || "Ошибка загрузки данных";
+      })
+      .addCase(removeAlert.fulfilled, (state, action) => {
+        const id = action.payload;
+        state.unit.alerts = state.unit.alerts.filter(
+          (alert) => alert.id !== id,
+        );
+      })
+      .addCase(removeAlert.rejected, (state, action) => {
+        state.error = action.error.message || "Ошибка загрузки данных";
+      })
+      .addCase(postActionAlert.fulfilled, (state, action) => {
+        const id = action.payload;
+        state.unit.alerts = state.unit.alerts.filter(
+          (alert) => alert.id !== id,
+        );
+      })
+      .addCase(postActionAlert.rejected, (state, action) => {
         state.error = action.error.message || "Ошибка загрузки данных";
       });
   },
