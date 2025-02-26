@@ -318,9 +318,8 @@ export const UnitSettings: FC = () => {
                     }}
                   >
                     <Col />
-                    <Col s="6" style={{ textAlign: "right" }}>
+                    <Col m="12" l="4" xl="3" style={{ textAlign: "right" }}>
                       <Button
-                        className={styles.addUnitButton}
                         width="max"
                         view="outlined-action"
                         size="xl"
@@ -348,7 +347,7 @@ export const UnitSettings: FC = () => {
                         onChange={(e) => handleSearchChange(e.target.value)}
                       />
                     </Col>
-                    <Col>
+                    <Col m="6" l="3">
                       <Button
                         width="max"
                         view="outlined-info"
@@ -368,9 +367,9 @@ export const UnitSettings: FC = () => {
                         />
                       </Modal>
                     )}
-                    <Col s="6" style={{ textAlign: "right" }}>
+                    <Col />
+                    <Col m="12" l="4" xl="3" style={{ textAlign: "right" }}>
                       <Button
-                        className={styles.addUnitButton}
                         width="max"
                         view="outlined-success"
                         size="xl"

@@ -155,7 +155,7 @@ const initialState: UnitSettings = {
   supplier: {
     frequency_income: false,
     income_schedule: [],
-    days_before_order: 0,
+    days_before_order: 1,
     stock_type: null,
     stock_type_id: 0,
     supplier_id: "",
