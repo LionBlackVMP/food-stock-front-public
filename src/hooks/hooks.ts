@@ -199,6 +199,12 @@ export const getSortedData = (
         : bValue.localeCompare(aValue);
     }
 
+    if (typeof aValue === "boolean" && typeof bValue === "boolean") {
+      return order === "asc"
+        ? Number(aValue) - Number(bValue)
+        : Number(bValue) - Number(aValue);
+    }
+
     return 0;
   });
 

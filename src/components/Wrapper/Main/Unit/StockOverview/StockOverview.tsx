@@ -91,9 +91,7 @@ export const StockOverview: FC = () => {
 
   const checkFetchStatus = (fetchStatus: string) => {
     if (!["", "loading"].includes(fetchStatus)) {
-      // Если fetchStatus - успех
       if (fetchStatus === "success") setCardTheme("success");
-      // Если fetchStatus - ошибка
       if (fetchStatus === "error") setCardTheme("danger");
 
       setTimeout(() => {
