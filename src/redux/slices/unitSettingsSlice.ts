@@ -22,7 +22,7 @@ export interface IncomeSchedule {
 export interface Supplier {
   frequency_income: boolean;
   income_schedule: IncomeSchedule[];
-  seconds_before_order: number;
+  days_before_order: number;
   stock_type: number | null;
   stock_type_id: number;
   supplier_id: string;
@@ -102,26 +102,23 @@ export const fetchSetings = createAsyncThunk<GetUnitSettingsData, string>(
 );
 
 export const upsertSupplier = createAsyncThunk<
-  void, // Что возвращает ваш thunk (в данном случае ничего, поэтому `void`)
-  { unitId: string }, // Тип параметра, передаваемого в thunk
-  { state: RootState } // Тип состояния Redux
+  void,
+  { unitId: string },
+  { state: RootState }
 >("settings/upsertSupplier ", async ({ unitId }, { getState }) => {
-  // Получение supplier из Redux-состояния
   const { supplier } = getState().settings;
-  let daysInSeconds;
+  const days = supplier.supplierTime ? +supplier.supplierTime?.days : 0;
 
-  if (supplier.supplierTime) {
-    daysInSeconds = parseInt(supplier.supplierTime.days, 10) * 86400;
-  }
-
-  const suppliers = { ...supplier, seconds_before_order: daysInSeconds };
+  const suppliers = {
+    ...supplier,
+    days_before_order: days,
+  };
   delete suppliers.supplierTime;
   if (supplier.id) {
     await putSupplier(unitId, suppliers, supplier.id); // Если id существует, обновляем
   } else {
     await createSupplier(unitId, suppliers); // Если id нет, создаем нового поставщика
   }
-  // await createSupplier(unitId, suppliers);
 });
 
 export const deleteSuplierRow = createAsyncThunk<
@@ -133,11 +130,10 @@ export const deleteSuplierRow = createAsyncThunk<
 });
 
 export const updatedSettings = createAsyncThunk<
-  void, // Что возвращает ваш thunk (в данном случае ничего, поэтому `void`)
-  { unitId: string }, // Тип параметра, передаваемого в thunk
-  { state: RootState } // Тип состояния Redux
+  void,
+  { unitId: string },
+  { state: RootState }
 >("settings/updatedRevisionsFrequency", async ({ unitId }, { getState }) => {
-  // Получение supplier из Redux-состояния
   const { data } = getState().settings;
 
   await putSettings(unitId, {
@@ -159,7 +155,7 @@ const initialState: UnitSettings = {
   supplier: {
     frequency_income: false,
     income_schedule: [],
-    seconds_before_order: 0,
+    days_before_order: 0,
     stock_type: null,
     stock_type_id: 0,
     supplier_id: "",

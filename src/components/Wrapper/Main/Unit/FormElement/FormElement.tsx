@@ -56,7 +56,7 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
       ) as Supplier;
       const supplierData = JSON.parse(JSON.stringify(supplier));
 
-      const daysInSeconds = editedSupplier.seconds_before_order || 0;
+      const daysInSeconds = editedSupplier.days_before_order || 0;
       const days = Math.floor(daysInSeconds / 86400);
 
       // Заменяем значения, не меняя названия ключей

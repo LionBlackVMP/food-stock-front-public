@@ -72,37 +72,8 @@ const getDay = (row: {
   return "";
 };
 
-const formatTimeToDaysAndHours = (seconds: number): string => {
-  const secondsInHour = 3600;
-  const secondsInDay = 86400;
-
-  const days = Math.floor(seconds / secondsInDay);
-  const hours = Math.floor((seconds % secondsInDay) / secondsInHour);
-
-  const daysText = getCorrectTextUnitSettings(days, "день", "дня", "дней");
-  const hoursText = getCorrectTextUnitSettings(hours, "час", "часа", "часов");
-
-  return getRemainingTimeText(days, hours, daysText, hoursText);
-};
-
-const getRemainingTimeText = (
-  days: number,
-  hours: number,
-  daysText: string,
-  hoursText: string,
-): string => {
-  const hoursShortText = hoursText.split(" ");
-  hoursShortText.splice(0, 1).join();
-
-  if (days > 0 && hours > 0) {
-    return ` ${daysText} и ${hoursShortText.join(" ")}`;
-  } else if (days > 0) {
-    return ` ${daysText}`;
-  } else if (hours > 0) {
-    return ` ${hoursText}`;
-  } else {
-    return "Заказать сегодня";
-  }
+const formatTimeToDaysAndHours = (days: number): string => {
+  return getCorrectTextUnitSettings(days, "день", "дня", "дней");
 };
 
 const getCorrectTextUnitSettings = (
@@ -129,10 +100,9 @@ const columns = [
     meta: { defaultSortOrder: "desc", sort: true },
   },
   {
-    id: "seconds_before_order",
+    id: "days_before_order",
     name: "Время до заказа поставки",
-    template: (item: any) =>
-      formatTimeToDaysAndHours(item.seconds_before_order),
+    template: (item: any) => formatTimeToDaysAndHours(item.days_before_order),
   },
   {
     id: "frequency_income",
