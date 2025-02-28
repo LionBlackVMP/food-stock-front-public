@@ -5,10 +5,15 @@ import { getAuth } from "./api/auth";
 import { fetchUnits } from "./redux/slices/dashboardSlice";
 import { useAppDispatch } from "./hooks/hooks";
 import { setTheme } from "./redux/slices/wrapperSlice";
+import { ErrorPage } from "./components/Wrapper/Main/ErrorPage";
 
 const App = () => {
   const dispatch = useAppDispatch();
   const [isLoading, setIsLoading] = useState(true);
+
+  if (window.location.pathname === "/error") {
+    return <ErrorPage />;
+  }
 
   useEffect(() => {
     dispatch(fetchUnits());
