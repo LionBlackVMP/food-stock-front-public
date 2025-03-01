@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Wrapper } from "./components/Wrapper";
 import { Header } from "./components/Wrapper/Header/Header";
 import { getAuth } from "./api/auth";
@@ -9,7 +9,6 @@ import { ErrorPage } from "./components/Wrapper/Main/ErrorPage";
 
 const App = () => {
   const dispatch = useAppDispatch();
-  const [isLoading, setIsLoading] = useState(true);
 
   if (window.location.pathname === "/error") {
     return <ErrorPage />;
@@ -23,13 +22,10 @@ const App = () => {
 
       const theme = auth?.data?.color_mode ? "light" : "dark";
       dispatch(setTheme(theme));
-      setIsLoading(false);
     };
 
     getAuthRes();
   }, [dispatch]);
-
-  if (isLoading) return <div>Loading...</div>;
 
   return (
     <Wrapper>

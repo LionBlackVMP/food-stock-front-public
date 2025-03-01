@@ -108,7 +108,7 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
           </h3>
         </Col>
         <Col s="4" className={styles.text}>
-          Выберете поставщикa:
+          Выберите поставщикa:
         </Col>
         <Col s="8" className={styles.select}>
           <Select

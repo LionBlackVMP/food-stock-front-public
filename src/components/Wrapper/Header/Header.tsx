@@ -1,5 +1,6 @@
 import { FC, useRef, useState } from "react";
 import {
+  ArrowRightFromSquare,
   Dots9,
   House,
   LifeRing,
@@ -11,13 +12,14 @@ import { Card, Container } from "@gravity-ui/uikit";
 
 import "./Header.scss";
 
-import { AsideHeader, MenuItem } from "@gravity-ui/navigation";
+import { AsideHeader, FooterItem, MenuItem } from "@gravity-ui/navigation";
 import { Link, Outlet } from "react-router-dom";
 import { HeaderContent } from "./HeaderContent";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { updateThemeOnServer } from "@/redux/slices/wrapperSlice";
 import { useAppDispatch } from "@/hooks/hooks";
+import Cookies from "js-cookie";
 
 enum Panel {
   Components = "components",
@@ -27,14 +29,40 @@ interface HeaderProps {
   multipleTooltip?: boolean;
   initialCompact?: boolean;
 }
+const style = {
+  height: "35px",
+  display: "flex",
+  alignItems: "center",
+  padding: "10px",
+  border: "1px solid rgba(54, 54, 54, 0.4)",
+  borderRadius: 0,
+};
 
+const linkStyle = {
+  textDecoration: "none",
+  color: "inherit",
+};
+
+const descriptionStyle = {
+  display: "flex",
+  justifyContent: "space-between",
+  width: "100%",
+};
 export const Header: FC<HeaderProps> = ({
   multipleTooltip = false,
   initialCompact = false,
 }) => {
+  const { theme } = useSelector((state: RootState) => state.wrapper);
+  const { data } = useSelector((state: RootState) => state.units);
+  const isAuthenticated = useSelector(
+    (state: RootState) => state.auth.isLoggedIn,
+  );
+
+  const dispatch = useAppDispatch();
   const ref = useRef<HTMLDivElement>(null);
   const [visiblePanel, setVisiblePanel] = useState<Panel>();
   const [compact, setCompact] = useState(initialCompact);
+  const isDark = theme === "dark";
   const [menuItems] = useState<MenuItem[]>([
     {
       id: "components",
@@ -71,43 +99,6 @@ export const Header: FC<HeaderProps> = ({
       },
     },
   ]);
-
-  const dispatch = useAppDispatch();
-  const theme = useSelector((state: RootState) => state.wrapper.theme);
-  const isDark = theme === "dark";
-  const { data } = useSelector((state: RootState) => state.units);
-
-  const getTheme = (count: number) => {
-    if (count === 0) return "success";
-    if (count > 0 && count <= 10) return "warning";
-    if (count > 10) return "danger";
-    return;
-  };
-
-  const style = {
-    height: "35px",
-    display: "flex",
-    alignItems: "center",
-    padding: "10px",
-    border: "1px solid rgba(54, 54, 54, 0.4)",
-    borderRadius: 0,
-  };
-
-  const linkStyle = {
-    textDecoration: "none",
-    color: "inherit",
-  };
-
-  const descriptionStyle = {
-    display: "flex",
-    justifyContent: "space-between",
-    width: "100%",
-  };
-
-  const handleCardClick = () => {
-    setVisiblePanel(undefined); // Закрываем панель после выбора элемента
-  };
-
   const subheaderItems = [
     {
       id: "theme-toggle", // Уникальный идентификатор
@@ -120,6 +111,22 @@ export const Header: FC<HeaderProps> = ({
       },
     },
   ];
+
+  const getTheme = (count: number) => {
+    if (count === 0) return "success";
+    if (count > 0 && count <= 10) return "warning";
+    if (count > 10) return "danger";
+    return;
+  };
+
+  const handleCardClick = () => {
+    setVisiblePanel(undefined); // Закрываем панель после выбора элемента
+  };
+
+  const handleLogout = () => {
+    Cookies.remove("auth");
+    window.location.reload();
+  };
 
   return (
     <div className="aside-header-showcase">
@@ -181,9 +188,23 @@ export const Header: FC<HeaderProps> = ({
             visible: visiblePanel === Panel.Components,
           },
         ]}
+        renderFooter={() =>
+          isAuthenticated ? (
+            <FooterItem
+              compact
+              item={{
+                id: "example",
+                title: "Выход из системы",
+                icon: ArrowRightFromSquare,
+                onItemClick: handleLogout,
+              }}
+            />
+          ) : null
+        }
         onClosePanel={() => setVisiblePanel(undefined)}
         onChangeCompact={(v) => setCompact(v)}
       />
     </div>
   );
 };
+//ArrowRightToSquare
