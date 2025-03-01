@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Wrapper } from "./components/Wrapper";
 import { Header } from "./components/Wrapper/Header/Header";
 import { getAuth } from "./api/auth";
@@ -9,6 +9,7 @@ import { ErrorPage } from "./components/Wrapper/Main/ErrorPage";
 
 const App = () => {
   const dispatch = useAppDispatch();
+  const [isLoading, setIsLoading] = useState(true);
 
   if (window.location.pathname === "/error") {
     return <ErrorPage />;
@@ -18,14 +19,23 @@ const App = () => {
     dispatch(fetchUnits());
 
     const getAuthRes = async () => {
-      const auth = await getAuth();
-
-      const theme = auth?.data?.color_mode ? "light" : "dark";
-      dispatch(setTheme(theme));
+      try {
+        const auth = await getAuth();
+        const theme = auth?.data?.color_mode ? "light" : "dark";
+        dispatch(setTheme(theme));
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setIsLoading(false);
+      }
     };
 
     getAuthRes();
   }, [dispatch]);
+
+  if (isLoading) {
+    return null; // или можно вернуть <Loader />, если есть компонент загрузки
+  }
 
   return (
     <Wrapper>
