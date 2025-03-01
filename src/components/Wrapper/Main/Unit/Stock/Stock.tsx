@@ -7,6 +7,7 @@ import {
   EndedProduct,
 } from "../../../../../redux/slices/unitSlice";
 import {
+  getMeasurementUnit,
   setCloseProducts,
   setEndedProducts,
   useAppDispatch,
@@ -51,7 +52,6 @@ export const Stock: FC<StockProps> = ({ products, isEnded }) => {
   };
 
   const renderNeighbourSearch = (productName: string) => (
-    // <div className={styles.checkAuction}>
     <Button
       width="max"
       view="normal"
@@ -60,7 +60,6 @@ export const Stock: FC<StockProps> = ({ products, isEnded }) => {
     >
       У соседей
     </Button>
-    // </div>
   );
 
   return (
@@ -68,6 +67,20 @@ export const Stock: FC<StockProps> = ({ products, isEnded }) => {
       {products.map((el, index) => {
         const isType1EndedProduct =
           "type" in el && el.type === 1 && "end_time" in el;
+        const closeEl = el as CloseProduct;
+        const endedEl = el as EndedProduct;
+
+        const renderProductDesciption = () => {
+          return isEnded
+            ? endedEl.reason
+            : `${closeEl.quantity} ${getMeasurementUnit(closeEl.measurement_unit)}`;
+        };
+
+        const renderProductTime = () => {
+          return isEnded
+            ? setEndedProducts(endedEl.end_time)
+            : setCloseProducts(Number(closeEl.days_before_end));
+        };
 
         return (
           <Card
@@ -78,17 +91,11 @@ export const Stock: FC<StockProps> = ({ products, isEnded }) => {
             size="l"
           >
             <div className={styles.itemName}>{el.name}</div>
-            {isEnded && (
-              <div className={styles.itemName}>
-                {(el as EndedProduct).reason}
-              </div>
-            )}
-            <div className={styles.itemStock}>
-              {isEnded
-                ? setEndedProducts((el as EndedProduct).end_time)
-                : setCloseProducts(
-                    Number((el as CloseProduct).days_before_end),
-                  )}
+            <div className={isEnded ? styles.itemName : styles.itemStock}>
+              {renderProductDesciption()}
+            </div>
+            <div className={isEnded ? styles.itemStock : styles.itemName}>
+              {renderProductTime()}
             </div>
             <div className={styles.checkAuction}>
               {!isType1EndedProduct && renderNeighbourSearch(el.name)}{" "}

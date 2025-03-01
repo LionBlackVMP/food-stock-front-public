@@ -8,21 +8,21 @@
 
 .itemName {
   flex: 50%;
-  min-width: 0; /* предотвращает сжатие */
+  min-width: 0;
 }
 
 .itemStock {
   flex: 35%;
-  min-width: 0; /* предотвращает сжатие */
+  min-width: 0;
 }
 
 .checkAuction {
   flex: 15%;
-  display: flex; /* Убедитесь, что содержимое выровнено по flex */
+  display: flex;
   justify-content: center; /* Центрируем кнопку по горизонтали */
   min-width: 100px; /* Минимальная ширина для элемента, чтобы он занимал место */
 }
 
 .checkAuction button {
-  display: block; /* Убедитесь, что кнопка занимает место */
+  display: block;
 }

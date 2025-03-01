@@ -21,6 +21,8 @@ export interface AlertType {
 export interface CloseProduct {
   days_before_end: number;
   name: string;
+  measurement_unit: string;
+  quantity: number;
 }
 
 export interface EndedProduct {

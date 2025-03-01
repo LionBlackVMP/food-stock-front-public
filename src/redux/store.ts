@@ -3,6 +3,7 @@ import { setupInterceptors } from "@/api/axiosInstance";
 
 import recentArrivals from "./slices/commonTables/recentArrivalsSlice";
 import neighborSearch from "./slices/commonTables/neighborSearchSlice";
+import clusterSearch from "./slices/commonTables/clusterSearchSlice";
 import stockOverview from "./slices/commonTables/stockOverviewSlice";
 import orderHelper from "./slices/commonTables/orderHelperSlice";
 import revisions from "./slices/commonTables/revisionsSlice";
@@ -26,6 +27,7 @@ export const store = configureStore({
     invoices,
     recentArrivals,
     neighborSearch,
+    clusterSearch,
   },
 });
 

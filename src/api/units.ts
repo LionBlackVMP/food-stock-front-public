@@ -116,3 +116,9 @@ export const getNeighborSearch = async (id: string) => {
 
   return response.data;
 };
+
+export const getclusterSearch = async (id: string) => {
+  const response = await axiosInstance.get(`unit/${id}/chain`);
+
+  return response.data;
+};

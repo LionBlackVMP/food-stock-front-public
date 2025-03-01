@@ -37,6 +37,11 @@ interface ButtonData {
 
 const buttonsData: ButtonData[] = [
   {
+    label: "Поиск по сети",
+    view: "outlined-action",
+    route: "/clustersearch",
+  },
+  {
     label: "Помощник заказа поставки",
     view: "outlined-action",
     route: "/orderhelper",
@@ -58,7 +63,6 @@ const buttonsData: ButtonData[] = [
     blank:
       "https://officemanager.dodopizza.ru/OfficeManager/StockDeliveryCalculation",
   },
-  { label: "Настройки", view: "outlined", route: "/settings" },
 ];
 
 const style: React.CSSProperties = {
@@ -240,6 +244,21 @@ export const UnitContent: FC = () => {
 
   return (
     <>
+      <Row space="2" style={{ marginBottom: "10px" }}>
+        <Col />
+        <Col s="12" l="4">
+          <Button
+            width="max"
+            view="outlined-action"
+            size="xl"
+            onClick={() => {
+              navigate(`/unit/${id}/settings`);
+            }}
+          >
+            Настройки
+          </Button>
+        </Col>
+      </Row>
       <Row space="2">
         {buttonsData.map(({ label, view, route, blank }) => (
           <Col s="12" m="6" l="2" key={route || blank}>

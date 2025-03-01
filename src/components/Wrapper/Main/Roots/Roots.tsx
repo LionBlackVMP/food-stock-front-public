@@ -18,6 +18,7 @@ import { Revisions } from "../Unit/Revisions";
 import { Invoices } from "../Unit/Invoices";
 import { Arrivals } from "../Unit/Arrivals";
 import { UnitContent } from "../Unit/UnitContent";
+import { ClusterSearch } from "../Unit/ClusterSearch";
 const auth = {
   path: "/auth",
   element: <Auth />,
@@ -72,6 +73,10 @@ const unit = {
     {
       path: "neighborsearch",
       element: <NeighborSearch />,
+    },
+    {
+      path: "clustersearch",
+      element: <ClusterSearch />,
     },
     {
       path: "stockoverview",
