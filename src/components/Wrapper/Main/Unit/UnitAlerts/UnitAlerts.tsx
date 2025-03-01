@@ -9,9 +9,6 @@ import {
 import { useNavigate, useParams } from "react-router-dom";
 import { useAppDispatch } from "@/hooks/hooks";
 
-const style = {
-  margin: "4px 4px 1px 14px",
-};
 export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -49,17 +46,19 @@ export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
   const renderButtons = (el: AlertType) => {
     if (el.buttons) {
       return (
-        <Flex gap="2" justifyContent="flex-end">
-          {el.buttons?.map((button) => (
-            <Alert.Action
-              key={button.id}
-              view="normal"
-              onClick={() => processAlertAction(el, button)}
-            >
-              {button.text}
-            </Alert.Action>
-          ))}
-        </Flex>
+        <>
+          <Flex gap="2" justifyContent="flex-end">
+            {el.buttons?.map((button) => (
+              <Alert.Action
+                key={button.id}
+                view="normal"
+                onClick={() => processAlertAction(el, button)}
+              >
+                {button.text}
+              </Alert.Action>
+            ))}
+          </Flex>
+        </>
       );
     } else {
       return <></>;
@@ -70,7 +69,8 @@ export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
       {alerts.map((el, index) => (
         <Col
           style={{
-            padding: "0px",
+            padding: "5px 7px 2px 12px",
+            whiteSpace: "pre-wrap",
           }}
           key={index}
           s="12"
@@ -83,7 +83,6 @@ export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
             theme={getAlertTheme(el.type)}
             message={el.text}
             {...(el.is_hideable ? { onClose: () => handleClose(el.id) } : {})}
-            style={style}
             actions={renderButtons(el)}
           />
         </Col>

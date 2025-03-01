@@ -19,23 +19,17 @@ const App = () => {
     dispatch(fetchUnits());
 
     const getAuthRes = async () => {
-      // try {
       const auth = await getAuth();
       const theme = auth?.data?.color_mode ? "light" : "dark";
       dispatch(setTheme(theme));
       setIsLoading(false);
-      // } catch (error) {
-      //   console.error(error);
-      // } finally {
-      //   setIsLoading(false);
-      // }
     };
 
     getAuthRes();
   }, [dispatch]);
 
   if (isLoading) {
-    return <div></div>; // или можно вернуть <Loader />, если есть компонент загрузки
+    return <div></div>; // <Loader />,
   }
 
   return (

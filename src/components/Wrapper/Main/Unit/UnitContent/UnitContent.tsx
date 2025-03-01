@@ -37,7 +37,7 @@ interface ButtonData {
 
 const buttonsData: ButtonData[] = [
   {
-    label: "Поиск по сети",
+    label: "Склад сети",
     view: "outlined-action",
     route: "/clustersearch",
   },
@@ -289,7 +289,7 @@ export const UnitContent: FC = () => {
                   ? "Здесь пока ничего нет, но вы держитесь"
                   : ""}
               </Col>
-              <Row space="2">
+              <Row space="2" style={{ marginTop: "0" }}>
                 <UnitAlerts alerts={filteredAlerts} />
               </Row>
             </Card>
