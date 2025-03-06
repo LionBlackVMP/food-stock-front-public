@@ -69,7 +69,7 @@ export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
       {alerts.map((el, index) => (
         <Col
           style={{
-            padding: "5px 7px 2px 12px",
+            padding: "5px 7px 0 11px",
             whiteSpace: "pre-wrap",
           }}
           key={index}

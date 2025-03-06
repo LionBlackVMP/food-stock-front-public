@@ -310,17 +310,16 @@ h3 {
   height: 100%;
 }
 
+.g-alert > .g-box.g-flex {
+  height: 100%;
+}
+
 .g-alert__text-content {
   flex-grow: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
-/* .g-box.g-flex {
-  flex-grow: 1; 
-  display: flex;
-  flex-direction: column;
-} */
 
 .g-alert__text-content {
   flex-grow: 1; /* Растягиваем текстовый контент */

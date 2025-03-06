@@ -101,13 +101,13 @@ export const Header: FC<HeaderProps> = ({
   ]);
   const subheaderItems = [
     {
-      id: "theme-toggle", // Уникальный идентификатор
-      title: "Сменить тему", // Название элемента
-      icon: isDark ? Sun : Moon, // Иконка (в зависимости от темы)
-      current: false, // Флаг для того, чтобы показывать текущий элемент (здесь можно оставить false, если это не требуется)
+      id: "theme-toggle",
+      title: "Сменить тему",
+      icon: isDark ? Sun : Moon,
+      current: false,
       onItemClick: () => {
         const newTheme = isDark ? "light" : "dark";
-        dispatch(updateThemeOnServer(newTheme)); // Отправляем новый цвет на сервер
+        dispatch(updateThemeOnServer(newTheme));
       },
     },
   ];
@@ -120,7 +120,7 @@ export const Header: FC<HeaderProps> = ({
   };
 
   const handleCardClick = () => {
-    setVisiblePanel(undefined); // Закрываем панель после выбора элемента
+    setVisiblePanel(undefined);
   };
 
   const handleLogout = () => {
@@ -151,9 +151,7 @@ export const Header: FC<HeaderProps> = ({
           </>
         )}
         subheaderItems={subheaderItems}
-        //footerItems={footerItems} // Добавляем нижнее меню
         headerDecoration
-        //onMenuItemsChanged={setMenuItems}
         menuItems={menuItems}
         compact={compact}
         multipleTooltip={multipleTooltip}
