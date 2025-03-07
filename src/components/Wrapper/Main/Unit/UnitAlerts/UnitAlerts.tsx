@@ -8,6 +8,7 @@ import {
 } from "../../../../../redux/slices/unitSlice";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAppDispatch } from "@/hooks/hooks";
+import { setActiveTab } from "@/redux/slices/headerSlice";
 
 export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
   const { id } = useParams();
@@ -30,6 +31,7 @@ export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
 
   const processAlertAction = (el: AlertType, button: ButtonItem) => {
     if (button.is_inventory_stock) {
+      dispatch(setActiveTab("stockoverview"));
       navigate(`/unit/${id}/stockoverview`);
     } else if (button.external_link) {
       window.open(button.external_link, "_blank");

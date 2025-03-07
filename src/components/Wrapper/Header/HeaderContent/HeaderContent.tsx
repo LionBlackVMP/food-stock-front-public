@@ -1,4 +1,5 @@
 import { RootState } from "@/redux/store";
+import { setActiveTab } from "@/redux/slices/headerSlice"; // Импортируем экшен
 import {
   CSSProperties,
   Col,
@@ -7,9 +8,10 @@ import {
   TabList,
   TabProvider,
 } from "@gravity-ui/uikit";
-import { FC, useState } from "react";
-import { useSelector } from "react-redux";
+import { FC, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
+import { getPageUrl } from "@/hooks/hooks";
 
 const tabStyle: CSSProperties = {
   padding: "8px 12px",
@@ -45,66 +47,21 @@ const style = {
   flex: "1 1 auto",
 };
 
-const tabs = [
-  {
-    label: "Страница подразделения",
-    route: "/",
-    value: "",
-  },
-  {
-    label: "Склад сети",
-    route: "/clustersearch",
-    value: "clustersearch",
-  },
-  {
-    label: "Помощник заказа поставки",
-    route: "/orderhelper",
-    value: "orderhelper",
-  },
-  {
-    label: "Последние приходы",
-    route: "/recentarrivals",
-    value: "recentarrivals",
-  },
-  {
-    label: "Складские остатки",
-    route: "/stockoverview",
-    value: "stockoverview",
-  },
-  {
-    label: "Последние ревизии",
-    route: "/revisions",
-    value: "revisions",
-  },
-  {
-    label: "Калькулятор заказа",
-    value: "calculator",
-    blank:
-      "https://officemanager.dodopizza.ru/OfficeManager/StockDeliveryCalculation",
-  },
-  {
-    label: "График поставок и ревизий",
-    route: "/settings",
-    value: "settings",
-  },
-];
-
 export const HeaderContent: FC = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { activeTab, tabs } = useSelector((state: RootState) => state.header);
   const data = useSelector((state: RootState) => state.units.data);
+
   const unit = data.find((el) => el.id === id);
 
-  const getPageUrl = () => {
-    const url = window.location.href;
-    const regex = new RegExp(`/unit/${id}/([^/]+)`);
-    return url.match(regex)?.[1] ?? "";
-  };
+  useEffect(() => {
+    if (id) dispatch(setActiveTab(getPageUrl(id)));
+  }, [dispatch, id]);
 
-  const [activeTab, setActiveTab] = useState(getPageUrl());
-
-  const neRabotayushajaParasha2 = (value: string) => {
-    setActiveTab(value);
+  const changeActiveTab = (value: string) => {
+    dispatch(setActiveTab(value));
 
     const tab = tabs.find((el) => el.value === value);
 
@@ -121,7 +78,7 @@ export const HeaderContent: FC = () => {
         {unit ? (
           <>
             <h2 style={title}>{unit.name}</h2>
-            <TabProvider value={activeTab} onUpdate={neRabotayushajaParasha2}>
+            <TabProvider value={activeTab} onUpdate={changeActiveTab}>
               <TabList style={tabListStyle}>
                 {tabs.map((tab) => (
                   <div style={tabContainerStyle} key={tab.value}>

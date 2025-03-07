@@ -8,9 +8,10 @@ import stockOverview from "./slices/commonTables/stockOverviewSlice";
 import orderHelper from "./slices/commonTables/orderHelperSlice";
 import revisions from "./slices/commonTables/revisionsSlice";
 import settings from "./slices/unitSettingsSlice";
-import wrapper from "./slices/wrapperSlice";
 import invoices from "./slices/invoicesSlice";
+import wrapper from "./slices/wrapperSlice";
 import units from "./slices/dashboardSlice";
+import header from "./slices/headerSlice";
 import unit from "./slices/unitSlice";
 import auth from "./slices/authSlice";
 
@@ -28,6 +29,7 @@ export const store = configureStore({
     recentArrivals,
     neighborSearch,
     clusterSearch,
+    header,
   },
 });
 

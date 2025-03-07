@@ -4,6 +4,7 @@ import { ActionCreatorWithPayload } from "@reduxjs/toolkit";
 import { PaginationState } from "@/redux/slices/commonTables/tableSlice";
 import moment from "moment";
 import debounce from "lodash.debounce";
+import { useEffect, useRef } from "react";
 
 export const useAppDispatch = () => useDispatch<AppDispatch>();
 
@@ -211,7 +212,12 @@ export const getSortedData = (
   return sortedData;
 };
 
-import { useEffect, useRef } from "react";
+export const getPageUrl = (id: string) => {
+  const url = window.location.href;
+  const regex = new RegExp(`/unit/${id}/([^/]+)`);
+  return url.match(regex)?.[1] ?? "";
+};
+
 interface UseResizeProps {
   pagination: any;
   filteredData: any[];

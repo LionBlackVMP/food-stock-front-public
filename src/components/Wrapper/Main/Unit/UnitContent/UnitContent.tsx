@@ -63,7 +63,7 @@ export const UnitContent: FC = () => {
   useEffect(() => {
     dispatch(setFilteredEndedProducts());
   }, [endedPagination, unit]);
-
+  console.log(unit);
   const handlePaginationUpdate = (
     type: string,
     page: number,
@@ -119,6 +119,8 @@ export const UnitContent: FC = () => {
     {
       title: "Продукты в стопе",
       description: "Все ингредиенты и продукты, которые поставлены в стоп",
+      productsUpdateTime: unit.stop_products_update,
+      ingredientsUpdateTime: unit.stops_ingredients_update,
       products: filteredEndedProducts,
       isEnded: true,
       paginationType: "ended",
@@ -236,6 +238,7 @@ export const UnitContent: FC = () => {
               unit?.alerts.length,
             )}
         </Col>
+
         {cardConfig.map(
           (
             {
@@ -246,14 +249,39 @@ export const UnitContent: FC = () => {
               paginationType,
               pagination,
               totalItems,
+              productsUpdateTime,
+              ingredientsUpdateTime,
             },
             index,
           ) => (
             <Col s="12" l="6" key={index}>
               <Card view="clear" style={style}>
                 <Card view="clear">
-                  <Col style={titleStyle}>{title}</Col>
-                  <Col style={descriptionStyle}>{description}</Col>
+                  <Col s="12" style={titleStyle}>
+                    {title}
+                  </Col>
+                  <Col s="12" style={descriptionStyle}>
+                    {description}
+                  </Col>
+                  <Row space="0">
+                    <Col
+                      s="12"
+                      l="6"
+                      style={{ ...descriptionStyle, textAlign: "left" }}
+                    >
+                      {isEnded &&
+                        "Данные ингредиентов обновлены: " +
+                          ingredientsUpdateTime}
+                    </Col>
+                    <Col
+                      s="12"
+                      l="6"
+                      style={{ ...descriptionStyle, textAlign: "right" }}
+                    >
+                      {isEnded &&
+                        "Данные продуктов обновлены: " + productsUpdateTime}
+                    </Col>
+                  </Row>
                   <Stock products={products} isEnded={isEnded} />
                 </Card>
                 <Col s="12">
