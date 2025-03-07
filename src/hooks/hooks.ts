@@ -211,25 +211,107 @@ export const getSortedData = (
   return sortedData;
 };
 
+import { useEffect, useRef } from "react";
+interface UseResizeProps {
+  pagination: any;
+  filteredData: any[];
+  setPagination: any;
+  dispatch: AppDispatch;
+  rowHeight?: number;
+  setPageSize: (size: number) => any; // Функция, а не void!
+}
+
+export const useResizeHandler = ({
+  pagination,
+  filteredData,
+  setPagination,
+  dispatch,
+  rowHeight = 41,
+  setPageSize,
+}: UseResizeProps) => {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const descriptionRef = useRef<HTMLDivElement | null>(null);
+  const bottomRef = useRef<HTMLDivElement | null>(null);
+  // console.log(1);
+
+  const handleResize = () => {
+    if (cardRef.current && descriptionRef.current && bottomRef.current) {
+      const cardHeight = cardRef.current.getBoundingClientRect().height;
+      const bottomHeight = bottomRef.current.getBoundingClientRect().height;
+      const descriptionHeight =
+        descriptionRef.current.getBoundingClientRect().height;
+
+      const availableHeight =
+        cardHeight - bottomHeight - descriptionHeight - 70;
+      resizeChanged(
+        pagination,
+        filteredData,
+        setPagination,
+        dispatch,
+        rowHeight,
+        availableHeight,
+      );
+    }
+  };
+
+  useEffect(() => {
+    console.log(pagination);
+    const debouncedResizeHandler = debounce(handleResize, 200);
+
+    debouncedResizeHandler(); // Запуск при монтировании
+    window.addEventListener("resize", debouncedResizeHandler);
+
+    return () => {
+      window.removeEventListener("resize", debouncedResizeHandler);
+      debouncedResizeHandler.cancel();
+    };
+  }, [pagination]);
+
+  useEffect(() => {
+    if (cardRef.current && descriptionRef.current && bottomRef.current) {
+      const currentHeight = cardRef.current.getBoundingClientRect().height;
+      const bottomHeight = bottomRef.current.getBoundingClientRect().height;
+      const descriptionHeight =
+        descriptionRef.current.getBoundingClientRect().height;
+
+      console.log(currentHeight, bottomHeight, descriptionHeight);
+
+      const availableHeight =
+        currentHeight - 20 - bottomHeight - descriptionHeight - 50;
+
+      dispatch(setPageSize(availableHeight));
+    }
+  }, [cardRef, descriptionRef, bottomRef]);
+  return { cardRef, descriptionRef, bottomRef };
+};
 // Функция для расчета количества строк на странице в зависимости от высоты окна
-export const calculatePageSize = (rowHeight: number) => {
-  let windowHeight = window.innerHeight;
-  const minHeight = 500;
-  // Если высота окна меньше минимальной, принудительно устанавливаем windowHeight = 500
-  if (windowHeight < minHeight) {
-    windowHeight = 500;
-  }
+export const calculatePageSize = (
+  rowHeight: number,
+  availableHeight?: number,
+) => {
+  if (availableHeight) {
+    // console.log(availableHeight);
+    return Math.floor(availableHeight / rowHeight);
+  } else {
+    let windowHeight = window.innerHeight;
+    const minHeight = 500;
 
-  let vh = 60;
+    if (windowHeight < minHeight) {
+      windowHeight = 500;
+    }
 
-  if (windowHeight > 1000) {
-    vh = 65;
+    let vh = 60;
+
+    if (windowHeight > 1000) {
+      vh = 65;
+    }
+    if (windowHeight < 720) {
+      vh = 55;
+    }
+
+    const containerHeight = (windowHeight * vh) / 100; // Высота контейнера (vh)
+    return Math.floor(containerHeight / rowHeight); // Количество строк, которые помещаются
   }
-  if (windowHeight < 720) {
-    vh = 55;
-  }
-  const containerHeight = (windowHeight * vh) / 100; // Высота контейнера (vh)
-  return Math.floor(containerHeight / rowHeight); // Количество строк, которые помещаются
 };
 
 export const resizeChanged = <T extends PaginationState>(
@@ -238,40 +320,55 @@ export const resizeChanged = <T extends PaginationState>(
   setPagination: ActionCreatorWithPayload<T, string>,
   dispatch: AppDispatch,
   rowHeight = 40,
-  fromTable = true,
+  availableHeight: number,
 ) => {
-  const handleResize = debounce(() => {
-    // Вычисляем количество элементов на странице
-    const pageSize = calculatePageSize(rowHeight);
-    const startIndex = (pagination.page - 1) * pagination.pageSize;
+  const pageSize = calculatePageSize(rowHeight, availableHeight);
+  const startIndex = (pagination.page - 1) * pageSize;
 
+  // Рассчитываем максимальную страницу
+  const maxPage = Math.ceil(filteredData.length / pageSize);
+
+  // Если текущая страница больше максимальной, устанавливаем последнюю страницу
+  if (pagination.page > maxPage) {
+    dispatch(
+      setPagination({
+        ...pagination,
+        page: maxPage, // Переходим на последнюю страницу
+        pageSize, // Обновляем pageSize
+      }),
+    );
+  } else {
+    // Проверяем, если текущая страница выходит за пределы данных после изменения pageSize
     if (startIndex >= filteredData.length && pagination.page > 1) {
+      // Переходим на предыдущую страницу, если текущая недоступна
       dispatch(
         setPagination({
           ...pagination,
-          page: pagination.page - 1,
+          page: pagination.page - 1, // Переходим на предыдущую страницу
+          pageSize, // Обновляем pageSize
         }),
       );
     } else {
+      // Обновляем только pageSize, если текущая страница доступна
       dispatch(
         setPagination({
           ...pagination,
-          pageSize,
+          pageSize, // Обновляем только pageSize
         }),
       );
     }
-  }, 200);
+  }
 
-  window.addEventListener("resize", handleResize);
-
-  const startIndex = (pagination.page - 1) * pagination.pageSize;
-
-  if (fromTable && startIndex >= filteredData.length && pagination.page > 1)
-    dispatch(setPagination({ ...pagination, page: pagination.page - 1 }));
-
-  return () => {
-    window.removeEventListener("resize", handleResize);
-  };
+  // Если данных нет на текущей странице, переходим на первую доступную страницу
+  if (filteredData.length === 0) {
+    dispatch(
+      setPagination({
+        ...pagination,
+        page: 1, // Переходим на первую страницу, если данных нет
+        pageSize, // Обновляем pageSize
+      }),
+    );
+  }
 };
 
 export const formatPhoneNumber = (phone: string): string => {

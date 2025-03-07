@@ -91,6 +91,7 @@ export const {
   setfilteredData,
   setSortedData,
   clearFetchStatus,
+  setPageSize,
 } = stockOverviewSlice.actions;
 
 export default stockOverviewSlice.reducer;

@@ -10,7 +10,7 @@ import {
   withTableSorting,
 } from "@gravity-ui/uikit";
 import { FC, useEffect, useMemo } from "react";
-//import { useNavigate, useParams } from "react-router-dom";
+
 import { useParams } from "react-router-dom";
 
 import styles from "./ClusterSearch.module.scss";
@@ -19,13 +19,14 @@ import { useSelector } from "react-redux";
 import {
   formatPhoneNumber,
   getMeasurementUnit,
-  resizeChanged,
   setCloseProducts,
   setColor,
   useAppDispatch,
+  useResizeHandler,
 } from "@/hooks/hooks";
 import {
   fetchClusterSearch,
+  setPageSize,
   setPagination,
   setSearchQuery,
   setSortedData,
@@ -49,17 +50,13 @@ export const ClusterSearch: FC = () => {
   useEffect(() => {
     if (id) dispatch(fetchClusterSearch(id));
   }, [dispatch, id]);
-
-  useEffect(() => {
-    const cleanup = resizeChanged(
-      pagination,
-      filteredData,
-      setPagination,
-      dispatch,
-    );
-    return cleanup;
-  }, [pagination, filteredData, setPagination, dispatch]);
-
+  const { cardRef, descriptionRef, bottomRef } = useResizeHandler({
+    pagination,
+    filteredData,
+    setPagination,
+    dispatch,
+    setPageSize,
+  });
   const paginatedData = useMemo(() => {
     const startIndex = (pagination.page - 1) * pagination.pageSize;
     return filteredData.slice(startIndex, startIndex + pagination.pageSize);
@@ -137,36 +134,39 @@ export const ClusterSearch: FC = () => {
     <>
       <Row space="2">
         <Col s="12">
-          <Card className="cardContainer">
+          <Card className="cardContainer" ref={cardRef}>
             <div>
-              <h2 style={{ textAlign: "left" }}>Склад сети</h2>
-              <Col s="12" m="6">
-                <TextG color="secondary">
-                  В данном разделе вы можете просмотреть склад всей своей сети
-                  для поиска или анализа остатков всего сырья во всех пиццериях.
-                </TextG>
-              </Col>
-
-              <Row
-                space="2"
-                style={{
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "10px 0",
-                }}
-              >
-                <Col s="6" m="6" l="6">
-                  <TextInput
-                    className={styles.search}
-                    size="l"
-                    hasClear
-                    placeholder="Поиск по имени"
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => handleSearchChange(e.target.value)}
-                  />
+              <div ref={descriptionRef}>
+                <h2 style={{ textAlign: "left" }}>Склад сети</h2>
+                <Col s="12" m="6">
+                  <TextG color="secondary">
+                    В данном разделе вы можете просмотреть склад всей своей сети
+                    для поиска или анализа остатков всего сырья во всех
+                    пиццериях.
+                  </TextG>
                 </Col>
-              </Row>
+
+                <Row
+                  space="2"
+                  style={{
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "10px 0",
+                  }}
+                >
+                  <Col s="6" m="6" l="6">
+                    <TextInput
+                      className={styles.search}
+                      size="l"
+                      hasClear
+                      placeholder="Поиск по имени"
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => handleSearchChange(e.target.value)}
+                    />
+                  </Col>
+                </Row>
+              </div>
 
               <MyTable
                 data={paginatedData}
@@ -175,7 +175,7 @@ export const ClusterSearch: FC = () => {
                 width="max"
               />
             </div>
-            <div>
+            <div ref={bottomRef}>
               <Row
                 space="2"
                 style={{ marginTop: "auto", alignItems: "center" }}

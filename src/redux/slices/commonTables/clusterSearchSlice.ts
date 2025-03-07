@@ -25,6 +25,7 @@ export const {
   deleteSelectedRows,
   setfilteredData,
   setSortedData,
+  setPageSize,
 } = clusterSearchSlice.actions;
 
 export default clusterSearchSlice.reducer;

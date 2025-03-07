@@ -20,13 +20,14 @@ import { useSelector } from "react-redux";
 import {
   getFormattedCurrency,
   removeSecondsFromDate,
-  resizeChanged,
   setColor,
   useAppDispatch,
+  useResizeHandler,
 } from "@/hooks/hooks";
 import {
   fetchRecentArrivals,
   setDateRange,
+  setPageSize,
   setPagination,
   setSortedData,
   setfilteredData,
@@ -42,7 +43,7 @@ export const RecentArrivals: FC = () => {
     (state: RootState) => state.recentArrivals,
   );
   const [sum, setSum] = useState(0);
-  const [calendarVisible, setCalendarVisible] = useState(false); // Состояние для модального окна
+  const [calendarVisible, setCalendarVisible] = useState(false);
 
   useEffect(() => {
     if (id) dispatch(fetchRecentArrivals(id));
@@ -71,16 +72,14 @@ export const RecentArrivals: FC = () => {
     dispatch(setPagination({ ...pagination, page }));
   };
 
-  useEffect(() => {
-    const cleanup = resizeChanged(
-      pagination,
-      filteredData,
-      setPagination,
-      dispatch,
-      55,
-    );
-    return cleanup;
-  }, [pagination, filteredData, setPagination, dispatch]);
+  const { cardRef, descriptionRef, bottomRef } = useResizeHandler({
+    pagination,
+    filteredData,
+    setPagination,
+    dispatch,
+    rowHeight: 51,
+    setPageSize,
+  });
 
   const paginatedData = useMemo(() => {
     const { page, pageSize } = pagination;
@@ -163,42 +162,43 @@ export const RecentArrivals: FC = () => {
       <Row space="2">
         <Col />
         <Col s="12" xxl="10" xxxl="8">
-          <Card className="cardContainer">
+          <Card className="cardContainer" ref={cardRef}>
             <div>
-              <h2 style={{ textAlign: "left" }}>Последние приходы</h2>
-              <Row space="0">
-                <TextG color="secondary">
-                  Контролируйте последние приходы пиццерии.
-                </TextG>
-              </Row>
-              <Row
-                space="2"
-                style={{
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "20px 0",
-                }}
-              >
-                <Col s="6" m="4" xxl="3">
-                  <Button
-                    width="max"
-                    view="outlined-action"
-                    size="l"
-                    onClick={() => setCalendarVisible(true)} // Открытие модального окна
-                  >
-                    Выбрать период
-                  </Button>
-                </Col>
-                <Col
-                  s="6"
-                  m="8"
-                  xxl="9"
-                  style={{ textAlign: "right", opacity: 0.5 }}
+              <div ref={descriptionRef}>
+                <h2 style={{ textAlign: "left" }}>Последние приходы</h2>
+                <Row space="0">
+                  <TextG color="secondary">
+                    Контролируйте последние приходы пиццерии.
+                  </TextG>
+                </Row>
+                <Row
+                  space="2"
+                  style={{
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "20px 0",
+                  }}
                 >
-                  Данные обновлены: {lastUpdate}
-                </Col>
-              </Row>
-
+                  <Col s="6" m="4" xxl="3">
+                    <Button
+                      width="max"
+                      view="outlined-action"
+                      size="l"
+                      onClick={() => setCalendarVisible(true)} // Открытие модального окна
+                    >
+                      Выбрать период
+                    </Button>
+                  </Col>
+                  <Col
+                    s="6"
+                    m="8"
+                    xxl="9"
+                    style={{ textAlign: "right", opacity: 0.5 }}
+                  >
+                    Данные обновлены: {lastUpdate}
+                  </Col>
+                </Row>
+              </div>
               <MyTable
                 data={paginatedData}
                 columns={columns}
@@ -206,7 +206,7 @@ export const RecentArrivals: FC = () => {
                 onSortStateChange={sortValues}
               />
             </div>
-            <div>
+            <div ref={bottomRef}>
               <Row
                 space="2"
                 style={{ marginTop: "auto", alignItems: "center" }}

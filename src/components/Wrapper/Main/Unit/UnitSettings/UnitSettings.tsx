@@ -29,15 +29,16 @@ import {
   setIsDaily,
   setIsMonthly,
   setIsWeekly,
+  setPageSize,
   setPagination,
   setSearchQuery,
   setSortedData,
   setfilteredData,
   updatedSettings,
 } from "@/redux/slices/unitSettingsSlice";
-//import { useNavigate, useParams } from "react-router-dom";
+
 import { useParams } from "react-router-dom";
-import { resizeChanged, useAppDispatch } from "@/hooks/hooks";
+import { useAppDispatch, useResizeHandler } from "@/hooks/hooks";
 import { Instruction } from "../Instruction";
 
 const MyTable = withTableSorting(withTableActions(Table));
@@ -181,15 +182,14 @@ export const UnitSettings: FC = () => {
     dispatch(setPagination({ ...pagination, page }));
   };
 
-  useEffect(() => {
-    const cleanup = resizeChanged(
-      pagination,
-      filteredData,
-      setPagination,
-      dispatch,
-    );
-    return cleanup;
-  }, [pagination, filteredData, setPagination, dispatch]);
+  const { cardRef, descriptionRef, bottomRef } = useResizeHandler({
+    pagination,
+    filteredData,
+    setPagination,
+    dispatch,
+    rowHeight: 44,
+    setPageSize,
+  });
 
   const paginatedData = useMemo(() => {
     const startIndex = (pagination.page - 1) * pagination.pageSize;
@@ -304,72 +304,77 @@ export const UnitSettings: FC = () => {
         <Col s="12">
           <Row space="2">
             <Col s="12" xxxl="8">
-              <Card className="cardContainer" theme={cardTheme.suppliers}>
+              <Card
+                className="cardContainer"
+                ref={cardRef}
+                theme={cardTheme.suppliers}
+              >
                 <div>
-                  <h2 style={{ textAlign: "left" }}>
-                    Настройка графика поставок
-                  </h2>
-                  <Row
-                    space="2"
-                    style={{
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "10px 0",
-                    }}
-                  >
-                    <Col />
-                  </Row>
-                  <Row
-                    space="2"
-                    style={{
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "10px 0",
-                    }}
-                  >
-                    <Col s="6" m="6" l="3">
-                      <TextInput
-                        size="xl"
-                        hasClear
-                        placeholder="Поиск по поставщику"
-                        type="text"
-                        value={searchQuery}
-                        onChange={(e) => handleSearchChange(e.target.value)}
-                      />
-                    </Col>
-                    <Col m="6" l="3">
-                      <Button
-                        width="max"
-                        view="outlined-info"
-                        size="xl"
-                        onClick={() => setOpenInstruction(true)}
-                      >
-                        Инструкция
-                      </Button>
-                    </Col>
-                    {openInstruction && (
-                      <Modal
-                        open={openInstruction}
-                        onClose={() => setOpenInstruction(false)}
-                      >
-                        <Instruction
-                          onClose={() => setOpenInstruction(false)}
+                  <div ref={descriptionRef}>
+                    <h2 style={{ textAlign: "left" }}>
+                      Настройка графика поставок
+                    </h2>
+                    <Row
+                      space="2"
+                      style={{
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        padding: "10px 0",
+                      }}
+                    >
+                      <Col />
+                    </Row>
+                    <Row
+                      space="2"
+                      style={{
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        padding: "10px 0",
+                      }}
+                    >
+                      <Col s="6" m="6" l="3">
+                        <TextInput
+                          size="xl"
+                          hasClear
+                          placeholder="Поиск по поставщику"
+                          type="text"
+                          value={searchQuery}
+                          onChange={(e) => handleSearchChange(e.target.value)}
                         />
-                      </Modal>
-                    )}
-                    <Col />
-                    <Col m="12" l="4" xl="3" style={{ textAlign: "right" }}>
-                      <Button
-                        width="max"
-                        view="outlined-success"
-                        size="xl"
-                        onClick={() => setOpen(true)}
-                      >
-                        Добавить поставщика
-                      </Button>
-                    </Col>
-                  </Row>
-
+                      </Col>
+                      <Col m="6" l="3">
+                        <Button
+                          width="max"
+                          view="outlined-info"
+                          size="xl"
+                          onClick={() => setOpenInstruction(true)}
+                        >
+                          Инструкция
+                        </Button>
+                      </Col>
+                      {openInstruction && (
+                        <Modal
+                          open={openInstruction}
+                          onClose={() => setOpenInstruction(false)}
+                        >
+                          <Instruction
+                            onClose={() => setOpenInstruction(false)}
+                          />
+                        </Modal>
+                      )}
+                      <Col />
+                      <Col m="12" l="4" xl="3" style={{ textAlign: "right" }}>
+                        <Button
+                          width="max"
+                          view="outlined-success"
+                          size="xl"
+                          onClick={() => setOpen(true)}
+                        >
+                          Добавить поставщика
+                        </Button>
+                      </Col>
+                    </Row>
+                  </div>
                   <MyTable
                     data={paginatedData}
                     columns={columns}
@@ -390,7 +395,7 @@ export const UnitSettings: FC = () => {
                     </Modal>
                   )}
                 </div>
-                <div>
+                <div ref={bottomRef}>
                   <Row
                     space="2"
                     style={{ marginTop: "auto", alignItems: "center" }}

@@ -11,19 +11,20 @@ import {
   withTableSorting,
 } from "@gravity-ui/uikit";
 import { FC, useEffect, useMemo, useState } from "react";
-//import { useNavigate, useParams } from "react-router-dom";
+
 import { useParams } from "react-router-dom";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import {
   removeSecondsFromDate,
-  resizeChanged,
   useAppDispatch,
+  useResizeHandler,
 } from "@/hooks/hooks";
 
 import {
   fetchRevisions,
   setDateRange,
+  setPageSize,
   setPagination,
   setSortedData,
   setfilteredData,
@@ -63,15 +64,13 @@ export const Revisions: FC = () => {
     dispatch(setPagination({ ...pagination, page }));
   };
 
-  useEffect(() => {
-    const cleanup = resizeChanged(
-      pagination,
-      filteredData,
-      setPagination,
-      dispatch,
-    );
-    return cleanup;
-  }, [pagination, filteredData, setPagination, dispatch]);
+  const { cardRef, descriptionRef, bottomRef } = useResizeHandler({
+    pagination,
+    filteredData,
+    setPagination,
+    dispatch,
+    setPageSize,
+  });
 
   const paginatedData = useMemo(() => {
     const { page, pageSize } = pagination;
@@ -154,50 +153,55 @@ export const Revisions: FC = () => {
       <Row space="2">
         <Col />
         <Col l="12" xl="11" xxl="10" xxxl="7">
-          <Card className="cardContainer">
+          <Card className="cardContainer" ref={cardRef}>
             <div>
-              <h2 style={{ textAlign: "left" }}>Последние ревизии</h2>
-              <Row
-                space="2"
-                style={{ alignItems: "right", justifyContent: "space-between" }}
-              >
-                <Col s="12" m="6">
-                  <TextG color="secondary">
-                    <TextG color="warning">Желтым</TextG> - отмечены те ревизии,
-                    где дата редактирования ревизии слишком сильно отличается от
-                    даты завершения ревизии или не редактировалось вовсе.
-                  </TextG>
-                </Col>
-              </Row>
-              <Row
-                space="2"
-                style={{
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "20px 0",
-                }}
-              >
-                <Col s="6" m="4" xxl="3">
-                  <Button
-                    width="max"
-                    view="outlined-action"
-                    size="l"
-                    onClick={() => setCalendarVisible(true)} // Открытие модального окна
-                  >
-                    Выбрать период
-                  </Button>
-                </Col>
-
-                <Col
-                  s="6"
-                  m="8"
-                  xxl="9"
-                  style={{ textAlign: "right", opacity: 0.5 }}
+              <div ref={descriptionRef}>
+                <h2 style={{ textAlign: "left" }}>Последние ревизии</h2>
+                <Row
+                  space="2"
+                  style={{
+                    alignItems: "right",
+                    justifyContent: "space-between",
+                  }}
                 >
-                  Данные обновлены: {lastUpdate}
-                </Col>
-              </Row>
+                  <Col s="12" m="6">
+                    <TextG color="secondary">
+                      <TextG color="warning">Желтым</TextG> - отмечены те
+                      ревизии, где дата редактирования ревизии слишком сильно
+                      отличается от даты завершения ревизии или не
+                      редактировалось вовсе.
+                    </TextG>
+                  </Col>
+                </Row>
+                <Row
+                  space="2"
+                  style={{
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "20px 0",
+                  }}
+                >
+                  <Col s="6" m="4" xxl="3">
+                    <Button
+                      width="max"
+                      view="outlined-action"
+                      size="l"
+                      onClick={() => setCalendarVisible(true)} // Открытие модального окна
+                    >
+                      Выбрать период
+                    </Button>
+                  </Col>
 
+                  <Col
+                    s="6"
+                    m="8"
+                    xxl="9"
+                    style={{ textAlign: "right", opacity: 0.5 }}
+                  >
+                    Данные обновлены: {lastUpdate}
+                  </Col>
+                </Row>
+              </div>
               <MyTable
                 data={paginatedData}
                 columns={columns}
@@ -205,7 +209,7 @@ export const Revisions: FC = () => {
                 onSortStateChange={sortValues}
               />
             </div>
-            <div>
+            <div ref={bottomRef}>
               <Row
                 space="2"
                 style={{ marginTop: "auto", alignItems: "center" }}
@@ -218,28 +222,7 @@ export const Revisions: FC = () => {
                     onUpdate={handlePageChange}
                   />
                 </Col>
-                <Col s="12" m="6" style={{ textAlign: "right" }}>
-                  {/* <Card
-                                        theme="info"
-                                        size="l"
-                                        style={{
-                                            width: '200px',
-                                            height: 'auto',
-                                            padding: '10px',
-                                            marginLeft: 'auto',
-                                            display: 'flex',
-                                            justifyContent: 'center',
-                                            alignItems: 'center',
-                                            textAlign: 'center',
-                                        }}
-                                    >
-                                        {filteredData[0]?.currency &&
-                                            getFormattedCurrency(
-                                                summ ?? 0,
-                                                filteredData[0].currency,
-                                            )}
-                                    </Card> */}
-                </Col>
+                <Col s="12" m="6" style={{ textAlign: "right" }}></Col>
               </Row>
             </div>
           </Card>
@@ -253,21 +236,6 @@ export const Revisions: FC = () => {
               handleSearchChange(value);
             }}
           />
-          {/* <Button
-                  width="max"
-                  view="outlined-action"
-                  size="m"
-                  onClick={() => {
-                    dispatch(
-                      setDateRange({
-                        start: { _timestamp: 0 },
-                        end: { _timestamp: 0 },
-                      }),
-                    );
-                  }}
-                >
-                  Очистить даты
-                </Button> */}
         </Modal>
       </Row>
     </>

@@ -141,7 +141,7 @@ export const updatedSettings = createAsyncThunk<
     revision_frequency: data.revision_frequency,
   });
 });
-const pageSize = calculatePageSize(44);
+
 const initialState: UnitSettings = {
   data: {
     contact_phone: "",
@@ -160,7 +160,7 @@ const initialState: UnitSettings = {
     stock_type_id: 0,
     supplier_id: "",
     supplierTime: {
-      days: "0",
+      days: "1",
       time: "00:00",
     },
   },
@@ -181,7 +181,7 @@ const initialState: UnitSettings = {
   searchQuery: "",
   pagination: {
     page: 1,
-    pageSize: pageSize,
+    pageSize: 5,
   },
 };
 
@@ -213,7 +213,21 @@ const unitSettingsSlice = createSlice({
       state.sortedData = action.payload;
     },
     setPagination: (state, action: PayloadAction<PaginationState>) => {
-      state.pagination = action.payload;
+      if (
+        state.pagination.page !== action.payload.page ||
+        state.pagination.pageSize !== action.payload.pageSize
+      )
+        state.pagination = action.payload;
+    },
+    setPageSize: (state, action: PayloadAction<number>) => {
+      const newPageSize = calculatePageSize(44, action.payload);
+      const maxPage = Math.ceil(state.filteredData.length / newPageSize);
+
+      if (state.pagination.page > maxPage) {
+        state.pagination.page = maxPage;
+      }
+
+      state.pagination.pageSize = newPageSize;
     },
     setSortedData: (
       state,
@@ -381,6 +395,7 @@ const unitSettingsSlice = createSlice({
 export const {
   setSearchQuery,
   setPagination,
+  setPageSize,
   setfilteredData,
   setSortedData,
   setContactPhone,

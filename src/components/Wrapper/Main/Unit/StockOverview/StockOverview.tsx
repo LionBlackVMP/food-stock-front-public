@@ -16,7 +16,7 @@ import {
 /// <reference types="@gravity-ui/uikit" />
 
 import { FC, useEffect, useMemo, useState } from "react";
-//import { useNavigate, useParams } from "react-router-dom";
+
 import { useParams } from "react-router-dom";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
@@ -24,15 +24,16 @@ import {
   getFormattedCurrency,
   getLocalNumber,
   getMeasurementUnit,
-  resizeChanged,
   setCloseProducts,
   setColor,
   useAppDispatch,
+  useResizeHandler,
 } from "@/hooks/hooks";
 import {
   clearFetchStatus,
   excludeIngredient,
   fetchStockOverview,
+  setPageSize,
   setPagination,
   setSearchQuery,
   setSortedData,
@@ -42,7 +43,6 @@ import {
 const MyTable = withTableSorting(Table);
 
 export const StockOverview: FC = () => {
-  //const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
   const {
@@ -60,20 +60,18 @@ export const StockOverview: FC = () => {
   );
   const [hideExcludedItems, setHideExcludedItems] = useState<boolean>(true);
 
+  const { cardRef, descriptionRef, bottomRef } = useResizeHandler({
+    pagination,
+    filteredData,
+    setPagination,
+    dispatch,
+    rowHeight: 47,
+    setPageSize,
+  });
+
   useEffect(() => {
     if (id) dispatch(fetchStockOverview(id));
   }, [dispatch, id]);
-
-  useEffect(() => {
-    const cleanup = resizeChanged(
-      pagination,
-      filteredData,
-      setPagination,
-      dispatch,
-      47,
-    );
-    return cleanup;
-  }, [pagination, filteredData, setPagination, dispatch]);
 
   const visibleData = useMemo(() => {
     return hideExcludedItems
@@ -278,66 +276,67 @@ export const StockOverview: FC = () => {
     <>
       <Row space="2">
         <Col s="12">
-          <Card className="cardContainer" theme={cardTheme}>
+          <Card className="cardContainer" ref={cardRef} theme={cardTheme}>
             <div>
-              <h2 style={{ textAlign: "left" }}>Складские остатки</h2>
-              <Row space="2">
-                <Col s="12" m="6">
-                  <TextG color="secondary">
-                    Это улучшенная система контроля складских остатков. Здесь вы
-                    можете легко узнать{" "}
-                    <TextG color="danger">отрициательные остатки</TextG>, расход
-                    сырья, остановку ингредиента и нынешний остаток
-                    подразделения. Также вы можете исключить ингредиент из
-                    склада, если он более неактуальный.
-                  </TextG>
-                </Col>
-              </Row>
-              <Row
-                space="2"
-                style={{
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "10px 0",
-                }}
-              >
-                <Col s="12" m="4" l="3">
-                  <TextInput
-                    // className={styles.search}
-                    size="l"
-                    hasClear
-                    placeholder="Поиск по имени"
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => handleSearchChange(e.target.value)}
-                  />
-                </Col>
-                <Col s="12" m="4" l="4">
-                  <label
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "8px",
-                    }}
-                  >
-                    <Switch
-                      size="l"
-                      onChange={handleToggle}
-                      defaultChecked={hideExcludedItems}
-                    />
-                    Скрыть исключенные продукты
-                  </label>
-                </Col>
-                <Col
-                  s="12"
-                  m="4"
-                  l="5"
-                  style={{ textAlign: "right", opacity: 0.5 }}
+              <div ref={descriptionRef}>
+                <h2 style={{ textAlign: "left" }}>Складские остатки</h2>
+                <Row space="2">
+                  <Col s="12" m="6">
+                    <TextG color="secondary">
+                      Это улучшенная система контроля складских остатков. Здесь
+                      вы можете легко узнать{" "}
+                      <TextG color="danger">отрициательные остатки</TextG>,
+                      расход сырья, остановку ингредиента и нынешний остаток
+                      подразделения. Также вы можете исключить ингредиент из
+                      склада, если он более неактуальный.
+                    </TextG>
+                  </Col>
+                </Row>
+                <Row
+                  space="2"
+                  style={{
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "10px 0",
+                  }}
                 >
-                  Данные обновлены: {lastUpdate}
-                </Col>
-              </Row>
-
+                  <Col s="12" m="4" l="3">
+                    <TextInput
+                      // className={styles.search}
+                      size="l"
+                      hasClear
+                      placeholder="Поиск по имени"
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => handleSearchChange(e.target.value)}
+                    />
+                  </Col>
+                  <Col s="12" m="4" l="4">
+                    <label
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                      }}
+                    >
+                      <Switch
+                        size="l"
+                        onChange={handleToggle}
+                        defaultChecked={hideExcludedItems}
+                      />
+                      Скрыть исключенные продукты
+                    </label>
+                  </Col>
+                  <Col
+                    s="12"
+                    m="4"
+                    l="5"
+                    style={{ textAlign: "right", opacity: 0.5 }}
+                  >
+                    Данные обновлены: {lastUpdate}
+                  </Col>
+                </Row>
+              </div>
               <MyTable
                 data={paginatedData}
                 columns={columns}
@@ -345,7 +344,7 @@ export const StockOverview: FC = () => {
                 width="max"
               />
             </div>
-            <div>
+            <div ref={bottomRef}>
               <Row
                 space="2"
                 style={{ marginTop: "auto", alignItems: "center" }}

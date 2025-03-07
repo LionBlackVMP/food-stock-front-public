@@ -48,10 +48,9 @@ export interface BaseState<T> {
 
 function createUnifiedSlice<T>(
   name: string,
-  height = 40,
+  height = 41,
   extraReducers?: (builder: any) => void,
 ) {
-  const pageSize = calculatePageSize(height);
   const initialState: BaseState<T> = {
     data: [],
     filteredData: [],
@@ -62,7 +61,7 @@ function createUnifiedSlice<T>(
     searchQuery: "",
     pagination: {
       page: 1,
-      pageSize: pageSize,
+      pageSize: 5,
     },
     selectedRowIds: [],
     sortMeta: {
@@ -141,7 +140,21 @@ function createUnifiedSlice<T>(
       },
 
       setPagination: (state, action: PayloadAction<PaginationState>) => {
-        state.pagination = action.payload;
+        if (
+          state.pagination.page !== action.payload.page ||
+          state.pagination.pageSize !== action.payload.pageSize
+        )
+          state.pagination = action.payload;
+      },
+      setPageSize: (state, action: PayloadAction<number>) => {
+        const newPageSize = calculatePageSize(height, action.payload);
+        const maxPage = Math.ceil(state.filteredData.length / newPageSize);
+
+        if (state.pagination.page > maxPage) {
+          state.pagination.page = maxPage;
+        }
+
+        state.pagination.pageSize = newPageSize;
       },
       setSelectedRows: (state, action: PayloadAction<string[]>) => {
         state.selectedRowIds = action.payload;
