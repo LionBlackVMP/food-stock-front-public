@@ -7,6 +7,7 @@ import {
   Row,
   Table,
   TableSortState,
+  Text as TextG,
   withTableSorting,
 } from "@gravity-ui/uikit";
 import { FC, useEffect, useMemo, useState } from "react";
@@ -164,12 +165,15 @@ export const RecentArrivals: FC = () => {
         <Col s="12" xxl="10" xxxl="8">
           <Card className="cardContainer">
             <div>
-              <h2 style={{ textAlign: "center" }}>Последние приходы</h2>
+              <h2 style={{ textAlign: "left" }}>Последние приходы</h2>
+              <TextG color="secondary">
+                Контролируйте последние приходы пиццерии.
+              </TextG>
               <Row
                 space="2"
-                style={{ alignItems: "right", justifyContent: "space-between" }}
+                style={{ alignItems: "left", justifyContent: "space-between" }}
               >
-                <Col s="12" style={{ textAlign: "right", opacity: 0.5 }}>
+                <Col s="12" style={{ textAlign: "left", opacity: 0.5 }}>
                   Данные обновлены: {lastUpdate}
                 </Col>
               </Row>
@@ -188,17 +192,7 @@ export const RecentArrivals: FC = () => {
                     size="l"
                     onClick={() => setCalendarVisible(true)} // Открытие модального окна
                   >
-                    Открыть Календарь
-                  </Button>
-                </Col>
-                <Col s="6" m="4" l="4" xxl="3" style={{ textAlign: "right" }}>
-                  <Button
-                    width="max"
-                    view="outlined-action"
-                    size="l"
-                    onClick={() => navigate(`/unit/${id}`)}
-                  >
-                    Вернуться обратно
+                    Выбрать период
                   </Button>
                 </Col>
               </Row>

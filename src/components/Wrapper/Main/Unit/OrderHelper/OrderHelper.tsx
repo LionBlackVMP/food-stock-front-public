@@ -1,5 +1,6 @@
 import React, { FC, useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+//import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import {
   resizeChanged,
@@ -26,6 +27,7 @@ import {
   Row,
   Table,
   TableSortState,
+  Text as TextG,
   TextInput,
   withTableSelection,
   withTableSorting,
@@ -50,7 +52,7 @@ const text: React.CSSProperties = {
 };
 
 export const OrderHelper: FC = () => {
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
   const [open, setOpen] = useState(false);
@@ -121,8 +123,14 @@ export const OrderHelper: FC = () => {
       <Col s="12" xxl="9" xxxl="7">
         <Card className="cardContainer">
           <div>
-            <h2 style={{ textAlign: "center" }}>Помощник заказа поставки</h2>
-
+            <h2 style={{ textAlign: "left" }}>Помощник заказа поставки</h2>
+            <TextG color="secondary">
+              Это инструмент учета всех ингредиентов, которые{" "}
+              <TextG color="warning">скоро закончатся</TextG> или{" "}
+              <TextG color="danger">уже закончились на складе</TextG>. Благодаря
+              отметкам вы можете при заказе поставки учесть, все ли вы заказали,
+              на случай, если склад не соответствует действительности.
+            </TextG>
             <Row
               space="2"
               style={{
@@ -141,17 +149,6 @@ export const OrderHelper: FC = () => {
                   value={searchQuery}
                   onChange={(e) => handleSearchChange(e.target.value)}
                 />
-              </Col>
-
-              <Col s="6" m="4" l="4" style={{ textAlign: "right" }}>
-                <Button
-                  width="max"
-                  view="outlined-action"
-                  size="l"
-                  onClick={() => navigate(`/unit/${id}`)}
-                >
-                  Вернуться обратно
-                </Button>
               </Col>
             </Row>
             <MyTable

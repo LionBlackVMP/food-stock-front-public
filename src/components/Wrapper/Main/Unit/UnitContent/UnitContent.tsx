@@ -200,27 +200,30 @@ export const UnitContent: FC = () => {
           <Card view="clear">
             <Card view="clear">
               <Col style={titleStyle}>Уведомления</Col>
-              <Col s="12">
-                <Alert
-                  theme="info"
-                  layout="vertical"
-                  title="Инструкция"
-                  actions={
-                    <Alert.Action view="normal">Начать обучение</Alert.Action>
-                  }
-                  message="Привет! Узнай, как легко работать с нашим сервисом — пройди короткое обучение! "
-                />
-              </Col>
               <Col style={descriptionStyle}>
                 {unit?.alerts.length === 0
                   ? "Здесь пока ничего нет, но вы держитесь"
                   : ""}
+              </Col>
+              <Col s="12">
+                <Alert
+                  theme="info"
+                  layout="vertical"
+                  title="Познакомьтесь с возможностями нашего сервиса!"
+                  actions={
+                    <Alert.Action view="normal">
+                      Узнать о возможностях
+                    </Alert.Action>
+                  }
+                  message="Прежде чем начать работу с нашим сервисом, ознакомтесь с нашими функциями и возможностями, чтобы как можно эффективней использовать наш сервис в работе!"
+                />
               </Col>
               <Row space="2" style={{ marginTop: "0" }}>
                 <UnitAlerts alerts={filteredAlerts} />
               </Row>
             </Card>
           </Card>
+
           {unit?.alerts.length > 0 &&
             renderPagination(
               "alerts",

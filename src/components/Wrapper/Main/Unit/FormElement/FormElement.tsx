@@ -6,6 +6,7 @@ import {
   Radio,
   Row,
   Select,
+  Text as TextG,
   TextInput,
 } from "@gravity-ui/uikit";
 import styles from "./FormElement.module.scss";
@@ -103,12 +104,14 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
     <div className={[styles.select, styles.container].join(" ")}>
       <Row space="2">
         <Col s="12" className={styles.select}>
-          <h3 className={[styles.select, styles.header].join(" ")}>
-            Добавление / изменение поставщика
-          </h3>
+          <h3>Добавление / изменение поставщика</h3>
+          <TextG color="secondary">
+            Здесь вы можете редактировать график поставщика, чтобы лучше
+            контролировать его своевременный заказ и приемку
+          </TextG>
         </Col>
         <Col s="4" className={styles.text}>
-          Выберите поставщикa:
+          <TextG>Выберите поставщикa</TextG>
         </Col>
         <Col s="8" className={styles.select}>
           <Select
@@ -135,7 +138,7 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
           />
         </Col>
         <Col s="4" className={styles.text}>
-          Что поставляет:
+          <TextG>Что поставляет:</TextG>
         </Col>
         <Col s="8" className={styles.select}>
           <Select
@@ -164,7 +167,7 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
           />
         </Col>
         <Col s="4">
-          За сколько дней до планируемой поставки нужно сделать заказ
+          <TextG>За сколько дней нужно заказать поставку</TextG>
         </Col>
         <Col s="8" className={styles.select}>
           <TextInput
@@ -178,7 +181,7 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
         </Col>
         <Col s="12" className={styles.select}>
           <div className={styles.radioButtons}>
-            <label>График поставки </label>
+            <label>График поставки</label>
 
             <Radio
               value="option 1"
@@ -197,24 +200,29 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
           </div>
         </Col>
         <Col s="12">
+          <TextG color="info">Справка</TextG>
           <Col>
-            Постоянный - тот поставщик, который заказывается постоянно, но не
-            систематически.
+            <TextG>
+              <TextG color="info">Ненормированный</TextG> - тот поставщик,
+              который заказывается постоянно, но не систематически.
+            </TextG>
           </Col>
           <Col>
-            Регулярный - тот поставщик, который заказывается согласно графику
-            поставок (систематически)
+            <TextG>
+              <TextG color="info">Регулярный</TextG> - тот поставщик, который
+              заказывается согласно графику поставок (систематически)
+            </TextG>
           </Col>
         </Col>
         <Col s="12" className={styles.select}>
           <div className={styles.buttons}>
             <div>
-              <Button onClick={handleSubmit} view="outlined-success" size="xl">
+              <Button onClick={handleSubmit} view="outlined-success" size="l">
                 Сохранить
               </Button>
             </div>
             <div>
-              <Button onClick={onClose} view="outlined-danger" size="xl">
+              <Button onClick={onClose} view="outlined-danger" size="l">
                 Закрыть
               </Button>
             </div>

@@ -8,11 +8,16 @@ import {
   Switch,
   Table,
   TableSortState,
+  Text as TextG,
   TextInput,
   withTableSorting,
 } from "@gravity-ui/uikit";
+
+/// <reference types="@gravity-ui/uikit" />
+
 import { FC, useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+//import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import {
@@ -37,7 +42,7 @@ import {
 const MyTable = withTableSorting(Table);
 
 export const StockOverview: FC = () => {
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
   const {
@@ -276,7 +281,20 @@ export const StockOverview: FC = () => {
         <Col s="12">
           <Card className="cardContainer" theme={cardTheme}>
             <div>
-              <h2 style={{ textAlign: "center" }}>Складские остатки</h2>
+              <h2 style={{ textAlign: "left" }}>Складские остатки</h2>
+              <Row space="2">
+                <Col s="6">
+                  <TextG color="secondary">
+                    Это улучшенная система контроля складских остатков. Здесь вы
+                    можете легко узнать{" "}
+                    <TextG color="danger">отрициательные остатки</TextG>, расход
+                    сырья, остановку ингредиента и нынешний остаток
+                    подразделения. Также вы можете исключить ингредиент из
+                    склада, если он более неактуальный.
+                  </TextG>
+                </Col>
+              </Row>
+
               <Row
                 space="2"
                 style={{ alignItems: "right", justifyContent: "space-between" }}
@@ -312,16 +330,6 @@ export const StockOverview: FC = () => {
                   >
                     Скрыть исключенные продукты
                   </Switch>
-                </Col>
-                <Col s="12" m="6" l="4" xxl="3" style={{ textAlign: "right" }}>
-                  <Button
-                    width="max"
-                    view="outlined-action"
-                    size="l"
-                    onClick={() => navigate(`/unit/${id}`)}
-                  >
-                    Вернуться обратно
-                  </Button>
                 </Col>
               </Row>
 

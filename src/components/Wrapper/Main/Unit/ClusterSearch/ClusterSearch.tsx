@@ -1,19 +1,18 @@
 import {
-  Button,
   Card,
   Col,
-  Icon,
   Pagination,
   Row,
   Table,
   TableSortState,
+  Text as TextG,
   TextInput,
   withTableSorting,
 } from "@gravity-ui/uikit";
 import { FC, useEffect, useMemo } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+//import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
-import { ArrowLeft } from "@gravity-ui/icons";
 import styles from "./ClusterSearch.module.scss";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
@@ -36,7 +35,7 @@ import {
 const MyTable = withTableSorting(Table);
 
 export const ClusterSearch: FC = () => {
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
   const { filteredData, pagination, searchQuery, data } = useSelector(
@@ -120,7 +119,7 @@ export const ClusterSearch: FC = () => {
     ];
   }, [filteredData]);
 
-  console.log();
+  //console.log();
   const sortValues = (state: TableSortState) => {
     if (state.length === 0) {
       dispatch(setfilteredData(data));
@@ -141,7 +140,11 @@ export const ClusterSearch: FC = () => {
         <Col s="12">
           <Card className="cardContainer">
             <div>
-              <h2 style={{ textAlign: "center" }}>Склад сети</h2>
+              <h2 style={{ textAlign: "left" }}>Склад сети</h2>
+              <TextG color="secondary">
+                В данном разделе вы можете просмотреть склад всей своей сети для
+                поиска или анализа остатков всего сырья во всех пиццериях.
+              </TextG>
               <Row
                 space="2"
                 style={{
@@ -160,16 +163,6 @@ export const ClusterSearch: FC = () => {
                     value={searchQuery}
                     onChange={(e) => handleSearchChange(e.target.value)}
                   />
-                </Col>
-                <Col s="6" m="4" l="4" xxl="3" style={{ textAlign: "right" }}>
-                  <Button
-                    width="max"
-                    view="outlined-action"
-                    size="l"
-                    onClick={() => navigate(`/unit/${id}`)}
-                  >
-                    <Icon data={ArrowLeft} size={18} /> Вернуться обратно
-                  </Button>
                 </Col>
               </Row>
 

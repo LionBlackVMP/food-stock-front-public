@@ -7,11 +7,12 @@ import {
   Row,
   Table,
   TableSortState,
+  Text as TextG,
   withTableSorting,
 } from "@gravity-ui/uikit";
 import { FC, useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-
+//import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import {
@@ -33,7 +34,7 @@ import moment from "moment";
 const MyTable = withTableSorting(Table);
 
 export const Revisions: FC = () => {
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
   const { filteredData, pagination, dateRange, data, lastUpdate } = useSelector(
@@ -155,13 +156,22 @@ export const Revisions: FC = () => {
         <Col l="12" xl="11" xxl="10" xxxl="7">
           <Card className="cardContainer">
             <div>
-              <h2 style={{ textAlign: "center" }}>Последние ревизии</h2>
+              <h2 style={{ textAlign: "left" }}>Последние ревизии</h2>
               <Row
                 space="2"
                 style={{ alignItems: "right", justifyContent: "space-between" }}
               >
-                <Col s="12" style={{ textAlign: "right", opacity: 0.5 }}>
-                  Данные обновлены: {lastUpdate}
+                <Col s="12">
+                  <TextG color="secondary">
+                    <TextG color="warning">Желтым</TextG> - отмечены те ревизии,
+                    где дата редактирования ревизии слишком сильно отличается от
+                    даты завершения ревизии или не редактировалось вовсе.
+                  </TextG>
+                  <div>
+                    <TextG style={{ textAlign: "left", opacity: 0.5 }}>
+                      Данные обновлены: {lastUpdate}
+                    </TextG>
+                  </div>
                 </Col>
               </Row>
               <Row
@@ -179,17 +189,7 @@ export const Revisions: FC = () => {
                     size="l"
                     onClick={() => setCalendarVisible(true)} // Открытие модального окна
                   >
-                    Открыть Календарь
-                  </Button>
-                </Col>
-                <Col s="6" m="4" l="4" xxl="3" style={{ textAlign: "right" }}>
-                  <Button
-                    width="max"
-                    view="outlined-action"
-                    size="l"
-                    onClick={() => navigate(`/unit/${id}`)}
-                  >
-                    Вернуться обратно
+                    Выбрать период
                   </Button>
                 </Col>
               </Row>

@@ -145,10 +145,10 @@ export const FormSchedule: React.FC<FormScheduleProps> = ({ onClose }) => {
         </Col>
         <Col s="12">
           <div className={styles.buttons}>
-            <Button onClick={handleSave} view="outlined-success" size="xl">
+            <Button onClick={handleSave} view="outlined-success" size="l">
               Выбрать
             </Button>
-            <Button onClick={onClose} view="outlined-danger" size="xl">
+            <Button onClick={onClose} view="outlined-danger" size="l">
               Закрыть
             </Button>
           </div>

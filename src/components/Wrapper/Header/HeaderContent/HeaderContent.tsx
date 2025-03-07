@@ -34,10 +34,14 @@ const tabListStyle: CSSProperties = {
 };
 
 const text: CSSProperties = {
-  textAlign: "center",
+  textAlign: "left",
+};
+const title: CSSProperties = {
+  textAlign: "left",
+  marginLeft: "20px",
 };
 const style = {
-  alignItems: "center",
+  alignItems: "left",
   flex: "1 1 auto",
 };
 
@@ -93,7 +97,7 @@ export const HeaderContent: FC = () => {
         "https://officemanager.dodopizza.ru/OfficeManager/StockDeliveryCalculation",
     },
     {
-      label: "Настройки",
+      label: "График поставок и ревизий",
       route: "/settings",
       value: "settings",
     },
@@ -116,7 +120,7 @@ export const HeaderContent: FC = () => {
       <Col style={text} s="12">
         {unit ? (
           <>
-            <h2>{unit.name}</h2>
+            <h2 style={title}>{unit.name}</h2>
             <TabProvider value={activeTab} onUpdate={neRabotayushajaParasha2}>
               <TabList style={tabListStyle}>
                 {tabs.map((tab) => (

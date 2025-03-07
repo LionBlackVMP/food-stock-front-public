@@ -35,7 +35,8 @@ import {
   setfilteredData,
   updatedSettings,
 } from "@/redux/slices/unitSettingsSlice";
-import { useNavigate, useParams } from "react-router-dom";
+//import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { resizeChanged, useAppDispatch } from "@/hooks/hooks";
 import { Instruction } from "../Instruction";
 
@@ -139,7 +140,7 @@ const columns = [
 
 export const UnitSettings: FC = () => {
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
   const { id } = useParams();
 
   const [cardTheme, setCardTheme] = useState<{
@@ -266,19 +267,19 @@ export const UnitSettings: FC = () => {
   const checkboxes = [
     {
       value: "daily",
-      content: "Ежедневные",
+      content: "Ежедневные ревизии",
       checked: isDaily,
       onChange: handleDailyChange,
     },
     {
       value: "weekly",
-      content: "Еженедельные",
+      content: "Еженедельные ревизии",
       checked: isWeekly,
       onChange: handleWeeklyChange,
     },
     {
       value: "monthly",
-      content: "Ежемесячные",
+      content: "Ежемесячные ревизии",
       checked: isMonthly,
       onChange: handleMonthlyChange,
     },
@@ -303,11 +304,11 @@ export const UnitSettings: FC = () => {
         <Col />
         <Col s="12">
           <Row space="2">
-            <Col s="12" xxxl="9">
+            <Col s="12" xxxl="8">
               <Card className="cardContainer" theme={cardTheme.suppliers}>
                 <div>
-                  <h2 style={{ textAlign: "center" }}>
-                    Настройки подразделения
+                  <h2 style={{ textAlign: "left" }}>
+                    Настройка графика поставок
                   </h2>
                   <Row
                     space="2"
@@ -318,16 +319,6 @@ export const UnitSettings: FC = () => {
                     }}
                   >
                     <Col />
-                    <Col m="12" l="4" xl="3" style={{ textAlign: "right" }}>
-                      <Button
-                        width="max"
-                        view="outlined-action"
-                        size="xl"
-                        onClick={() => navigate(`/unit/${id}`)}
-                      >
-                        Вернуться обратно
-                      </Button>
-                    </Col>
                   </Row>
                   <Row
                     space="2"
@@ -341,7 +332,7 @@ export const UnitSettings: FC = () => {
                       <TextInput
                         size="xl"
                         hasClear
-                        placeholder="Поиск по имени"
+                        placeholder="Поиск по поставщику"
                         type="text"
                         value={searchQuery}
                         onChange={(e) => handleSearchChange(e.target.value)}
@@ -418,14 +409,21 @@ export const UnitSettings: FC = () => {
               </Card>
               <Col />
             </Col>
-            <Col s="12" xxxl="3">
+            <Col s="12" xxxl="4">
               <Card
                 className={styles.cardSettings}
                 theme={cardTheme.unitSettings}
               >
                 <Row space="2" className={styles.elements}>
                   <Col s="12" m="12" l="12">
-                    <div>Какие ревизии проводятся в пиццерии: </div>
+                    <h2>Настройка ревизий</h2>
+                  </Col>
+                  <Col s="12" m="12" l="12">
+                    <div>
+                      Установите, какие ревизии в вашей пиццерии обязательно
+                      должны проводиться. Обязательные ревизии будут
+                      сопровождаться уведомлением на главном дашборде.
+                    </div>
                   </Col>
                   {checkboxes.map(({ value, content, checked, onChange }) => (
                     <Col s="12" m="12" l="12" key={value}>
@@ -439,6 +437,13 @@ export const UnitSettings: FC = () => {
                     </Col>
                   ))}
                 </Row>
+                <Col s="12" m="12" l="12">
+                  <h2>Настройка контактов</h2>
+                  <div>
+                    Оставьте актуальный контакт своей пиццерии, чтобы другие
+                    пиццерии могли с вами связаться в случае обмена сырьем.
+                  </div>
+                </Col>
                 <Row space="2" className={styles.elements}>
                   <Col m="12" l="5" xxl="4" xxxl="12">
                     <TextInput
