@@ -277,13 +277,12 @@ export const StockOverview: FC = () => {
   return (
     <>
       <Row space="2">
-        <Col />
         <Col s="12">
           <Card className="cardContainer" theme={cardTheme}>
             <div>
               <h2 style={{ textAlign: "left" }}>Складские остатки</h2>
               <Row space="2">
-                <Col s="6">
+                <Col s="12" m="6">
                   <TextG color="secondary">
                     Это улучшенная система контроля складских остатков. Здесь вы
                     можете легко узнать{" "}
@@ -294,15 +293,6 @@ export const StockOverview: FC = () => {
                   </TextG>
                 </Col>
               </Row>
-
-              <Row
-                space="2"
-                style={{ alignItems: "right", justifyContent: "space-between" }}
-              >
-                <Col s="12" style={{ textAlign: "right", opacity: 0.5 }}>
-                  Данные обновлены: {lastUpdate}
-                </Col>
-              </Row>
               <Row
                 space="2"
                 style={{
@@ -311,7 +301,7 @@ export const StockOverview: FC = () => {
                   padding: "10px 0",
                 }}
               >
-                <Col s="6" m="6" l="3">
+                <Col s="12" m="4" l="3">
                   <TextInput
                     // className={styles.search}
                     size="l"
@@ -322,14 +312,29 @@ export const StockOverview: FC = () => {
                     onChange={(e) => handleSearchChange(e.target.value)}
                   />
                 </Col>
-                <Col>
-                  <Switch
-                    size="l"
-                    onChange={handleToggle}
-                    defaultChecked={hideExcludedItems}
+                <Col s="12" m="4" l="4">
+                  <label
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                    }}
                   >
+                    <Switch
+                      size="l"
+                      onChange={handleToggle}
+                      defaultChecked={hideExcludedItems}
+                    />
                     Скрыть исключенные продукты
-                  </Switch>
+                  </label>
+                </Col>
+                <Col
+                  s="12"
+                  m="4"
+                  l="5"
+                  style={{ textAlign: "right", opacity: 0.5 }}
+                >
+                  Данные обновлены: {lastUpdate}
                 </Col>
               </Row>
 

@@ -301,7 +301,6 @@ export const UnitSettings: FC = () => {
   return (
     <>
       <Row space="2">
-        <Col />
         <Col s="12">
           <Row space="2">
             <Col s="12" xxxl="8">

@@ -166,16 +166,10 @@ export const RecentArrivals: FC = () => {
           <Card className="cardContainer">
             <div>
               <h2 style={{ textAlign: "left" }}>Последние приходы</h2>
-              <TextG color="secondary">
-                Контролируйте последние приходы пиццерии.
-              </TextG>
-              <Row
-                space="2"
-                style={{ alignItems: "left", justifyContent: "space-between" }}
-              >
-                <Col s="12" style={{ textAlign: "left", opacity: 0.5 }}>
-                  Данные обновлены: {lastUpdate}
-                </Col>
+              <Row space="0">
+                <TextG color="secondary">
+                  Контролируйте последние приходы пиццерии.
+                </TextG>
               </Row>
               <Row
                 space="2"
@@ -185,7 +179,7 @@ export const RecentArrivals: FC = () => {
                   padding: "20px 0",
                 }}
               >
-                <Col s="6" m="4" l="4" xxl="3">
+                <Col s="6" m="4" xxl="3">
                   <Button
                     width="max"
                     view="outlined-action"
@@ -194,6 +188,14 @@ export const RecentArrivals: FC = () => {
                   >
                     Выбрать период
                   </Button>
+                </Col>
+                <Col
+                  s="6"
+                  m="8"
+                  xxl="9"
+                  style={{ textAlign: "right", opacity: 0.5 }}
+                >
+                  Данные обновлены: {lastUpdate}
                 </Col>
               </Row>
 

@@ -136,15 +136,17 @@ export const ClusterSearch: FC = () => {
   return (
     <>
       <Row space="2">
-        <Col />
         <Col s="12">
           <Card className="cardContainer">
             <div>
               <h2 style={{ textAlign: "left" }}>Склад сети</h2>
-              <TextG color="secondary">
-                В данном разделе вы можете просмотреть склад всей своей сети для
-                поиска или анализа остатков всего сырья во всех пиццериях.
-              </TextG>
+              <Col s="12" m="6">
+                <TextG color="secondary">
+                  В данном разделе вы можете просмотреть склад всей своей сети
+                  для поиска или анализа остатков всего сырья во всех пиццериях.
+                </TextG>
+              </Col>
+
               <Row
                 space="2"
                 style={{

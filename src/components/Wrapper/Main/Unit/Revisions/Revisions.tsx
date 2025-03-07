@@ -161,17 +161,12 @@ export const Revisions: FC = () => {
                 space="2"
                 style={{ alignItems: "right", justifyContent: "space-between" }}
               >
-                <Col s="12">
+                <Col s="12" m="6">
                   <TextG color="secondary">
                     <TextG color="warning">Желтым</TextG> - отмечены те ревизии,
                     где дата редактирования ревизии слишком сильно отличается от
                     даты завершения ревизии или не редактировалось вовсе.
                   </TextG>
-                  <div>
-                    <TextG style={{ textAlign: "left", opacity: 0.5 }}>
-                      Данные обновлены: {lastUpdate}
-                    </TextG>
-                  </div>
                 </Col>
               </Row>
               <Row
@@ -182,7 +177,7 @@ export const Revisions: FC = () => {
                   padding: "20px 0",
                 }}
               >
-                <Col s="6" m="4" l="4" xxl="3">
+                <Col s="6" m="4" xxl="3">
                   <Button
                     width="max"
                     view="outlined-action"
@@ -191,6 +186,15 @@ export const Revisions: FC = () => {
                   >
                     Выбрать период
                   </Button>
+                </Col>
+
+                <Col
+                  s="6"
+                  m="8"
+                  xxl="9"
+                  style={{ textAlign: "right", opacity: 0.5 }}
+                >
+                  Данные обновлены: {lastUpdate}
                 </Col>
               </Row>
 

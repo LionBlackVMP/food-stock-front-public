@@ -35,10 +35,10 @@ const tabListStyle: CSSProperties = {
 
 const text: CSSProperties = {
   textAlign: "left",
+  marginLeft: "20px",
 };
 const title: CSSProperties = {
   textAlign: "left",
-  marginLeft: "20px",
 };
 const style = {
   alignItems: "left",
