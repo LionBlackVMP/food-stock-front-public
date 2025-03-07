@@ -45,6 +45,50 @@ const style = {
   flex: "1 1 auto",
 };
 
+const tabs = [
+  {
+    label: "Страница подразделения",
+    route: "/",
+    value: "",
+  },
+  {
+    label: "Склад сети",
+    route: "/clustersearch",
+    value: "clustersearch",
+  },
+  {
+    label: "Помощник заказа поставки",
+    route: "/orderhelper",
+    value: "orderhelper",
+  },
+  {
+    label: "Последние приходы",
+    route: "/recentarrivals",
+    value: "recentarrivals",
+  },
+  {
+    label: "Складские остатки",
+    route: "/stockoverview",
+    value: "stockoverview",
+  },
+  {
+    label: "Последние ревизии",
+    route: "/revisions",
+    value: "revisions",
+  },
+  {
+    label: "Калькулятор заказа",
+    value: "calculator",
+    blank:
+      "https://officemanager.dodopizza.ru/OfficeManager/StockDeliveryCalculation",
+  },
+  {
+    label: "График поставок и ревизий",
+    route: "/settings",
+    value: "settings",
+  },
+];
+
 export const HeaderContent: FC = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -58,50 +102,6 @@ export const HeaderContent: FC = () => {
   };
 
   const [activeTab, setActiveTab] = useState(getPageUrl());
-
-  const tabs = [
-    {
-      label: "Страница подразделения",
-      route: "/",
-      value: "",
-    },
-    {
-      label: "Склад сети",
-      route: "/clustersearch",
-      value: "clustersearch",
-    },
-    {
-      label: "Помощник заказа поставки",
-      route: "/orderhelper",
-      value: "orderhelper",
-    },
-    {
-      label: "Последние приходы",
-      route: "/recentarrivals",
-      value: "recentarrivals",
-    },
-    {
-      label: "Складские остатки",
-      route: "/stockoverview",
-      value: "stockoverview",
-    },
-    {
-      label: "Последние ревизии",
-      route: "/revisions",
-      value: "revisions",
-    },
-    {
-      label: "Калькулятор заказа",
-      value: "calculator",
-      blank:
-        "https://officemanager.dodopizza.ru/OfficeManager/StockDeliveryCalculation",
-    },
-    {
-      label: "График поставок и ревизий",
-      route: "/settings",
-      value: "settings",
-    },
-  ];
 
   const neRabotayushajaParasha2 = (value: string) => {
     setActiveTab(value);

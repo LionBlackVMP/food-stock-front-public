@@ -33,7 +33,7 @@ import {
   withTableSelection,
   withTableSorting,
 } from "@gravity-ui/uikit";
-import styles from "./OrderHelper.module.scss";
+
 import { RootState } from "@/redux/store";
 
 const MyTable = withTableSorting(withTableSelection(Table));
@@ -142,9 +142,8 @@ export const OrderHelper: FC = () => {
                   padding: "10px 0",
                 }}
               >
-                <Col s="6" m="6" l="6">
+                <Col s="6" m="6" l="3">
                   <TextInput
-                    className={styles.search}
                     size="l"
                     hasClear
                     placeholder="Поиск по имени поставщика"

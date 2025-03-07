@@ -12,8 +12,6 @@ import {
 import { FC, useEffect, useMemo } from "react";
 
 import { useParams } from "react-router-dom";
-
-import styles from "./NeighborSearch.module.scss";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import {
@@ -55,7 +53,6 @@ export const NeighborSearch: FC = () => {
     filteredData,
     setPagination,
     dispatch,
-
     setPageSize,
   });
 
@@ -150,9 +147,8 @@ export const NeighborSearch: FC = () => {
                     padding: "10px 0",
                   }}
                 >
-                  <Col s="6" m="6" l="6">
+                  <Col s="6" m="6" l="3">
                     <TextInput
-                      className={styles.search}
                       size="l"
                       hasClear
                       placeholder="Поиск по имени"

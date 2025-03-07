@@ -232,7 +232,6 @@ export const useResizeHandler = ({
   const cardRef = useRef<HTMLDivElement | null>(null);
   const descriptionRef = useRef<HTMLDivElement | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
-  // console.log(1);
 
   const handleResize = () => {
     if (cardRef.current && descriptionRef.current && bottomRef.current) {
@@ -255,7 +254,6 @@ export const useResizeHandler = ({
   };
 
   useEffect(() => {
-    console.log(pagination);
     const debouncedResizeHandler = debounce(handleResize, 200);
 
     debouncedResizeHandler(); // Запуск при монтировании
@@ -274,8 +272,6 @@ export const useResizeHandler = ({
       const descriptionHeight =
         descriptionRef.current.getBoundingClientRect().height;
 
-      console.log(currentHeight, bottomHeight, descriptionHeight);
-
       const availableHeight =
         currentHeight - 20 - bottomHeight - descriptionHeight - 50;
 
@@ -290,7 +286,6 @@ export const calculatePageSize = (
   availableHeight?: number,
 ) => {
   if (availableHeight) {
-    // console.log(availableHeight);
     return Math.floor(availableHeight / rowHeight);
   } else {
     let windowHeight = window.innerHeight;

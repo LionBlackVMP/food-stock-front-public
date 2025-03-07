@@ -11,16 +11,16 @@ import {
 import { FC, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
-import styles from "./Invoices.module.scss";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import {
   getFormattedCurrency,
-  resizeChanged,
   useAppDispatch,
+  useResizeHandler,
 } from "@/hooks/hooks";
 import {
   fetchInvoices,
+  setPageSize,
   setPagination,
   setSearchQuery,
 } from "@/redux/slices/invoicesSlice";
@@ -52,15 +52,13 @@ export const Invoices: FC = () => {
     setSum(totalSum);
   }, [filteredData]);
 
-  useEffect(() => {
-    const cleanup = resizeChanged(
-      pagination,
-      filteredData,
-      setPagination,
-      dispatch,
-    );
-    return cleanup;
-  }, [pagination, filteredData, setPagination, dispatch]);
+  const { cardRef, descriptionRef, bottomRef } = useResizeHandler({
+    pagination,
+    filteredData,
+    setPagination,
+    dispatch,
+    setPageSize,
+  });
 
   const handleSearchChange = (value: string) => {
     dispatch(setSearchQuery(value));
@@ -114,45 +112,45 @@ export const Invoices: FC = () => {
       <Row space="2">
         <Col />
         <Col s="12" l="10" xxl="8" xxxl="7">
-          <Card className="cardContainer">
+          <Card className="cardContainer" ref={cardRef}>
             <div>
-              <h2 style={{ textAlign: "center" }}>
-                Страница поставки #{invoiceId}
-              </h2>
-              <Row
-                space="2"
-                style={{
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "20px 0",
-                }}
-              >
-                <Col s="6" m="6" l="6">
-                  <TextInput
-                    className={styles.search}
-                    size="l"
-                    hasClear
-                    placeholder="Поиск по имени"
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => handleSearchChange(e.target.value)}
-                  />
-                </Col>
-                <Col s="6" m="4" l="4" xxl="3" style={{ textAlign: "right" }}>
-                  <Button
-                    width="max"
-                    view="outlined-action"
-                    size="l"
-                    onClick={() => navigate(`/unit/${id}/recentarrivals`)}
-                  >
-                    Вернуться обратно
-                  </Button>
-                </Col>
-              </Row>
-
+              <div ref={descriptionRef}>
+                <h2 style={{ textAlign: "left" }}>
+                  Страница поставки #{invoiceId}
+                </h2>
+                <Row
+                  space="2"
+                  style={{
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "20px 0",
+                  }}
+                >
+                  <Col s="6" m="6" l="3">
+                    <TextInput
+                      size="l"
+                      hasClear
+                      placeholder="Поиск по имени"
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => handleSearchChange(e.target.value)}
+                    />
+                  </Col>
+                  <Col s="6" m="4" l="4" xxl="3" style={{ textAlign: "right" }}>
+                    <Button
+                      width="max"
+                      view="outlined-action"
+                      size="l"
+                      onClick={() => navigate(`/unit/${id}/recentarrivals`)}
+                    >
+                      Вернуться обратно
+                    </Button>
+                  </Col>
+                </Row>
+              </div>
               <MyTable data={paginatedData} columns={columns} width="max" />
             </div>
-            <div>
+            <div ref={bottomRef}>
               <Row
                 space="2"
                 style={{ marginTop: "auto", alignItems: "center" }}

@@ -12,8 +12,6 @@ import {
 import { FC, useEffect, useMemo } from "react";
 
 import { useParams } from "react-router-dom";
-
-import styles from "./ClusterSearch.module.scss";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import {
@@ -116,7 +114,6 @@ export const ClusterSearch: FC = () => {
     ];
   }, [filteredData]);
 
-  //console.log();
   const sortValues = (state: TableSortState) => {
     if (state.length === 0) {
       dispatch(setfilteredData(data));
@@ -154,9 +151,8 @@ export const ClusterSearch: FC = () => {
                     padding: "10px 0",
                   }}
                 >
-                  <Col s="6" m="6" l="6">
+                  <Col s="6" m="6" l="3">
                     <TextInput
-                      className={styles.search}
                       size="l"
                       hasClear
                       placeholder="Поиск по имени"
