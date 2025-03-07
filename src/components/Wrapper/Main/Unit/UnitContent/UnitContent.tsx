@@ -197,6 +197,17 @@ export const UnitContent: FC = () => {
     <>
       <Row space="2">
         <Col s="12">
+          <Alert
+            theme="info"
+            layout="vertical"
+            title="Познакомьтесь с возможностями нашего сервиса!"
+            actions={
+              <Alert.Action view="normal">Узнать о возможностях</Alert.Action>
+            }
+            message="Прежде чем начать работу с нашим сервисом, ознакомтесь с нашими функциями и возможностями, чтобы как можно эффективней использовать наш сервис в работе!"
+          />
+        </Col>
+        <Col s="12">
           <Card view="clear">
             <Card view="clear">
               <Col style={titleStyle}>Уведомления</Col>
@@ -205,19 +216,7 @@ export const UnitContent: FC = () => {
                   ? "Здесь пока ничего нет, но вы держитесь"
                   : ""}
               </Col>
-              <Col s="12">
-                <Alert
-                  theme="info"
-                  layout="vertical"
-                  title="Познакомьтесь с возможностями нашего сервиса!"
-                  actions={
-                    <Alert.Action view="normal">
-                      Узнать о возможностях
-                    </Alert.Action>
-                  }
-                  message="Прежде чем начать работу с нашим сервисом, ознакомтесь с нашими функциями и возможностями, чтобы как можно эффективней использовать наш сервис в работе!"
-                />
-              </Col>
+
               <Row space="2" style={{ marginTop: "0" }}>
                 <UnitAlerts alerts={filteredAlerts} />
               </Row>
