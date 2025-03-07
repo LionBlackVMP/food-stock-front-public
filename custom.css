@@ -286,8 +286,19 @@
   --g-color-text-link-visited-hover: var(--g-color-private-purple-850-solid);
 }
 
-.gn-aside-header {
+.g-checkbox.g-checkbox_disabled.g-checkbox_checked .g-checkbox__outline {
+  background-color: rgba(255, 92, 92, 0.15) !important;
+}
+
+.gn-aside-header,
+.gn-aside-header_compact {
   --_--decoration-expanded-background-color: rgba(255, 92, 92, 0.15) !important;
+  --_--decoration-collapsed-background-color: rgba(
+    255,
+    92,
+    92,
+    0.15
+  ) !important;
 }
 
 h2,

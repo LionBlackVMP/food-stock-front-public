@@ -16,7 +16,11 @@ body {
   height: 100%;
   align-items: center;
 }
-.aside-header-showcase .link, .aside-header-showcase .link:hover, .aside-header-showcase .link:active, .aside-header-showcase .link:visited, .aside-header-showcase .link:focus {
+.aside-header-showcase .link,
+.aside-header-showcase .link:hover,
+.aside-header-showcase .link:active,
+.aside-header-showcase .link:visited,
+.aside-header-showcase .link:focus {
   text-decoration: none;
   outline: none;
   color: inherit;
@@ -84,4 +88,4 @@ body {
 
 .container {
   padding: 10px 0 0;
-}/*# sourceMappingURL=Header.css.map */
+} /*# sourceMappingURL=Header.css.map */
