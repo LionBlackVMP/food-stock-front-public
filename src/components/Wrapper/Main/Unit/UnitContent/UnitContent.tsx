@@ -196,7 +196,12 @@ export const UnitContent: FC = () => {
   return (
     <>
       <Row space="2">
-        <Col s="12">
+        <Col
+          s="12"
+          style={{
+            margin: "0 5px",
+          }}
+        >
           <Alert
             theme="info"
             layout="vertical"
