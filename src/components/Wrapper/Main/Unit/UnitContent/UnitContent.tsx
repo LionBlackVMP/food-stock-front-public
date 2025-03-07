@@ -63,7 +63,7 @@ export const UnitContent: FC = () => {
   useEffect(() => {
     dispatch(setFilteredEndedProducts());
   }, [endedPagination, unit]);
-  console.log(unit);
+
   const handlePaginationUpdate = (
     type: string,
     page: number,

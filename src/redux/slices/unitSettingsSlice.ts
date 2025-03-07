@@ -207,7 +207,16 @@ const unitSettingsSlice = createSlice({
           .toLowerCase()
           .includes(action.payload.toLowerCase()),
       );
+
+      const totalPages = Math.ceil(
+        state.filteredData.length / state.pagination.pageSize,
+      );
+
+      if (state.pagination.page > totalPages && totalPages > 0) {
+        state.pagination.page = totalPages;
+      }
     },
+
     setfilteredData: (state, action) => {
       state.filteredData = action.payload;
       state.sortedData = action.payload;

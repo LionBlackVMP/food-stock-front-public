@@ -58,12 +58,22 @@ const invoicesSlice = createSlice({
   reducers: {
     setSearchQuery: (state, action: PayloadAction<string>) => {
       state.searchQuery = action.payload;
+
       state.filteredData = state.data.incomes.filter((item) =>
         JSON.stringify(item)
           .toLowerCase()
           .includes(action.payload.toLowerCase()),
       );
+
+      const totalPages = Math.ceil(
+        state.filteredData.length / state.pagination.pageSize,
+      );
+
+      if (state.pagination.page > totalPages && totalPages > 0) {
+        state.pagination.page = totalPages;
+      }
     },
+
     setPagination: (state, action: PayloadAction<PaginationState>) => {
       if (
         state.pagination.page !== action.payload.page ||

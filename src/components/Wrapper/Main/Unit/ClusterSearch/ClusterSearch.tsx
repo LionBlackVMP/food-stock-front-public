@@ -45,9 +45,11 @@ export const ClusterSearch: FC = () => {
       dispatch(setSearchQuery(searchQuery));
     }
   }, [data, searchQuery, dispatch]);
+
   useEffect(() => {
     if (id) dispatch(fetchClusterSearch(id));
   }, [dispatch, id]);
+
   const { cardRef, descriptionRef, bottomRef } = useResizeHandler({
     pagination,
     filteredData,
