@@ -1,7 +1,6 @@
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
 import { RouterProvider } from "react-router-dom";
-import { ToasterProvider } from "@gravity-ui/uikit";
 import { Roots } from "./components/Wrapper/Main/Roots";
 import { store } from "./redux/store";
 
@@ -14,12 +13,9 @@ import "../custom.css";
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement,
 );
+
 root.render(
-  // <React.StrictMode>
   <Provider store={store}>
-    <ToasterProvider>
-      <RouterProvider router={Roots} future={{ v7_startTransition: true }} />
-    </ToasterProvider>
+    <RouterProvider router={Roots} />
   </Provider>,
-  // </React.StrictMode>,
 );

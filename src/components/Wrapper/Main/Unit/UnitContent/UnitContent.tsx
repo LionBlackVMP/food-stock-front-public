@@ -1,8 +1,8 @@
 import { FC, useEffect } from "react";
-import { Button, Card, Col, Pagination, Row } from "@gravity-ui/uikit";
+import { Alert, Card, Col, Pagination, Row } from "@gravity-ui/uikit";
 import { UnitAlerts } from "../UnitAlerts";
 import { Stock } from "../Stock";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { calculatePageSize, useAppDispatch } from "@/hooks/hooks";
@@ -16,54 +16,6 @@ import {
   setFilteredEndedProducts,
 } from "@/redux/slices/unitSlice";
 import debounce from "lodash.debounce";
-interface ButtonData {
-  label: string;
-  view:
-    | "flat"
-    | "outlined-info"
-    | "normal"
-    | "action"
-    | "outlined"
-    | "outlined-success"
-    | "outlined-warning"
-    | "outlined-danger"
-    | "outlined-utility"
-    | "outlined-action"
-    | "raised"
-    | undefined;
-  route?: string;
-  blank?: string;
-}
-
-const buttonsData: ButtonData[] = [
-  {
-    label: "Склад сети",
-    view: "outlined-action",
-    route: "/clustersearch",
-  },
-  {
-    label: "Помощник заказа поставки",
-    view: "outlined-action",
-    route: "/orderhelper",
-  },
-  {
-    label: "Последние приходы",
-    view: "outlined-action",
-    route: "/recentarrivals",
-  },
-  {
-    label: "Складские остатки",
-    view: "outlined-action",
-    route: "/stockoverview",
-  },
-  { label: "Последние ревизии", view: "outlined-action", route: "/revisions" },
-  {
-    label: "Калькулятор заказа",
-    view: "outlined-action",
-    blank:
-      "https://officemanager.dodopizza.ru/OfficeManager/StockDeliveryCalculation",
-  },
-];
 
 const style: React.CSSProperties = {
   minHeight: "80vh",
@@ -85,7 +37,6 @@ const descriptionStyle = {
 };
 
 export const UnitContent: FC = () => {
-  const navigate = useNavigate();
   const { id } = useParams();
   const dispatch = useAppDispatch();
   const {
@@ -244,46 +195,22 @@ export const UnitContent: FC = () => {
 
   return (
     <>
-      <Row space="2" style={{ marginBottom: "10px" }}>
-        <Col />
-        <Col s="12" l="4">
-          <Button
-            width="max"
-            view="outlined-action"
-            size="xl"
-            onClick={() => {
-              navigate(`/unit/${id}/settings`);
-            }}
-          >
-            Настройки
-          </Button>
-        </Col>
-      </Row>
-      <Row space="2">
-        {buttonsData.map(({ label, view, route, blank }) => (
-          <Col s="12" m="6" l="2" key={route || blank}>
-            <Button
-              width="max"
-              view={view}
-              size="xl"
-              onClick={() => {
-                if (route) {
-                  navigate(`/unit/${id}${route}`);
-                } else {
-                  window.open(blank, "_blank");
-                }
-              }}
-            >
-              {label}
-            </Button>
-          </Col>
-        ))}
-      </Row>
       <Row space="2">
         <Col s="12">
           <Card view="clear">
             <Card view="clear">
               <Col style={titleStyle}>Уведомления</Col>
+              <Col s="12">
+                <Alert
+                  theme="info"
+                  layout="vertical"
+                  title="Инструкция"
+                  actions={
+                    <Alert.Action view="normal">Начать обучение</Alert.Action>
+                  }
+                  message="Привет! Узнай, как легко работать с нашим сервисом — пройди короткое обучение! "
+                />
+              </Col>
               <Col style={descriptionStyle}>
                 {unit?.alerts.length === 0
                   ? "Здесь пока ничего нет, но вы держитесь"

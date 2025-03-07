@@ -69,7 +69,8 @@ export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
       {alerts.map((el, index) => (
         <Col
           style={{
-            padding: "5px 7px 0 11px",
+            padding: "5px 0 0 8px",
+
             whiteSpace: "pre-wrap",
           }}
           key={index}
@@ -77,6 +78,9 @@ export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
           l="6"
         >
           <Alert
+            style={{
+              margin: "5px",
+            }}
             key={index}
             layout="vertical"
             title={el.header}

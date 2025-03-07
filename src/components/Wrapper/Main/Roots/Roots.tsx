@@ -55,7 +55,7 @@ const arrivals = {
 };
 
 const unit = {
-  path: "/unit/:id",
+  path: "/unit/:id/*",
   element: <ProtectedRoute element={<Unit />} />,
   children: [
     {
@@ -111,12 +111,4 @@ const routes = [
     ],
   },
 ];
-export const Roots = createBrowserRouter(routes, {
-  future: {
-    v7_relativeSplatPath: true,
-    v7_fetcherPersist: true,
-    v7_normalizeFormMethod: true,
-    v7_partialHydration: true,
-    v7_skipActionErrorRevalidation: true,
-  },
-});
+export const Roots = createBrowserRouter(routes);
