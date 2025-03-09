@@ -69,6 +69,7 @@ interface Unit {
   ended_products: EndedProduct[];
   stop_products_update: string;
   stops_ingredients_update: string;
+  close_ingredients_update: string;
 }
 
 interface UnitState {
@@ -92,6 +93,7 @@ const initialState: UnitState = {
     ended_products: [],
     stop_products_update: "",
     stops_ingredients_update: "",
+    close_ingredients_update: "",
   },
   loading: false,
   error: null,
