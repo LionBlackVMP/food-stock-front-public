@@ -57,12 +57,8 @@ export const FormElement: FC<FormProps> = ({ onClose, rowIndex }) => {
       ) as Supplier;
       const supplierData = JSON.parse(JSON.stringify(supplier));
 
-      const daysInSeconds = editedSupplier.days_before_order || 0;
-      const days = Math.floor(daysInSeconds / 86400);
-
-      // Заменяем значения, не меняя названия ключей
       supplierData.frequency_income = editedSupplier.frequency_income;
-      supplierData.supplierTime.days = String(days);
+      supplierData.supplierTime.days = String(editedSupplier.days_before_order);
       supplierData.stock_type = editedSupplier.stock_type_id;
       supplierData.id = editedSupplier.id;
       supplierData.supplier_id = editedSupplier.supplier_id;

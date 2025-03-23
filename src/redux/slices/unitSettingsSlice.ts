@@ -107,7 +107,8 @@ export const upsertSupplier = createAsyncThunk<
   { state: RootState }
 >("settings/upsertSupplier ", async ({ unitId }, { getState }) => {
   const { supplier } = getState().settings;
-  const days = supplier.supplierTime ? +supplier.supplierTime?.days : 0;
+
+  const days = supplier.supplierTime ? +supplier.supplierTime?.days : 1;
 
   const suppliers = {
     ...supplier,
