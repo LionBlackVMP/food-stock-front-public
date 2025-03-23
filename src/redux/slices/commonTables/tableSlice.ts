@@ -48,7 +48,7 @@ export interface BaseState<T> {
 
 function createUnifiedSlice<T>(
   name: string,
-  height = 41,
+  height = 42,
   extraReducers?: (builder: any) => void,
 ) {
   const initialState: BaseState<T> = {

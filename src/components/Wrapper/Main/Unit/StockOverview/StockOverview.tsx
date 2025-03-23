@@ -65,7 +65,7 @@ export const StockOverview: FC = () => {
     filteredData,
     setPagination,
     dispatch,
-    rowHeight: 47,
+    rowHeight: 48,
     setPageSize,
   });
 
@@ -255,6 +255,17 @@ export const StockOverview: FC = () => {
         sortValue: (item: any) => item.balance_in_money,
         template: (item: any) =>
           getFormattedCurrency(item.balance_in_money, item.currency),
+      },
+      {
+        id: "calculated_at",
+        name: "Время расчета в Додо ИС",
+        meta: {
+          defaultSortOrder: "asc",
+          sort: true,
+        },
+        template: (item: any) => {
+          return <span>{item.calculated_at}</span>;
+        },
       },
     ];
   }, [filteredData]);
