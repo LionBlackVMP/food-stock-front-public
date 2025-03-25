@@ -83,7 +83,7 @@ export const Header: FC<HeaderProps> = ({
     },
     {
       id: "external-link-1",
-      title: "Анрера маркет",
+      title: "Anrera маркет",
       icon: AnreraMarketIcon,
       current: false,
       onItemClick: () => {
