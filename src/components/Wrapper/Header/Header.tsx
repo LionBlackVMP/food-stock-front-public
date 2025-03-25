@@ -1,6 +1,7 @@
 import { FC, useRef, useState } from "react";
 import {
   ArrowRightFromSquare,
+  BookOpen,
   Dots9,
   House,
   LifeRing,
@@ -9,7 +10,7 @@ import {
   Sun,
 } from "@gravity-ui/icons";
 import { Card, Container } from "@gravity-ui/uikit";
-
+import AnreraMarketIcon from "@/assets/icons/anreraMarket.svg?react";
 import "./Header.scss";
 
 import { AsideHeader, FooterItem, MenuItem } from "@gravity-ui/navigation";
@@ -79,6 +80,15 @@ export const Header: FC<HeaderProps> = ({
       id: "divider1",
       title: "Разделитель",
       type: "divider",
+    },
+    {
+      id: "external-link-1",
+      title: "Анрера маркет",
+      icon: AnreraMarketIcon,
+      current: false,
+      onItemClick: () => {
+        window.open("https://market.anrera.ru", "_blank");
+      },
     },
     {
       id: "external-link-1",
@@ -188,15 +198,26 @@ export const Header: FC<HeaderProps> = ({
         ]}
         renderFooter={() =>
           isAuthenticated ? (
-            <FooterItem
-              compact
-              item={{
-                id: "example",
-                title: "Выход из системы",
-                icon: ArrowRightFromSquare,
-                onItemClick: handleLogout,
-              }}
-            />
+            <>
+              <FooterItem
+                compact
+                item={{
+                  id: "instruction",
+                  title: "Инструкция",
+                  icon: BookOpen,
+                  onItemClick: () => {},
+                }}
+              />
+              <FooterItem
+                compact
+                item={{
+                  id: "logout",
+                  title: "Выход из системы",
+                  icon: ArrowRightFromSquare,
+                  onItemClick: handleLogout,
+                }}
+              />
+            </>
           ) : null
         }
         onClosePanel={() => setVisiblePanel(undefined)}
