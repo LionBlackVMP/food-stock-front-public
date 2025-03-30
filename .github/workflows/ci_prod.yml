@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+   deploy:
+    runs-on: self-hosted
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v3
+      - name: deploy
+        id: compose
+        run: |
+          (docker kill 'flowcontrol_front_1' || true) | docker build --tag 'flowcontrol_front_1' .
+          docker rm flowcontrol_front_1 || true
+          docker run --name 'flowcontrol_front_1' -p 1337:1337 --detach 'flowcontrol_front_1'
+      - name: Send Telegram Message Success
+        uses: cbrgm/telegram-github-action@v1
+        if:  success() && steps.compose.outcome == 'success'
+        with:
+            token: ${{ secrets.TELEGRAM_TOKEN }}
+            to: ${{ secrets.TELEGRAM_CHAT_ID }}
+            message: "Деплой фронтенда PROD: ${{github.event.ref}} ${{github.event.repository.name}}:\n
+             • [${{github.event.head_commit.message}}](${{github.event.head_commit.url}}) от [${{github.event.sender.login}}](${{github.event.sender.repos_url}})"
+      - name: Send Telegram Message Success
+        uses: cbrgm/telegram-github-action@v1
+        if: failure() && steps.compose.outcome != 'success'
+        with:
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+          to: ${{ secrets.TELEGRAM_CHAT_ID }}
+          message: "Неудачный деплой фронтенда в PROD: ${{github.event.ref}} ${{github.event.repository.name}}:\n
+             • [${{github.event.head_commit.message}}](${{github.event.head_commit.url}}) от [${{github.event.sender.login}}](${{github.event.sender.repos_url}})\n
+             • [URL коммита](${{github.event.head_commit.url}})\n
+             • [URL джобы](${{github.server_url}}/${{github.repository}}/actions/runs/${{github.run_id}})"
+    #   - name: Send Telegram Message Success Testers
+    #     uses: cbrgm/telegram-github-action@v1
+    #     if:  success() && steps.compose.outcome == 'success'
+    #     with:
+    #           token: ${{ secrets.TELEGRAM_TOKEN }}
+    #           to: ${{ secrets.TELEGRAM_CHAT_TESTERS_ID }}
+    #           message: "🟢 [Flow Control Stage](https://fc-stage.anrera.ru) обновился. Могли быть улучшения, исправления и новый функционал. Проверьте пожалуйста, что все работает штатно, если это не так, сообщите в этот чат"
+     
