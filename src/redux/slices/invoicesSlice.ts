@@ -1,5 +1,5 @@
 import { calculatePageSize } from "@/hooks/hooks";
-import { getInvoices } from "../../api/units";
+import { getInvoices } from "@/api/units";
 import { PaginationState } from "./commonTables/tableSlice";
 
 import { PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";

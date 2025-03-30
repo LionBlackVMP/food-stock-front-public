@@ -14,7 +14,7 @@ import {
 } from "@gravity-ui/uikit";
 import { FC, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../../../redux/store";
+import { RootState } from "@/redux/store";
 
 import styles from "./UnitSettings.module.scss";
 import { FormElement } from "./FormElement";

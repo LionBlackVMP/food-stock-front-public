@@ -11,7 +11,7 @@ import {
 } from "@gravity-ui/uikit";
 import styles from "./FormElement.module.scss";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "../../../../../redux/store";
+import { AppDispatch, RootState } from "@/redux/store";
 import { FormSchedule } from "./FormSchedule";
 import {
   Supplier,

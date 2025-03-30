@@ -1,7 +1,7 @@
 import { Navigate, createBrowserRouter } from "react-router-dom";
 
 import { NotFound } from "../NotFound";
-import App from "../../../../App";
+import App from "@/App";
 import { Dashboard } from "../Dashboard";
 import { Unit } from "../Unit";
 import { UnitSettings } from "../Unit/UnitSettings";
@@ -13,7 +13,7 @@ import { OrderHelper } from "../Unit/OrderHelper";
 import { NeighborSearch } from "../Unit/NeighborSearch";
 import { StockOverview } from "../Unit/StockOverview";
 import { RecentArrivals } from "../Unit/RecentArrivals";
-import { ProtectedRoute } from "../../../ProtectedRoute";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Revisions } from "../Unit/Revisions";
 import { Invoices } from "../Unit/Invoices";
 import { Arrivals } from "../Unit/Arrivals";

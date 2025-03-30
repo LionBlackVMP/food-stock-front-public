@@ -7,7 +7,7 @@ import {
   getUnitSettings,
   putSettings,
   putSupplier,
-} from "./../../api/units";
+} from "@/api/units";
 import { PaginationState, SortMeta } from "./commonTables/tableSlice";
 
 import { PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";

@@ -5,7 +5,7 @@ import {
   ButtonItem,
   postActionAlert,
   removeAlert,
-} from "../../../../../redux/slices/unitSlice";
+} from "@/redux/slices/unitSlice";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAppDispatch } from "@/hooks/hooks";
 import { setActiveTab } from "@/redux/slices/headerSlice";

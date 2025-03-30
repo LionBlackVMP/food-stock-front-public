@@ -2,10 +2,7 @@ import { Button, Card } from "@gravity-ui/uikit";
 import { FC } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import styles from "./Stock.module.scss";
-import {
-  CloseProduct,
-  EndedProduct,
-} from "../../../../../redux/slices/unitSlice";
+import { CloseProduct, EndedProduct } from "@/redux/slices/unitSlice";
 import {
   getMeasurementUnit,
   setCloseProducts,
