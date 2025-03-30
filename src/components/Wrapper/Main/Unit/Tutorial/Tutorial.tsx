@@ -53,7 +53,7 @@ const tabListStyle: CSSProperties = {
 };
 
 const textStyle = {
-  marginBottom: "16px",
+  margin: "0 15px",
   lineHeight: "1.6",
 };
 
@@ -78,6 +78,8 @@ const imageStyle = {
   borderRadius: "8px",
   cursor: "pointer",
   width: "100%",
+  marginTop: "30px",
+  boxShadow: "0 5px 15px rgba(0, 0, 0, 0.7)",
 };
 
 const modalImageStyle = {
@@ -118,13 +120,32 @@ export const Tutorial: FC = () => {
               управлением пиццерией или множеством пиццерий.
             </Col>
             <Col s="12" style={textStyle}>
-              Я покажу тебе, как контролировать график поставок и ревизий, как
-              контролировать остатки продуктов, ингредиентов на складе, стопы
-              позиций по ингредиентам и продуктам, а также покажу где
-              отслеживать различные ошибки ревизий и многое многое другое.
+              Ты можешь выбрать удобный формат обучения — посмотреть короткое
+              видео или ознакомиться с текстовыми инструкциями, просто нажимая
+              на стрелочки.
             </Col>
             <Col s="12" style={textStyle}>
               Погнали!
+            </Col>
+            <Col
+              s="12"
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                width: "100%",
+                height: "100%",
+                margin: " 25px 0",
+              }}
+            >
+              <iframe
+                src="https://vkvideo.ru/video_ext.php?oid=-226191632&id=456239017&hash=e63ce1f340a954cc"
+                width="800"
+                height="450"
+                allowFullScreen
+                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                style={{ border: "none" }}
+              />
             </Col>
           </>
         );
@@ -562,11 +583,13 @@ export const Tutorial: FC = () => {
               <ArrowButton direction="left" onClick={handlePrev} />
             )}
           </Col>
-          <Col s="10">
+          <Col />
+          <Col s="8">
             <Row space="0" style={containerStyle}>
               {renderContent()}
             </Row>
           </Col>
+          <Col />
           <Col s="1">
             {+activeTab !== 13 && (
               <ArrowButton direction="right" onClick={handleNext} />
