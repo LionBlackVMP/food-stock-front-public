@@ -21,6 +21,7 @@ import { RootState } from "@/redux/store";
 import { updateThemeOnServer } from "@/redux/slices/wrapperSlice";
 import { useAppDispatch } from "@/hooks/hooks";
 import Cookies from "js-cookie";
+import { toggleTutorial } from "@/redux/slices/tutorialSlice";
 
 enum Panel {
   Components = "components",
@@ -205,7 +206,7 @@ export const Header: FC<HeaderProps> = ({
                   id: "instruction",
                   title: "Инструкция",
                   icon: BookOpen,
-                  onItemClick: () => {},
+                  onItemClick: () => dispatch(toggleTutorial(true)),
                 }}
               />
               <FooterItem

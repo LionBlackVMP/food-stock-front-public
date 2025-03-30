@@ -6,13 +6,28 @@ import {
   Button,
   CSSProperties,
   Col,
+  Modal,
   Row,
   Tab,
   TabList,
   TabProvider,
 } from "@gravity-ui/uikit";
-import unitPage from "@/assets/imgs/unitPage.png";
-import { FC } from "react";
+import {
+  clusterSearch,
+  deliverySchedule,
+  dodoCalculator,
+  neighborSearchBtn,
+  neighborSearchTable,
+  orderHelper,
+  recentArrivals,
+  revisionSetup,
+  revisions,
+  revisionsDate,
+  stockOverview,
+  unitPage,
+  unitSlides,
+} from "@/assets/imgs/images";
+import { FC, useState } from "react";
 import { useSelector } from "react-redux";
 
 const tabStyle: CSSProperties = {
@@ -39,7 +54,6 @@ const tabListStyle: CSSProperties = {
 
 const textStyle = {
   marginBottom: "16px",
-  // padding: "0 24px",
   lineHeight: "1.6",
 };
 
@@ -55,8 +69,26 @@ const arrowStyle = {
   padding: 0,
 };
 
+const colImageStyle: CSSProperties = {
+  textAlign: "center",
+  marginBottom: "20px",
+};
+
+const imageStyle = {
+  borderRadius: "8px",
+  cursor: "pointer",
+  width: "100%",
+};
+
+const modalImageStyle = {
+  width: "100%",
+  height: "auto",
+  borderRadius: "8px",
+};
+
 export const Tutorial: FC = () => {
   const { activeTab, tabs } = useSelector((state: RootState) => state.tutorial);
+  const [isOpen, setIsOpen] = useState(false);
   const dispatch = useAppDispatch();
 
   const changeActiveTab = (value: string) => {
@@ -117,13 +149,17 @@ export const Tutorial: FC = () => {
               Везде присутствует информация о том, когда эти данные были
               обновлены в последний раз.
             </Col>
-            <Col s="12" style={{ textAlign: "center", marginTop: "16px" }}>
+            <Col s="12" style={colImageStyle}>
               <img
                 src={unitPage}
                 alt="unitPage"
-                style={{ maxWidth: "100%", borderRadius: "8px" }}
+                style={{ ...imageStyle, maxWidth: "900px" }}
+                onClick={() => setIsOpen(true)}
               />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img src={unitPage} alt="unitPage" style={modalImageStyle} />
+            </Modal>
           </>
         );
       case 2:
@@ -133,24 +169,42 @@ export const Tutorial: FC = () => {
               Отсюда же можно перейти на страницу <b>Поиска у соседей</b>, если
               нажать на кнопку <b>“У соседей”</b>.
             </Col>
-            <Col s="12">
+            <Col s="12" style={colImageStyle}>
               <img
-                src="путь_к_изображению_поиск_у_соседей"
-                alt="Поиск у соседей"
+                src={neighborSearchBtn}
+                alt="neighborSearchBtn"
+                style={{ ...imageStyle, maxWidth: "500px" }}
+                onClick={() => setIsOpen(true)}
               />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img
+                src={neighborSearchBtn}
+                alt="neighborSearchBtn"
+                style={modalImageStyle}
+              />
+            </Modal>
             <Col s="12" style={textStyle}>
               В один клик сразу видно у кого и в каком количестве есть
               интересующий нас продукт. Если нужного продукта у соседей нет,
               можно открыть таблицу альтернатив для покупки, чтобы узнать, что
               купить в магазине.
             </Col>
-            <Col s="12">
+            <Col s="12" style={colImageStyle}>
               <img
-                src="путь_к_изображению_альтернативы"
-                alt="Таблица альтернатив"
+                src={neighborSearchTable}
+                alt="neighborSearchTable"
+                style={{ ...imageStyle, maxWidth: "650px" }}
+                onClick={() => setIsOpen(true)}
               />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img
+                src={neighborSearchTable}
+                alt="neighborSearchTable"
+                style={modalImageStyle}
+              />
+            </Modal>
           </>
         );
       case 3:
@@ -160,9 +214,17 @@ export const Tutorial: FC = () => {
               Если нужно переключиться между подразделениями, это можно сделать
               в боковом меню слева.
             </Col>
-            <Col s="12">
-              <img src="путь_к_изображению_поиск_у_соседей" alt="unitSlides" />
+            <Col s="12" style={colImageStyle}>
+              <img
+                src={unitSlides}
+                alt="unitSlides"
+                style={{ ...imageStyle, maxWidth: "1100px" }}
+                onClick={() => setIsOpen(true)}
+              />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img src={unitSlides} alt="unitSlides" style={modalImageStyle} />
+            </Modal>
           </>
         );
       case 4:
@@ -173,12 +235,21 @@ export const Tutorial: FC = () => {
               для сетевых пиццерий для того чтобы быстро собрать данные по
               остатку продукта со всех точек.
             </Col>
-            <Col s="12">
+            <Col s="12" style={colImageStyle}>
               <img
-                src="путь_к_изображению_поиск_у_соседей"
+                src={clusterSearch}
                 alt="clusterSearch"
+                style={{ ...imageStyle, maxWidth: "1000px" }}
+                onClick={() => setIsOpen(true)}
               />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img
+                src={clusterSearch}
+                alt="clusterSearch"
+                style={modalImageStyle}
+              />
+            </Modal>
           </>
         );
       case 5:
@@ -203,9 +274,21 @@ export const Tutorial: FC = () => {
               Хочу отметить, что Помощник заказа поставки - это вспомогательный
               инструмент, не связанный с реальным оформлением бланка поставки.
             </Col>
-            <Col s="12">
-              <img src="путь_к_изображению_поиск_у_соседей" alt="orderHelper" />
+            <Col s="12" style={colImageStyle}>
+              <img
+                src={orderHelper}
+                alt="orderHelper"
+                style={{ ...imageStyle, maxWidth: "500px" }}
+                onClick={() => setIsOpen(true)}
+              />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img
+                src={orderHelper}
+                alt="orderHelper"
+                style={modalImageStyle}
+              />
+            </Modal>
           </>
         );
       case 6:
@@ -216,12 +299,21 @@ export const Tutorial: FC = () => {
               необходимости можно выбрать период, а также открыть саму поставку,
               чтобы посмотреть, что пришло.
             </Col>
-            <Col s="12">
+            <Col s="12" style={colImageStyle}>
               <img
-                src="путь_к_изображению_поиск_у_соседей"
+                src={recentArrivals}
                 alt="recentArrivals"
+                style={{ ...imageStyle, maxWidth: "750px" }}
+                onClick={() => setIsOpen(true)}
               />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img
+                src={recentArrivals}
+                alt="recentArrivals"
+                style={modalImageStyle}
+              />
+            </Modal>
           </>
         );
       case 7:
@@ -235,12 +327,21 @@ export const Tutorial: FC = () => {
               также оптимизирует работу с запасами, предотвращая ошибки в
               заказах.
             </Col>
-            <Col s="12">
+            <Col s="12" style={colImageStyle}>
               <img
-                src="путь_к_изображению_поиск_у_соседей"
+                src={stockOverview}
                 alt="stockOverview"
+                style={{ ...imageStyle, maxWidth: "900px" }}
+                onClick={() => setIsOpen(true)}
               />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img
+                src={stockOverview}
+                alt="stockOverview"
+                style={modalImageStyle}
+              />
+            </Modal>
           </>
         );
       case 8:
@@ -259,9 +360,17 @@ export const Tutorial: FC = () => {
               Теперь вы можете контролировать своевременность и корректность
               ваших ревизий
             </Col>
-            <Col s="12">
-              <img src="путь_к_изображению_поиск_у_соседей" alt="revisions" />
+            <Col s="12" style={colImageStyle}>
+              <img
+                src={revisions}
+                alt="revisions"
+                style={{ ...imageStyle, maxWidth: "500px" }}
+                onClick={() => setIsOpen(true)}
+              />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img src={revisions} alt="revisions" style={modalImageStyle} />
+            </Modal>
           </>
         );
       case 9:
@@ -271,12 +380,21 @@ export const Tutorial: FC = () => {
               При нажатии на “Калькулятор заказа” у вас откроется стандартный
               калькулятор DODO IS.
             </Col>
-            <Col s="12">
+            <Col s="12" style={colImageStyle}>
               <img
-                src="путь_к_изображению_поиск_у_соседей"
+                src={dodoCalculator}
                 alt="dodoCalculator"
+                style={{ ...imageStyle, maxWidth: "300px" }}
+                onClick={() => setIsOpen(true)}
               />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img
+                src={dodoCalculator}
+                alt="dodoCalculator"
+                style={modalImageStyle}
+              />
+            </Modal>
           </>
         );
       case 10:
@@ -294,12 +412,21 @@ export const Tutorial: FC = () => {
               регулярного поставщика. Советую сделать это сразу после того, как
               дочитаете до конца.
             </Col>
-            <Col s="12">
+            <Col s="12" style={colImageStyle}>
               <img
-                src="путь_к_изображению_поиск_у_соседей"
+                src={revisionsDate}
                 alt="revisionsDate"
+                style={{ ...imageStyle, maxWidth: "900px" }}
+                onClick={() => setIsOpen(true)}
               />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img
+                src={revisionsDate}
+                alt="revisionsDate"
+                style={modalImageStyle}
+              />
+            </Modal>
           </>
         );
       case 11:
@@ -322,12 +449,21 @@ export const Tutorial: FC = () => {
               поставка приходит в среду, а заказать ее нужно в понедельник -
               выбираете что заказать нужно за 2 дня до самой поставки.
             </Col>
-            <Col s="12">
+            <Col s="12" style={colImageStyle}>
               <img
-                src="путь_к_изображению_поиск_у_соседей"
-                alt="DeliverySchedule"
+                src={deliverySchedule}
+                alt="deliverySchedule"
+                style={{ ...imageStyle, maxWidth: "900px" }}
+                onClick={() => setIsOpen(true)}
               />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img
+                src={deliverySchedule}
+                alt="deliverySchedule"
+                style={modalImageStyle}
+              />
+            </Modal>
           </>
         );
       case 12:
@@ -339,12 +475,21 @@ export const Tutorial: FC = () => {
               другие пиццерии могли с вами связаться в случае обмена сырьем.
             </Col>
 
-            <Col s="12">
+            <Col s="12" style={colImageStyle}>
               <img
-                src="путь_к_изображению_поиск_у_соседей"
-                alt="RevisionSetup"
+                src={revisionSetup}
+                alt="revisionSetup"
+                style={{ ...imageStyle, maxWidth: "550px" }}
+                onClick={() => setIsOpen(true)}
               />
             </Col>
+            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
+              <img
+                src={revisionSetup}
+                alt="revisionSetup"
+                style={modalImageStyle}
+              />
+            </Modal>
 
             <Col s="12" style={textStyle}>
               Уведомление для еженедельных ревизий будет приходить в 00:00 конца
@@ -353,6 +498,27 @@ export const Tutorial: FC = () => {
             <Col s="12" style={textStyle}>
               Уведомление для ежемесячных ревизий будет приходить в 00:00
               последнего числа месяца.
+            </Col>
+          </>
+        );
+      case 13:
+        return (
+          <>
+            <Col s="12" style={textStyle}>
+              Поздравляем! Вы ознакомились с основными возможностями Flow
+              Control.
+            </Col>
+            <Col s="12" style={textStyle}>
+              Теперь вы готовы эффективно управлять поставками, ревизиями и
+              остатками продуктов в вашей пиццерии.
+            </Col>
+            <Col s="12" style={textStyle}>
+              Если у вас возникнут вопросы или предложения, вы всегда можете
+              обратиться в поддержку через боковое меню. Мы постоянно улучшаем
+              Flow Control и ценим ваш вклад!
+            </Col>
+            <Col s="12" style={textStyle}>
+              Желаем вам успешного использования Flow Control!
             </Col>
           </>
         );
@@ -390,7 +556,7 @@ export const Tutorial: FC = () => {
           </Col>
         </Row>
 
-        <Row space="0" style={{ minHeight: "300px" }}>
+        <Row space="0" style={{ minHeight: "680px" }}>
           <Col s="1">
             {+activeTab !== 0 && (
               <ArrowButton direction="left" onClick={handlePrev} />
@@ -402,7 +568,7 @@ export const Tutorial: FC = () => {
             </Row>
           </Col>
           <Col s="1">
-            {+activeTab !== 12 && (
+            {+activeTab !== 13 && (
               <ArrowButton direction="right" onClick={handleNext} />
             )}
           </Col>

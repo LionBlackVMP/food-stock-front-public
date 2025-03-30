@@ -58,6 +58,10 @@ const tabs: Tab[] = [
     label: "Настройка ревизий",
     value: "12",
   },
+  {
+    label: "Заключение",
+    value: "13",
+  },
 ];
 
 const initialState = {
