@@ -1,5 +1,5 @@
 import { FC, useCallback, useEffect, useMemo } from "react";
-import { Alert, Card, Col, Pagination, Row } from "@gravity-ui/uikit";
+import { Alert, Card, Col, Modal, Pagination, Row } from "@gravity-ui/uikit";
 import { UnitAlerts } from "../UnitAlerts";
 import { Stock } from "../Stock";
 import { useParams } from "react-router-dom";
@@ -15,7 +15,9 @@ import {
   setFilteredCloseProducts,
   setFilteredEndedProducts,
 } from "@/redux/slices/unitSlice";
+import { toggleTutorial } from "@/redux/slices/tutorialSlice";
 import debounce from "lodash.debounce";
+import { Tutorial } from "../Tutorial";
 
 const style: React.CSSProperties = {
   minHeight: "80vh",
@@ -49,6 +51,8 @@ export const UnitContent: FC = () => {
     filteredCloseProducts,
     filteredEndedProducts,
   } = useSelector((state: RootState) => state.unit);
+
+  const { isOpen } = useSelector((state: RootState) => state.tutorial);
 
   // Получение данных о юните
   useEffect(() => {
@@ -180,6 +184,10 @@ export const UnitContent: FC = () => {
     ],
   );
 
+  const openTutorial = () => {
+    dispatch(toggleTutorial(true));
+  };
+
   return (
     <>
       <Row space="2">
@@ -189,7 +197,9 @@ export const UnitContent: FC = () => {
             layout="vertical"
             title="Познакомьтесь с возможностями нашего сервиса!"
             actions={
-              <Alert.Action view="normal">Узнать о возможностях</Alert.Action>
+              <Alert.Action view="normal" onClick={() => openTutorial()}>
+                Узнать о возможностях
+              </Alert.Action>
             }
             message="Прежде чем начать работу с нашим сервисом, ознакомьтесь с нашими функциями и возможностями, чтобы как можно эффективней использовать наш сервис в работе!"
           />
@@ -277,6 +287,15 @@ export const UnitContent: FC = () => {
           ),
         )}
       </Row>
+
+      {isOpen && (
+        <Modal
+          open={isOpen}
+          onOpenChange={() => dispatch(toggleTutorial(false))}
+        >
+          <Tutorial />
+        </Modal>
+      )}
     </>
   );
 };

@@ -8,6 +8,7 @@ import stockOverview from "./slices/commonTables/stockOverviewSlice";
 import orderHelper from "./slices/commonTables/orderHelperSlice";
 import revisions from "./slices/commonTables/revisionsSlice";
 import settings from "./slices/unitSettingsSlice";
+import tutorial from "./slices/tutorialSlice";
 import invoices from "./slices/invoicesSlice";
 import wrapper from "./slices/wrapperSlice";
 import units from "./slices/dashboardSlice";
@@ -30,6 +31,7 @@ export const store = configureStore({
     neighborSearch,
     clusterSearch,
     header,
+    tutorial,
   },
 });
 

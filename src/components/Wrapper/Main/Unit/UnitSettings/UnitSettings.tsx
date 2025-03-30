@@ -17,7 +17,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../../../../redux/store";
 
 import styles from "./UnitSettings.module.scss";
-import { FormElement } from "../FormElement";
+import { FormElement } from "./FormElement";
 import {
   IncomeSchedule,
   Supplier,
@@ -39,7 +39,7 @@ import {
 
 import { useParams } from "react-router-dom";
 import { useAppDispatch, useResizeHandler } from "@/hooks/hooks";
-import { Instruction } from "../Instruction";
+import { Instruction } from "./Instruction";
 
 const MyTable = withTableSorting(withTableActions(Table));
 const days = [
