@@ -146,13 +146,13 @@ export const Tutorial: FC = () => {
               }}
             >
               <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-226191632&id=456239017&hash=e63ce1f340a954cc"
-                width="800"
-                height="450"
-                allowFullScreen
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                src="https://vk.com/video_ext.php?oid=-226191632&id=456239018&hd=2&hash=2e7b6efb643f1529"
+                width="853"
+                height="480"
+                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
                 style={{ border: "none" }}
-              />
+                allowFullScreen
+              ></iframe>
             </Col>
           </>
         );
@@ -544,7 +544,7 @@ export const Tutorial: FC = () => {
       <div>
         <Row space="0">
           <Col s="12" style={{ margin: "20px 10px" }}>
-            {tabs[+activeTab].label}
+            <h3 style={{ margin: "0" }}>{tabs[+activeTab].label}</h3>
           </Col>
         </Row>
 
