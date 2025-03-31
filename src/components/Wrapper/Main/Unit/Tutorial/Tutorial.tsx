@@ -6,16 +6,13 @@ import {
   Button,
   CSSProperties,
   Col,
+  List,
   Modal,
   Row,
-  Tab,
-  TabList,
-  TabProvider,
 } from "@gravity-ui/uikit";
 import {
   clusterSearch,
   deliverySchedule,
-  dodoCalculator,
   neighborSearchBtn,
   neighborSearchTable,
   orderHelper,
@@ -30,30 +27,7 @@ import {
 import { FC, useState } from "react";
 import { useSelector } from "react-redux";
 
-const tabStyle: CSSProperties = {
-  padding: "8px 12px",
-  minWidth: "fit-content",
-  textOverflow: "ellipsis",
-  overflow: "hidden",
-  whiteSpace: "nowrap",
-  textAlign: "center",
-};
-
-const tabContainerStyle: CSSProperties = {
-  flex: "1 1 auto",
-  display: "flex",
-  justifyContent: "center",
-};
-
-const tabListStyle: CSSProperties = {
-  display: "flex",
-  flexWrap: "wrap",
-  justifyContent: "space-between",
-  gap: "2px",
-};
-
 const textStyle = {
-  margin: "0 15px",
   lineHeight: "1.6",
 };
 
@@ -86,6 +60,41 @@ const modalImageStyle = {
   width: "100%",
   height: "auto",
   borderRadius: "8px",
+};
+
+interface TabListComponentProps {
+  activeTab: string;
+  changeActiveTab: (value: string) => void;
+  tabs: { value: string; label: string }[];
+}
+
+const TabListComponent: FC<TabListComponentProps> = ({
+  activeTab,
+  changeActiveTab,
+  tabs,
+}) => {
+  return (
+    <List
+      items={tabs}
+      renderItem={(tab) => (
+        <div
+          onClick={() => changeActiveTab(tab.value)}
+          style={{
+            padding: "8px 12px",
+            cursor: "pointer",
+            whiteSpace: "nowrap",
+            lineHeight: "1.8",
+          }}
+        >
+          {tab.label}
+        </div>
+      )}
+      filterable={false}
+      itemHeight={40}
+      onItemClick={(item) => changeActiveTab(item.value)}
+      selectedItemIndex={tabs.findIndex((tab) => tab.value === activeTab)}
+    />
+  );
 };
 
 export const Tutorial: FC = () => {
@@ -398,30 +407,6 @@ export const Tutorial: FC = () => {
         return (
           <>
             <Col s="12" style={textStyle}>
-              При нажатии на “Калькулятор заказа” у вас откроется стандартный
-              калькулятор DODO IS.
-            </Col>
-            <Col s="12" style={colImageStyle}>
-              <img
-                src={dodoCalculator}
-                alt="dodoCalculator"
-                style={{ ...imageStyle, maxWidth: "300px" }}
-                onClick={() => setIsOpen(true)}
-              />
-            </Col>
-            <Modal open={isOpen} onOpenChange={() => setIsOpen(false)}>
-              <img
-                src={dodoCalculator}
-                alt="dodoCalculator"
-                style={modalImageStyle}
-              />
-            </Modal>
-          </>
-        );
-      case 10:
-        return (
-          <>
-            <Col s="12" style={textStyle}>
               На этой странице вам нужно будет самим задать график поставок в
               вашей пиццерии, указать какие ревизии проводятся и оставить свой
               контакт, чтобы другие пиццерии могли с вами связаться.
@@ -450,7 +435,7 @@ export const Tutorial: FC = () => {
             </Modal>
           </>
         );
-      case 11:
+      case 10:
         return (
           <>
             <Col s="12" style={textStyle}>
@@ -487,7 +472,7 @@ export const Tutorial: FC = () => {
             </Modal>
           </>
         );
-      case 12:
+      case 11:
         return (
           <>
             <Col s="12" style={textStyle}>
@@ -495,7 +480,14 @@ export const Tutorial: FC = () => {
               пиццерии и оставить актуальный контакт своей пиццерии, чтобы
               другие пиццерии могли с вами связаться в случае обмена сырьем.
             </Col>
-
+            <Col s="12" style={textStyle}>
+              Уведомление для еженедельных ревизий будет приходить в 00:00 конца
+              недели (Воскресенье).
+            </Col>
+            <Col s="12" style={textStyle}>
+              Уведомление для ежемесячных ревизий будет приходить в 00:00
+              последнего числа месяца.
+            </Col>
             <Col s="12" style={colImageStyle}>
               <img
                 src={revisionSetup}
@@ -511,18 +503,9 @@ export const Tutorial: FC = () => {
                 style={modalImageStyle}
               />
             </Modal>
-
-            <Col s="12" style={textStyle}>
-              Уведомление для еженедельных ревизий будет приходить в 00:00 конца
-              недели (Воскресенье).
-            </Col>
-            <Col s="12" style={textStyle}>
-              Уведомление для ежемесячных ревизий будет приходить в 00:00
-              последнего числа месяца.
-            </Col>
           </>
         );
-      case 13:
+      case 12:
         return (
           <>
             <Col s="12" style={textStyle}>
@@ -562,36 +545,39 @@ export const Tutorial: FC = () => {
     <>
       <div>
         <Row space="0">
-          <Col s="12">
-            <TabProvider value={activeTab} onUpdate={changeActiveTab}>
-              <TabList style={tabListStyle}>
-                {tabs.map((tab, index) => (
-                  <div key={index} style={tabContainerStyle}>
-                    <Tab value={tab.value} style={tabStyle}>
-                      {tab.label}
-                    </Tab>
-                  </div>
-                ))}
-              </TabList>
-            </TabProvider>
+          <Col s="12" style={{ margin: "20px 10px" }}>
+            {tabs[+activeTab].label}
           </Col>
         </Row>
 
-        <Row space="0" style={{ minHeight: "680px" }}>
+        <Row
+          space="0"
+          style={{
+            height: "700px",
+            maxWidth: "1400px",
+            overflowY: "auto",
+            overflowX: "hidden",
+          }}
+        >
+          <Col s="2" style={{ display: "flex" }}>
+            <TabListComponent
+              activeTab={activeTab}
+              changeActiveTab={changeActiveTab}
+              tabs={tabs}
+            />
+          </Col>
           <Col s="1">
             {+activeTab !== 0 && (
               <ArrowButton direction="left" onClick={handlePrev} />
             )}
           </Col>
-          <Col />
           <Col s="8">
             <Row space="0" style={containerStyle}>
               {renderContent()}
             </Row>
           </Col>
-          <Col />
           <Col s="1">
-            {+activeTab !== 13 && (
+            {+activeTab !== 12 && (
               <ArrowButton direction="right" onClick={handleNext} />
             )}
           </Col>
