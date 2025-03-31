@@ -82,8 +82,6 @@ const TabListComponent: FC<TabListComponentProps> = ({
           style={{
             padding: "8px 12px",
             cursor: "pointer",
-            whiteSpace: "nowrap",
-            lineHeight: "1.8",
           }}
         >
           {tab.label}
@@ -559,7 +557,7 @@ export const Tutorial: FC = () => {
             overflowX: "hidden",
           }}
         >
-          <Col s="2" style={{ display: "flex" }}>
+          <Col s="3" l="2" style={{ display: "flex" }}>
             <TabListComponent
               activeTab={activeTab}
               changeActiveTab={changeActiveTab}
@@ -571,7 +569,7 @@ export const Tutorial: FC = () => {
               <ArrowButton direction="left" onClick={handlePrev} />
             )}
           </Col>
-          <Col s="8">
+          <Col s="7" l="8">
             <Row space="0" style={containerStyle}>
               {renderContent()}
             </Row>
