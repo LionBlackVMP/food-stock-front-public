@@ -1,31 +1,41 @@
-import {configureStore} from '@reduxjs/toolkit';
-import recentArrivals from './slices/commonTables/recentArrivalsSlice';
-import neighborSearch from './slices/commonTables/neighborSearchSlice';
-import stockOverview from './slices/commonTables/stockOverviewSlice';
-import orderHelper from './slices/commonTables/orderHelperSlice';
-import revisions from './slices/commonTables/revisionsSlice';
-import settings from './slices/unitSettingsSlice';
-import wrapper from './slices/wrapperSlice';
-import invoices from './slices/invoicesSlice';
-import units from './slices/dashboardSlice';
-import unit from './slices/unitSlice';
-import auth from './slices/authSlice';
+import { configureStore } from "@reduxjs/toolkit";
+import { setupInterceptors } from "@/api/axiosInstance";
+
+import recentArrivals from "./slices/commonTables/recentArrivalsSlice";
+import neighborSearch from "./slices/commonTables/neighborSearchSlice";
+import clusterSearch from "./slices/commonTables/clusterSearchSlice";
+import stockOverview from "./slices/commonTables/stockOverviewSlice";
+import orderHelper from "./slices/commonTables/orderHelperSlice";
+import revisions from "./slices/commonTables/revisionsSlice";
+import settings from "./slices/unitSettingsSlice";
+import tutorial from "./slices/tutorialSlice";
+import invoices from "./slices/invoicesSlice";
+import wrapper from "./slices/wrapperSlice";
+import units from "./slices/dashboardSlice";
+import header from "./slices/headerSlice";
+import unit from "./slices/unitSlice";
+import auth from "./slices/authSlice";
 
 export const store = configureStore({
-    reducer: {
-        settings,
-        wrapper,
-        units,
-        unit,
-        orderHelper,
-        auth,
-        stockOverview,
-        revisions,
-        invoices,
-        recentArrivals,
-        neighborSearch,
-    },
+  reducer: {
+    settings,
+    wrapper,
+    units,
+    unit,
+    orderHelper,
+    auth,
+    stockOverview,
+    revisions,
+    invoices,
+    recentArrivals,
+    neighborSearch,
+    clusterSearch,
+    header,
+    tutorial,
+  },
 });
+
+setupInterceptors(store.dispatch);
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

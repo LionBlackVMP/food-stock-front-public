@@ -4,22 +4,33 @@ import { Header } from "./components/Wrapper/Header/Header";
 import { getAuth } from "./api/auth";
 import { fetchUnits } from "./redux/slices/dashboardSlice";
 import { useAppDispatch } from "./hooks/hooks";
+import { setTheme } from "./redux/slices/wrapperSlice";
+import { ErrorPage } from "./components/Wrapper/Main/ErrorPage";
 
 const App = () => {
   const dispatch = useAppDispatch();
   const [isLoading, setIsLoading] = useState(true);
 
+  if (window.location.pathname === "/error") {
+    return <ErrorPage />;
+  }
+
   useEffect(() => {
     dispatch(fetchUnits());
 
     const getAuthRes = async () => {
-      await getAuth();
+      const auth = await getAuth();
+      const theme = auth?.data?.color_mode ? "light" : "dark";
+      dispatch(setTheme(theme));
       setIsLoading(false);
     };
-    getAuthRes();
-  }, []);
 
-  if (isLoading) return <div></div>;
+    getAuthRes();
+  }, [dispatch]);
+
+  if (isLoading) {
+    return <div></div>; // <Loader />,
+  }
 
   return (
     <Wrapper>

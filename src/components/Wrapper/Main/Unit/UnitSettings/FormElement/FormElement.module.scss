@@ -1,0 +1,31 @@
+.select {
+  padding: 20px;
+  font-size: 16px;
+  .header {
+    font-size: 24px;
+    margin: 0;
+  }
+}
+
+.text {
+  padding: 20px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  //   justify-content: center;
+}
+
+.container {
+  max-width: 600px;
+}
+
+.radioButtons {
+  display: flex;
+  gap: 15px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end; /* Это выровняет кнопки справа */
+  gap: 10px;
+}

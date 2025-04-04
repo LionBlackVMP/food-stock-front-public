@@ -4,6 +4,7 @@ import { ActionCreatorWithPayload } from "@reduxjs/toolkit";
 import { PaginationState } from "@/redux/slices/commonTables/tableSlice";
 import moment from "moment";
 import debounce from "lodash.debounce";
+import { useEffect, useRef } from "react";
 
 export const useAppDispatch = () => useDispatch<AppDispatch>();
 
@@ -32,19 +33,22 @@ const getCorrectText = (
   one: string,
   few: string,
   many: string,
+  text = false,
 ): string => {
   const lastDigit = value % 10;
   const isTeen = Math.floor((value % 100) / 10) === 1;
 
   if (value === 0) return "";
   if (!isTeen) {
-    if (lastDigit === 1) return `Остался ${value} ${one}`;
-    if (lastDigit >= 2 && lastDigit <= 4) return `Осталось ${value} ${few}`;
+    if (lastDigit === 1)
+      return `${!text ? "Остался" : "Хватит на"} ${value} ${one}`;
+    if (lastDigit >= 2 && lastDigit <= 4)
+      return `${!text ? "Осталось" : "Хватит на"} ${value} ${few}`;
   }
-  return `Осталось ${value} ${many}`;
+  return `${!text ? "Осталось" : "Хватит на"} ${value} ${many}`;
 };
 
-const getRemainingTimeText = (
+export const getRemainingTimeText = (
   days: number,
   hours: number,
   daysText: string,
@@ -64,11 +68,12 @@ const getRemainingTimeText = (
   }
 };
 
-export const setCloseProducts = (time: number): string => {
+export const setCloseProducts = (time: number, text = false): string => {
   if (time === 0) {
-    return "Осталось меньше дня";
+    return text ? "Закончится сегодня" : "Осталось меньше дня";
   }
-  return getCorrectText(time, "день", "дня", "дней");
+
+  return getCorrectText(time, "день", "дня", "дней", text);
 };
 
 export const formatTimeToDaysAndHours = (seconds: number): string => {
@@ -195,31 +200,119 @@ export const getSortedData = (
         : bValue.localeCompare(aValue);
     }
 
+    if (typeof aValue === "boolean" && typeof bValue === "boolean") {
+      return order === "asc"
+        ? Number(aValue) - Number(bValue)
+        : Number(bValue) - Number(aValue);
+    }
+
     return 0;
   });
 
   return sortedData;
 };
 
+export const getPageUrl = (id: string) => {
+  const url = window.location.href;
+  const regex = new RegExp(`/unit/${id}/([^/]+)`);
+  return url.match(regex)?.[1] ?? "";
+};
+
+interface UseResizeProps {
+  pagination: any;
+  filteredData: any[];
+  setPagination: any;
+  dispatch: AppDispatch;
+  rowHeight?: number;
+  setPageSize: (size: number) => any; // Функция, а не void!
+}
+
+export const useResizeHandler = ({
+  pagination,
+  filteredData,
+  setPagination,
+  dispatch,
+  rowHeight = 41,
+  setPageSize,
+}: UseResizeProps) => {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const descriptionRef = useRef<HTMLDivElement | null>(null);
+  const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  const handleResize = () => {
+    if (cardRef.current && descriptionRef.current && bottomRef.current) {
+      const cardHeight = cardRef.current.getBoundingClientRect().height;
+      const bottomHeight = bottomRef.current.getBoundingClientRect().height;
+      const descriptionHeight =
+        descriptionRef.current.getBoundingClientRect().height;
+
+      const availableHeight =
+        cardHeight - bottomHeight - descriptionHeight - 70;
+      resizeChanged(
+        pagination,
+        filteredData,
+        setPagination,
+        dispatch,
+        rowHeight,
+        availableHeight,
+      );
+    }
+  };
+
+  useEffect(() => {
+    const debouncedResizeHandler = debounce(handleResize, 200);
+
+    debouncedResizeHandler(); // Запуск при монтировании
+    window.addEventListener("resize", debouncedResizeHandler);
+
+    return () => {
+      window.removeEventListener("resize", debouncedResizeHandler);
+      debouncedResizeHandler.cancel();
+    };
+  }, [pagination]);
+
+  useEffect(() => {
+    if (cardRef.current && descriptionRef.current && bottomRef.current) {
+      const currentHeight = cardRef.current.getBoundingClientRect().height;
+      const bottomHeight = bottomRef.current.getBoundingClientRect().height;
+      const descriptionHeight =
+        descriptionRef.current.getBoundingClientRect().height;
+
+      const availableHeight =
+        currentHeight - 20 - bottomHeight - descriptionHeight - 50;
+
+      dispatch(setPageSize(availableHeight));
+    }
+  }, [cardRef, descriptionRef, bottomRef]);
+  return { cardRef, descriptionRef, bottomRef };
+};
 // Функция для расчета количества строк на странице в зависимости от высоты окна
-export const calculatePageSize = (rowHeight: number) => {
-  let windowHeight = window.innerHeight;
-  const minHeight = 500;
-  // Если высота окна меньше минимальной, принудительно устанавливаем windowHeight = 500
-  if (windowHeight < minHeight) {
-    windowHeight = 500;
-  }
+export const calculatePageSize = (
+  rowHeight: number,
+  availableHeight?: number,
+) => {
+  if (availableHeight) {
+    return Math.floor(availableHeight / rowHeight);
+  } else {
+    let windowHeight = window.innerHeight;
+    const minHeight = 500;
 
-  let vh = 60;
+    if (windowHeight < minHeight) {
+      windowHeight = 500;
+    }
 
-  if (windowHeight > 1000) {
-    vh = 65;
+    let vh = 60;
+
+    if (windowHeight > 1000) {
+      vh = 65;
+    }
+    if (windowHeight < 720) {
+      vh = 55;
+    }
+
+    const containerHeight = (windowHeight * vh) / 100; // Высота контейнера (vh)
+    return Math.floor(containerHeight / rowHeight); // Количество строк, которые помещаются
   }
-  if (windowHeight < 720) {
-    vh = 55;
-  }
-  const containerHeight = (windowHeight * vh) / 100; // Высота контейнера (vh)
-  return Math.floor(containerHeight / rowHeight); // Количество строк, которые помещаются
 };
 
 export const resizeChanged = <T extends PaginationState>(
@@ -228,40 +321,55 @@ export const resizeChanged = <T extends PaginationState>(
   setPagination: ActionCreatorWithPayload<T, string>,
   dispatch: AppDispatch,
   rowHeight = 40,
-  fromTable = true,
+  availableHeight: number,
 ) => {
-  const handleResize = debounce(() => {
-    // Вычисляем количество элементов на странице
-    const pageSize = calculatePageSize(rowHeight);
-    const startIndex = (pagination.page - 1) * pagination.pageSize;
+  const pageSize = calculatePageSize(rowHeight, availableHeight);
+  const startIndex = (pagination.page - 1) * pageSize;
 
+  // Рассчитываем максимальную страницу
+  const maxPage = Math.ceil(filteredData.length / pageSize);
+
+  // Если текущая страница больше максимальной, устанавливаем последнюю страницу
+  if (pagination.page > maxPage) {
+    dispatch(
+      setPagination({
+        ...pagination,
+        page: maxPage, // Переходим на последнюю страницу
+        pageSize, // Обновляем pageSize
+      }),
+    );
+  } else {
+    // Проверяем, если текущая страница выходит за пределы данных после изменения pageSize
     if (startIndex >= filteredData.length && pagination.page > 1) {
+      // Переходим на предыдущую страницу, если текущая недоступна
       dispatch(
         setPagination({
           ...pagination,
-          page: pagination.page - 1,
+          page: pagination.page - 1, // Переходим на предыдущую страницу
+          pageSize, // Обновляем pageSize
         }),
       );
     } else {
+      // Обновляем только pageSize, если текущая страница доступна
       dispatch(
         setPagination({
           ...pagination,
-          pageSize,
+          pageSize, // Обновляем только pageSize
         }),
       );
     }
-  }, 200);
+  }
 
-  window.addEventListener("resize", handleResize);
-
-  const startIndex = (pagination.page - 1) * pagination.pageSize;
-
-  if (fromTable && startIndex >= filteredData.length && pagination.page > 1)
-    dispatch(setPagination({ ...pagination, page: pagination.page - 1 }));
-
-  return () => {
-    window.removeEventListener("resize", handleResize);
-  };
+  // Если данных нет на текущей странице, переходим на первую доступную страницу
+  if (filteredData.length === 0) {
+    dispatch(
+      setPagination({
+        ...pagination,
+        page: 1, // Переходим на первую страницу, если данных нет
+        pageSize, // Обновляем pageSize
+      }),
+    );
+  }
 };
 
 export const formatPhoneNumber = (phone: string): string => {
@@ -271,4 +379,28 @@ export const formatPhoneNumber = (phone: string): string => {
     /^7(\d{3})(\d{3})(\d{2})(\d{2})$/,
     "+7 ($1) $2-$3-$4",
   );
+};
+
+export const getDays = () => {
+  return [
+    {
+      id: "0",
+      day: "Понедельник",
+      start_time: "",
+      end_time: "",
+      selected: false,
+    },
+    { id: "1", day: "Вторник", start_time: "", end_time: "", selected: false },
+    { id: "2", day: "Среда", start_time: "", end_time: "", selected: false },
+    { id: "3", day: "Четверг", start_time: "", end_time: "", selected: false },
+    { id: "4", day: "Пятница", start_time: "", end_time: "", selected: false },
+    { id: "5", day: "Суббота", start_time: "", end_time: "", selected: false },
+    {
+      id: "6",
+      day: "Воскресенье",
+      start_time: "",
+      end_time: "",
+      selected: false,
+    },
+  ];
 };

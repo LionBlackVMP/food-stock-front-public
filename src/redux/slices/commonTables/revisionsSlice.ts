@@ -20,6 +20,7 @@ export const {
   setfilteredData,
   setSortedData,
   setDateRange,
+  setPageSize,
 } = revisionsSlice.actions;
 
 export default revisionsSlice.reducer;

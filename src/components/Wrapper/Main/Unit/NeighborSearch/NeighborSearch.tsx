@@ -2,7 +2,6 @@ import {
   Button,
   Card,
   Col,
-  Icon,
   Pagination,
   Row,
   Table,
@@ -11,22 +10,21 @@ import {
   withTableSorting,
 } from "@gravity-ui/uikit";
 import { FC, useEffect, useMemo } from "react";
-import { useNavigate, useParams } from "react-router-dom";
 
-import { ArrowLeft } from "@gravity-ui/icons";
-import styles from "./NeighborSearch.module.scss";
+import { useParams } from "react-router-dom";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import {
   formatPhoneNumber,
   getMeasurementUnit,
-  resizeChanged,
   setCloseProducts,
   setColor,
   useAppDispatch,
+  useResizeHandler,
 } from "@/hooks/hooks";
 import {
   fetchNeighborSearch,
+  setPageSize,
   setPagination,
   setSearchQuery,
   setSortedData,
@@ -36,7 +34,6 @@ import {
 const MyTable = withTableSorting(Table);
 
 export const NeighborSearch: FC = () => {
-  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
   const { filteredData, pagination, searchQuery, data } = useSelector(
@@ -51,15 +48,13 @@ export const NeighborSearch: FC = () => {
     if (id) dispatch(fetchNeighborSearch(id));
   }, [dispatch, id]);
 
-  useEffect(() => {
-    const cleanup = resizeChanged(
-      pagination,
-      filteredData,
-      setPagination,
-      dispatch,
-    );
-    return cleanup;
-  }, [pagination, filteredData, setPagination, dispatch]);
+  const { cardRef, descriptionRef, bottomRef } = useResizeHandler({
+    pagination,
+    filteredData,
+    setPagination,
+    dispatch,
+    setPageSize,
+  });
 
   const paginatedData = useMemo(() => {
     const startIndex = (pagination.page - 1) * pagination.pageSize;
@@ -140,40 +135,30 @@ export const NeighborSearch: FC = () => {
       <Row space="2">
         <Col />
         <Col s="12">
-          <Card className="cardContainer">
+          <Card className="cardContainer" ref={cardRef}>
             <div>
-              <h2 style={{ textAlign: "center" }}>Поиск у соседей</h2>
-              <Row
-                space="2"
-                style={{
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "10px 0",
-                }}
-              >
-                <Col s="6" m="6" l="6">
-                  <TextInput
-                    className={styles.search}
-                    size="l"
-                    hasClear
-                    placeholder="Поиск по имени"
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => handleSearchChange(e.target.value)}
-                  />
-                </Col>
-                <Col s="6" m="4" l="4" xxl="3" style={{ textAlign: "right" }}>
-                  <Button
-                    width="max"
-                    view="outlined-action"
-                    size="l"
-                    onClick={() => navigate(`/unit/${id}`)}
-                  >
-                    <Icon data={ArrowLeft} size={18} /> Вернуться обратно
-                  </Button>
-                </Col>
-              </Row>
-
+              <div ref={descriptionRef}>
+                <h2 style={{ textAlign: "left" }}>Поиск у соседей</h2>
+                <Row
+                  space="2"
+                  style={{
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "10px 0",
+                  }}
+                >
+                  <Col s="6" m="6" l="3">
+                    <TextInput
+                      size="l"
+                      hasClear
+                      placeholder="Поиск по имени"
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => handleSearchChange(e.target.value)}
+                    />
+                  </Col>
+                </Row>
+              </div>
               <MyTable
                 data={paginatedData}
                 columns={columns}
@@ -181,7 +166,7 @@ export const NeighborSearch: FC = () => {
                 width="max"
               />
             </div>
-            <div>
+            <div ref={bottomRef}>
               <Row
                 space="2"
                 style={{ marginTop: "auto", alignItems: "center" }}

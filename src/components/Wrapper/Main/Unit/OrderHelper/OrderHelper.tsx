@@ -1,16 +1,18 @@
 import React, { FC, useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+
+import { useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import {
-  resizeChanged,
   setCloseProducts,
   setEndedProducts,
   useAppDispatch,
+  useResizeHandler,
 } from "@/hooks/hooks";
 import {
   OrderHelperData,
   deleteSelectedRows,
   fetchOrderHelper,
+  setPageSize,
   setPagination,
   setSearchQuery,
   setSelectedRows,
@@ -26,11 +28,12 @@ import {
   Row,
   Table,
   TableSortState,
+  Text as TextG,
   TextInput,
   withTableSelection,
   withTableSorting,
 } from "@gravity-ui/uikit";
-import styles from "./OrderHelper.module.scss";
+
 import { RootState } from "@/redux/store";
 
 const MyTable = withTableSorting(withTableSelection(Table));
@@ -50,7 +53,7 @@ const text: React.CSSProperties = {
 };
 
 export const OrderHelper: FC = () => {
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { id } = useParams();
   const [open, setOpen] = useState(false);
@@ -97,15 +100,13 @@ export const OrderHelper: FC = () => {
     }));
   };
 
-  useEffect(() => {
-    const cleanup = resizeChanged(
-      pagination,
-      filteredData,
-      setPagination,
-      dispatch,
-    );
-    return cleanup;
-  }, [pagination, filteredData, setPagination, dispatch]);
+  const { cardRef, descriptionRef, bottomRef } = useResizeHandler({
+    pagination,
+    filteredData,
+    setPagination,
+    dispatch,
+    setPageSize,
+  });
 
   const paginatedData = useMemo(() => {
     const { page, pageSize } = pagination;
@@ -119,41 +120,40 @@ export const OrderHelper: FC = () => {
     <Row space="2">
       <Col />
       <Col s="12" xxl="9" xxxl="7">
-        <Card className="cardContainer">
+        <Card className="cardContainer" ref={cardRef}>
           <div>
-            <h2 style={{ textAlign: "center" }}>Помощник заказа поставки</h2>
-
-            <Row
-              space="2"
-              style={{
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "10px 0",
-              }}
-            >
-              <Col s="6" m="6" l="6">
-                <TextInput
-                  className={styles.search}
-                  size="l"
-                  hasClear
-                  placeholder="Поиск по имени поставщика"
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => handleSearchChange(e.target.value)}
-                />
+            <div ref={descriptionRef}>
+              <h2 style={{ textAlign: "left" }}>Помощник заказа поставки</h2>
+              <Col s="12" m="6">
+                <TextG color="secondary">
+                  Это инструмент учета всех ингредиентов, которые{" "}
+                  <TextG color="warning">скоро закончатся</TextG> или{" "}
+                  <TextG color="danger">уже закончились на складе</TextG>.
+                  Благодаря отметкам вы можете при заказе поставки учесть, все
+                  ли вы заказали, на случай, если склад не соответствует
+                  действительности.
+                </TextG>
               </Col>
-
-              <Col s="6" m="4" l="4" style={{ textAlign: "right" }}>
-                <Button
-                  width="max"
-                  view="outlined-action"
-                  size="l"
-                  onClick={() => navigate(`/unit/${id}`)}
-                >
-                  Вернуться обратно
-                </Button>
-              </Col>
-            </Row>
+              <Row
+                space="2"
+                style={{
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "10px 0",
+                }}
+              >
+                <Col s="6" m="6" l="3">
+                  <TextInput
+                    size="l"
+                    hasClear
+                    placeholder="Поиск по имени поставщика"
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => handleSearchChange(e.target.value)}
+                  />
+                </Col>
+              </Row>
+            </div>
             <MyTable
               width="max"
               data={paginatedData}
@@ -166,7 +166,7 @@ export const OrderHelper: FC = () => {
             />
           </div>
 
-          <div>
+          <div ref={bottomRef}>
             <Row space="2" style={{ marginTop: "auto", alignItems: "center" }}>
               <Col s="12" m="6">
                 <Pagination

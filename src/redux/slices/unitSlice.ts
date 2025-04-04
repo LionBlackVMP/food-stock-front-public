@@ -1,78 +1,62 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { getUnitContent } from "@/api/units";
+import { deleteAlert, getUnitContent, postAlert } from "@/api/units";
 import { calculatePageSize } from "@/hooks/hooks";
 
+export interface ButtonItem {
+  id: number;
+  text: string;
+  external_link?: string;
+  is_inventory_stock?: boolean;
+}
+
 export interface AlertType {
+  id: number;
   header: string;
   text: string;
   type: number;
+  is_hideable: boolean;
+  buttons?: ButtonItem[]; // Опциональное поле
 }
 
 export interface CloseProduct {
   days_before_end: number;
   name: string;
+  measurement_unit: string;
+  quantity: number;
 }
 
 export interface EndedProduct {
   end_time: string;
   name: string;
+  reason: string;
 }
 
 export const fetchUnitContent = createAsyncThunk(
   "unit/fetchUnitContent",
   async (id: string) => {
     const response = await getUnitContent(id);
-
-    // response.data.alerts.push(
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    //   {
-    //     header: "Уведомление",
-    //     text: "Новое обновление доступно для загрузки.",
-    //   },
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    //   {
-    //     header: "Уведомление",
-    //     text: "Новое обновление доступно для загрузки.",
-    //   },
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    //   {
-    //     header: "Уведомление",
-    //     text: "Новое обновление доступно для загрузки.",
-    //   },
-    //   {
-    //     header: "Ошибка подключения",
-    //     text: "Не удалось подключиться к серверу. Попробуйте позже.",
-    //   },
-    //   {
-    //     header: "Недостаточно прав",
-    //     text: "У вас недостаточно прав для выполнения данного действия.",
-    //   },
-    // );
-
     return response.data;
   },
 );
+
+export const removeAlert = createAsyncThunk<
+  number, // Тип возвращаемого значения (id)
+  { unitId: string; id: number }
+>("unit/removeAlert", async ({ unitId, id }) => {
+  await deleteAlert(unitId, id);
+  return id;
+});
+
+export const postActionAlert = createAsyncThunk<
+  number, // Тип возвращаемого значения (id)
+  { unitId: string; id: number; buttonId: number }
+>("unit/postActionAlert", async ({ unitId, id, buttonId }) => {
+  const button = {
+    button_id: buttonId,
+  };
+  await postAlert(unitId, id, button);
+  return id;
+});
 
 interface PaginationState {
   page: number;
@@ -83,6 +67,9 @@ interface Unit {
   alerts: AlertType[];
   close_products: CloseProduct[];
   ended_products: EndedProduct[];
+  stop_products_update: string;
+  stops_ingredients_update: string;
+  close_ingredients_update: string;
 }
 
 interface UnitState {
@@ -104,6 +91,9 @@ const initialState: UnitState = {
     alerts: [],
     close_products: [],
     ended_products: [],
+    stop_products_update: "",
+    stops_ingredients_update: "",
+    close_ingredients_update: "",
   },
   loading: false,
   error: null,
@@ -173,20 +163,8 @@ export const unitSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchUnitContent.pending, (state) => {
+        Object.assign(state, initialState);
         state.loading = true;
-        state.error = null;
-        state.unit = {
-          alerts: [],
-          close_products: [],
-          ended_products: [],
-        };
-
-        state.loading = false;
-        state.error = null;
-
-        state.filteredAlerts = [];
-        state.filteredCloseProducts = [];
-        state.filteredEndedProducts = [];
       })
       .addCase(fetchUnitContent.fulfilled, (state, action) => {
         state.loading = false;
@@ -207,6 +185,24 @@ export const unitSlice = createSlice({
       })
       .addCase(fetchUnitContent.rejected, (state, action) => {
         state.loading = false;
+        state.error = action.error.message || "Ошибка загрузки данных";
+      })
+      .addCase(removeAlert.fulfilled, (state, action) => {
+        const id = action.payload;
+        state.unit.alerts = state.unit.alerts.filter(
+          (alert) => alert.id !== id,
+        );
+      })
+      .addCase(removeAlert.rejected, (state, action) => {
+        state.error = action.error.message || "Ошибка загрузки данных";
+      })
+      .addCase(postActionAlert.fulfilled, (state, action) => {
+        const id = action.payload;
+        state.unit.alerts = state.unit.alerts.filter(
+          (alert) => alert.id !== id,
+        );
+      })
+      .addCase(postActionAlert.rejected, (state, action) => {
         state.error = action.error.message || "Ошибка загрузки данных";
       });
   },

@@ -1,121 +1,99 @@
 import axiosInstance from "./axiosInstance";
 
 export const getUnits = async () => {
-  try {
-    const response = await axiosInstance.get("units");
-    return response.data;
-  } catch (error) {
-    console.log(error);
-  }
+  const response = await axiosInstance.get("units");
+
+  return response.data;
 };
 
 export const getUnitContent = async (id: string) => {
-  try {
-    const response = await axiosInstance.get(`unit/${id}`);
-    return response.data;
-  } catch (error) {
-    console.log(error);
-  }
+  const response = await axiosInstance.get(`unit/${id}`);
+
+  return response.data;
 };
 
 export const getOrderHelper = async (id: string) => {
-  try {
-    const response = await axiosInstance.get(`unit/${id}/accounting`);
-    return response.data;
-  } catch (error) {
-    console.log(error);
-  }
+  const response = await axiosInstance.get(`unit/${id}/accounting`);
+
+  return response.data;
 };
 
 export const getStockOverview = async (id: string) => {
-  try {
-    const response = await axiosInstance.get(`unit/${id}/inventory_stocks`);
-    return response.data;
-  } catch (error) {
-    console.log(error);
-  }
+  const response = await axiosInstance.get(`unit/${id}/inventory_stocks`);
+
+  return response.data;
 };
 
 export const getRevisions = async (id: string) => {
-  try {
-    const response = await axiosInstance.get(`unit/${id}/revisions`);
-    return response.data;
-  } catch (error) {
-    console.log(error);
-  }
+  const response = await axiosInstance.get(`unit/${id}/revisions`);
+
+  return response.data;
 };
 
 export const getUnitSettings = async (id: string) => {
-  try {
-    const response = await axiosInstance.get(`unit/${id}/settings`);
+  const response = await axiosInstance.get(`unit/${id}/settings`);
 
-    // const fakeApiResponse = {
-    //     data: {
-    //         contact_phone: '+123456789',
-    //         revision_frequency: 7,
-    //         suppliers: [
-    //             {
-    //                 frequency_income: true,
-    //                 id: 1,
-    //                 income_schedule: [
-    //                     {
-    //                         day_id: 1,
-    //                         end_time: '18:00',
-    //                         start_time: '09:00',
-    //                     },
-    //                     {
-    //                         day_id: 3,
-    //                         end_time: '20:00',
-    //                         start_time: '10:00',
-    //                     },
-    //                 ],
-    //                 name: 'Supplier A',
-    //                 seconds_before_order: '360009',
-    //                 stock_name: 'Main Warehouse',
-    //                 supplier_id: 'SUP123',
-    //             },
-    //             {
-    //                 frequency_income: false,
-    //                 id: 2,
-    //                 income_schedule: [
-    //                     {
-    //                         day_id: 2,
-    //                         end_time: '17:00',
-    //                         start_time: '08:00',
-    //                     },
-    //                 ],
-    //                 name: 'Supplier B',
-    //                 seconds_before_order: '7200',
-    //                 stock_name: 'Secondary Warehouse',
-    //                 supplier_id: 'SUP456',
-    //             },
-    //         ],
-    //     },
-    // };
-    return response.data;
-    // return fakeApiResponse;
-  } catch (error) {
-    console.log(error);
-  }
+  return response.data;
 };
 
 export const getAvailableSuppliers = async (unitId: string) => {
   const response = await axiosInstance.get(
     `unit/${unitId}/available_suppliers`,
   );
+
   return response.data;
 };
 
 export const deleteSuplier = async (unitId: string, id: number) => {
-  try {
-    const response = await axiosInstance.delete(
-      `unit/${unitId}/settings/${id}`,
-    );
+  const response = await axiosInstance.delete(`unit/${unitId}/supplier/${id}`);
 
-    return response.data;
-  } catch (error) {
-    console.log(error);
-  }
+  return response.data;
+};
+
+export const putSettings = async (unitId: string, supplier: any) => {
+  await axiosInstance.put(`unit/${unitId}/settings`, supplier);
+};
+
+export const createSupplier = async (unitId: string, supplier: any) => {
+  await axiosInstance.post(`unit/${unitId}/supplier`, supplier);
+};
+
+export const changeTheme = async (theme: any) => {
+  await axiosInstance.post(`color_mode`, { theme });
+};
+
+export const deleteAlert = async (
+  unitId: string,
+  id: number,
+): Promise<void> => {
+  await axiosInstance.delete(`unit/${unitId}/alerts/${id}`);
+};
+
+export const postAlert = async (
+  unitId: string,
+  id: number,
+  button: any,
+): Promise<void> => {
+  await axiosInstance.post(`unit/${unitId}/alerts/action/${id}`, button);
+};
+
+export const putSupplier = async (
+  unitId: string,
+  supplier: any,
+  id: number,
+) => {
+  await axiosInstance.put(`unit/${unitId}/supplier/${id}`, supplier);
+};
+
+export const putExlcudeIngredient = async (
+  unitId: string,
+  ingredientId: string,
+  excludeStatus: any,
+) => {
+  await axiosInstance.put(
+    `unit/${unitId}/exclude_ingredient/${ingredientId}`,
+    excludeStatus,
+  );
 };
 
 export const getRecentArrivals = async (id: string) => {
@@ -135,5 +113,12 @@ export const getInvoices = async (id: string, invoiceId: string) => {
 
 export const getNeighborSearch = async (id: string) => {
   const response = await axiosInstance.get(`unit/${id}/neighbours`);
+
+  return response.data;
+};
+
+export const getclusterSearch = async (id: string) => {
+  const response = await axiosInstance.get(`unit/${id}/chain`);
+
   return response.data;
 };

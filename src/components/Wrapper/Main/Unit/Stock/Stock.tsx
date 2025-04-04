@@ -2,16 +2,15 @@ import { Button, Card } from "@gravity-ui/uikit";
 import { FC } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import styles from "./Stock.module.scss";
+import { CloseProduct, EndedProduct } from "@/redux/slices/unitSlice";
 import {
-  CloseProduct,
-  EndedProduct,
-} from "../../../../../redux/slices/unitSlice";
-import {
+  getMeasurementUnit,
   setCloseProducts,
   setEndedProducts,
   useAppDispatch,
 } from "@/hooks/hooks";
 import { setSearchQuery } from "@/redux/slices/commonTables/neighborSearchSlice";
+
 interface StockProps {
   products: (CloseProduct | EndedProduct)[];
   isEnded: boolean;
@@ -35,6 +34,7 @@ export const Stock: FC<StockProps> = ({ products, isEnded }) => {
     dispatch(setSearchQuery(value));
     navigate(`/unit/${id}/neighborsearch`);
   };
+
   const setTheme = (el: CloseProduct | EndedProduct) => {
     if ("days_before_end" in el) {
       if (el.days_before_end < 2) {
@@ -48,35 +48,58 @@ export const Stock: FC<StockProps> = ({ products, isEnded }) => {
     return "normal";
   };
 
+  const renderNeighbourSearch = (productName: string) => (
+    <Button
+      width="max"
+      view="normal"
+      size="m"
+      onClick={() => findProduct(productName)}
+    >
+      У соседей
+    </Button>
+  );
+
   return (
     <>
-      {products.map((el, index) => (
-        <Card
-          key={index}
-          style={style}
-          view="filled"
-          theme={setTheme(el)}
-          size="l"
-        >
-          <div className={styles.itemName}>{el.name}</div>
-          <div className={styles.itemStock}>
-            {isEnded
-              ? setEndedProducts((el as EndedProduct).end_time)
-              : setCloseProducts(Number((el as CloseProduct).days_before_end))}
-          </div>
+      {products.map((el, index) => {
+        const isType1EndedProduct =
+          "type" in el && el.type === 1 && "end_time" in el;
+        const closeEl = el as CloseProduct;
+        const endedEl = el as EndedProduct;
 
-          <div className={styles.checkAuction}>
-            <Button
-              width="max"
-              view="normal"
-              size="m"
-              onClick={() => findProduct(el.name)}
-            >
-              У соседей
-            </Button>
-          </div>
-        </Card>
-      ))}
+        const renderProductDesciption = () => {
+          return isEnded
+            ? endedEl.reason
+            : `${closeEl.quantity} ${getMeasurementUnit(closeEl.measurement_unit)}`;
+        };
+
+        const renderProductTime = () => {
+          return isEnded
+            ? setEndedProducts(endedEl.end_time)
+            : setCloseProducts(Number(closeEl.days_before_end));
+        };
+
+        return (
+          <Card
+            key={index}
+            style={style}
+            view="filled"
+            theme={setTheme(el)}
+            size="l"
+          >
+            <div className={styles.itemName}>{el.name}</div>
+            <div className={isEnded ? styles.itemName : styles.itemStock}>
+              {renderProductDesciption()}
+            </div>
+            <div className={isEnded ? styles.itemStock : styles.itemName}>
+              {renderProductTime()}
+            </div>
+            <div className={styles.checkAuction}>
+              {!isType1EndedProduct && renderNeighbourSearch(el.name)}{" "}
+            </div>
+          </Card>
+        );
+      })}
     </>
   );
 };

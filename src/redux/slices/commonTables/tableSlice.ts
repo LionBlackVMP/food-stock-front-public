@@ -12,7 +12,7 @@ export interface PaginationState {
   pageSize: number;
 }
 
-interface SortMeta {
+export interface SortMeta {
   order: string;
   column: string;
 }
@@ -43,10 +43,14 @@ export interface BaseState<T> {
   lastUpdate?: string;
   dateRange?: { start: { _timestamp: number }; end: { _timestamp: number } };
   sortMeta: SortMeta;
+  fetchStatus: string;
 }
 
-function createUnifiedSlice<T>(name: string, height = 40) {
-  const pageSize = calculatePageSize(height);
+function createUnifiedSlice<T>(
+  name: string,
+  height = 42,
+  extraReducers?: (builder: any) => void,
+) {
   const initialState: BaseState<T> = {
     data: [],
     filteredData: [],
@@ -57,7 +61,7 @@ function createUnifiedSlice<T>(name: string, height = 40) {
     searchQuery: "",
     pagination: {
       page: 1,
-      pageSize: pageSize,
+      pageSize: 5,
     },
     selectedRowIds: [],
     sortMeta: {
@@ -72,6 +76,7 @@ function createUnifiedSlice<T>(name: string, height = 40) {
         _timestamp: 0,
       },
     },
+    fetchStatus: "",
   };
 
   const fetchDataThunk = fetchData(name);
@@ -97,6 +102,14 @@ function createUnifiedSlice<T>(name: string, height = 40) {
             .toLowerCase()
             .includes(action.payload.toLowerCase()),
         );
+
+        const totalPages = Math.ceil(
+          state.filteredData.length / state.pagination.pageSize,
+        );
+
+        if (state.pagination.page > totalPages && totalPages > 0) {
+          state.pagination.page = totalPages;
+        }
       },
 
       setDateRange: (
@@ -136,7 +149,21 @@ function createUnifiedSlice<T>(name: string, height = 40) {
       },
 
       setPagination: (state, action: PayloadAction<PaginationState>) => {
-        state.pagination = action.payload;
+        if (
+          state.pagination.page !== action.payload.page ||
+          state.pagination.pageSize !== action.payload.pageSize
+        )
+          state.pagination = action.payload;
+      },
+      setPageSize: (state, action: PayloadAction<number>) => {
+        const newPageSize = calculatePageSize(height, action.payload);
+        const maxPage = Math.ceil(state.filteredData.length / newPageSize);
+
+        if (state.pagination.page > maxPage) {
+          state.pagination.page = maxPage;
+        }
+
+        state.pagination.pageSize = newPageSize;
       },
       setSelectedRows: (state, action: PayloadAction<string[]>) => {
         state.selectedRowIds = action.payload;
@@ -168,6 +195,9 @@ function createUnifiedSlice<T>(name: string, height = 40) {
 
         state.filteredData = sortedData;
         state.sortedData = sortedData;
+      },
+      clearFetchStatus: (state) => {
+        state.fetchStatus = "";
       },
     },
     extraReducers: (builder) => {
@@ -219,6 +249,10 @@ function createUnifiedSlice<T>(name: string, height = 40) {
           state.loading = false;
           state.error = action.error.message || "Ошибка загрузки данных";
         });
+
+      if (extraReducers) {
+        extraReducers(builder);
+      }
     },
   });
 

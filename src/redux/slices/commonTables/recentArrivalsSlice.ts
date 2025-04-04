@@ -23,6 +23,7 @@ export const {
   setfilteredData,
   setSortedData,
   setDateRange,
+  setPageSize,
 } = recentArrivalsSlice.actions;
 
 export default recentArrivalsSlice.reducer;

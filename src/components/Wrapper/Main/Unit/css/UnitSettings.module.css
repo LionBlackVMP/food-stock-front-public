@@ -1,0 +1,25 @@
+.tel {
+  max-width: 400px;
+}
+
+.search {
+  max-width: 200px;
+}
+
+.rows {
+  justify-content: "flex-end";
+  padding: "15px 0";
+}
+
+.radioButtons {
+  display: flex;
+  gap: 15px;
+}
+
+.addUnitButton {
+  max-width: 250px;
+}
+
+.saveButton {
+  max-width: 150px;
+}/*# sourceMappingURL=UnitSettings.module.css.map */

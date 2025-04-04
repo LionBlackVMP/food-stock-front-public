@@ -1,17 +1,28 @@
 .itemName,
 .itemStock,
 .checkAuction {
-    padding: 15px 5px;
+  padding: 15px 5px;
+  display: flex;
+  align-items: center; /* Для выравнивания по вертикали */
 }
 
 .itemName {
-    flex: 50;
+  flex: 50%;
+  min-width: 0;
 }
 
 .itemStock {
-    flex: 35;
+  flex: 35%;
+  min-width: 0;
 }
 
 .checkAuction {
-    flex: 15;
+  flex: 15%;
+  display: flex;
+  justify-content: center; /* Центрируем кнопку по горизонтали */
+  min-width: 100px; /* Минимальная ширина для элемента, чтобы он занимал место */
+}
+
+.checkAuction button {
+  display: block;
 }
