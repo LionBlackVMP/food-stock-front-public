@@ -6,7 +6,7 @@ on:
 
 jobs:
    deploy:
-    runs-on: self-hosted
+    runs-on: stage
     steps:
       - name: checkout repo
         uses: actions/checkout@v3
