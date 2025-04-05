@@ -136,12 +136,12 @@ export const UpcomingDeliveries: FC = () => {
           <Card className="cardContainer" ref={cardRef}>
             <div>
               <div ref={descriptionRef}>
-                <h2 style={{ textAlign: "left" }}>Склад сети</h2>
+                <h2 style={{ textAlign: "left" }}>Ближайшие поставки</h2>
                 <Col s="12" m="6">
                   <TextG color="secondary">
-                    В данном разделе вы можете просмотреть склад всей своей сети
+                    {/* В данном разделе вы можете просмотреть склад всей своей сети
                     для поиска или анализа остатков всего сырья во всех
-                    пиццериях.
+                    пиццериях. */}
                   </TextG>
                 </Col>
 
