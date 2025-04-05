@@ -30,11 +30,7 @@ export const Region: FC = () => {
                 view="outlined-action"
                 width="max"
                 size="xl"
-                onClick={() =>
-                  handleRedirect(
-                    "https://fc-stage.anrera.ru/backend/api/v1/enter/io",
-                  )
-                }
+                onClick={() => handleRedirect("https://flow.anrera.ru/auth")}
               >
                 СНГ
               </Button>
@@ -45,11 +41,7 @@ export const Region: FC = () => {
                 view="outlined-action"
                 width="max"
                 size="xl"
-                onClick={() =>
-                  handleRedirect(
-                    "https://fc-stage.anrera.ru/backend/api/v1/enter/com",
-                  )
-                }
+                onClick={() => handleRedirect("https://flow.anrera.ru/auth")}
               >
                 Другие страны
               </Button>

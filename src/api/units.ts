@@ -122,3 +122,9 @@ export const getclusterSearch = async (id: string) => {
 
   return response.data;
 };
+
+export const getUpcomingDeliveries = async (id: string) => {
+  const response = await axiosInstance.get(`unit/${id}/alerts/list`);
+  console.log(response.data);
+  return response.data;
+};

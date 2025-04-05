@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { setupInterceptors } from "@/api/axiosInstance";
 
+import upcomingDeliveries from "./slices/commonTables/upcomingDeliveriesSlice";
 import recentArrivals from "./slices/commonTables/recentArrivalsSlice";
 import neighborSearch from "./slices/commonTables/neighborSearchSlice";
 import clusterSearch from "./slices/commonTables/clusterSearchSlice";
@@ -32,6 +33,7 @@ export const store = configureStore({
     clusterSearch,
     header,
     tutorial,
+    upcomingDeliveries,
   },
 });
 

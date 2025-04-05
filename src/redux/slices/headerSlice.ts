@@ -23,6 +23,11 @@ const tabs: Tab[] = [
     value: "clustersearch",
   },
   {
+    label: "Ближайшие поставки",
+    route: "/upcomingdeliveries",
+    value: "upcomingdeliveries",
+  },
+  {
     label: "Помощник заказа поставки",
     route: "/orderhelper",
     value: "orderhelper",

@@ -19,6 +19,8 @@ import { Invoices } from "../Unit/Invoices";
 import { Arrivals } from "../Unit/Arrivals";
 import { UnitContent } from "../Unit/UnitContent";
 import { ClusterSearch } from "../Unit/ClusterSearch";
+import { UpcomingDeliveries } from "../Unit/UpcomingDeliveries";
+
 const auth = {
   path: "/auth",
   element: <Auth />,
@@ -27,10 +29,6 @@ const auth = {
       index: true,
       element: <Region />,
     },
-    // {
-    //     path: 'login',
-    //     element: <Login />,
-    // },
   ],
 };
 
@@ -86,6 +84,10 @@ const unit = {
     {
       path: "revisions",
       element: <Revisions />,
+    },
+    {
+      path: "UpcomingDeliveries",
+      element: <UpcomingDeliveries />,
     },
     arrivals,
   ],

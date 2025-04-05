@@ -49,7 +49,7 @@ export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
     if (el.buttons) {
       return (
         <>
-          <Flex gap="2" justifyContent="flex-end">
+          <Flex gap="2" justifyContent="flex-end" style={{ flexWrap: "wrap" }}>
             {el.buttons?.map((button) => (
               <Alert.Action
                 key={button.id}
@@ -72,7 +72,6 @@ export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
         <Col
           style={{
             padding: "5px 0 0 8px",
-
             whiteSpace: "pre-wrap",
           }}
           key={index}
