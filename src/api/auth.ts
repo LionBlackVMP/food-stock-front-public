@@ -11,6 +11,10 @@ export const getAuth = async () => {
       return error;
     }
     console.error(error);
-    return null; // Возвращаем null, если ошибка не AxiosError
+    return null;
   }
+};
+
+export const changeTheme = async (theme: any) => {
+  await axiosInstance.post(`color_mode`, { theme });
 };

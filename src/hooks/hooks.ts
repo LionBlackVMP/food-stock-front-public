@@ -404,3 +404,18 @@ export const getDays = () => {
     },
   ];
 };
+
+export const getAlertTheme = (type: number) => {
+  switch (type) {
+    case 0:
+      return "info";
+    case 1:
+      return "success";
+    case 2:
+      return "warning";
+    case 3:
+      return "danger";
+    default:
+      return "normal";
+  }
+};

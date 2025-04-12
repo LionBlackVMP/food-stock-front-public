@@ -1,5 +1,6 @@
 import { FC } from "react";
 import { Button, Card, Col, Row } from "@gravity-ui/uikit";
+declare const BASE_URL: string;
 
 export const Region: FC = () => {
   const textStyle: React.CSSProperties = {
@@ -30,7 +31,7 @@ export const Region: FC = () => {
                 view="outlined-action"
                 width="max"
                 size="xl"
-                onClick={() => handleRedirect("https://flow.anrera.ru/auth")}
+                onClick={() => handleRedirect(`${BASE_URL}/auth`)}
               >
                 СНГ
               </Button>
@@ -41,7 +42,7 @@ export const Region: FC = () => {
                 view="outlined-action"
                 width="max"
                 size="xl"
-                onClick={() => handleRedirect("https://flow.anrera.ru/auth")}
+                onClick={() => handleRedirect(`${BASE_URL}/auth`)}
               >
                 Другие страны
               </Button>

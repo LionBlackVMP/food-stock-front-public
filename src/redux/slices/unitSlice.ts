@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { deleteAlert, getUnitContent, postAlert } from "@/api/units";
+import { deleteAlert, postAlert } from "@/api/alerts";
+import { getUnitContent } from "@/api/units";
 import { calculatePageSize } from "@/hooks/hooks";
 
 export interface ButtonItem {

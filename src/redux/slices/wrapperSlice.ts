@@ -1,4 +1,4 @@
-import { changeTheme } from "@/api/units";
+import { changeTheme } from "@/api/auth";
 import { PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 const DARK = "dark";

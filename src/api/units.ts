@@ -18,82 +18,10 @@ export const getOrderHelper = async (id: string) => {
   return response.data;
 };
 
-export const getStockOverview = async (id: string) => {
-  const response = await axiosInstance.get(`unit/${id}/inventory_stocks`);
-
-  return response.data;
-};
-
 export const getRevisions = async (id: string) => {
   const response = await axiosInstance.get(`unit/${id}/revisions`);
 
   return response.data;
-};
-
-export const getUnitSettings = async (id: string) => {
-  const response = await axiosInstance.get(`unit/${id}/settings`);
-
-  return response.data;
-};
-
-export const getAvailableSuppliers = async (unitId: string) => {
-  const response = await axiosInstance.get(
-    `unit/${unitId}/available_suppliers`,
-  );
-
-  return response.data;
-};
-
-export const deleteSuplier = async (unitId: string, id: number) => {
-  const response = await axiosInstance.delete(`unit/${unitId}/supplier/${id}`);
-
-  return response.data;
-};
-
-export const putSettings = async (unitId: string, supplier: any) => {
-  await axiosInstance.put(`unit/${unitId}/settings`, supplier);
-};
-
-export const createSupplier = async (unitId: string, supplier: any) => {
-  await axiosInstance.post(`unit/${unitId}/supplier`, supplier);
-};
-
-export const changeTheme = async (theme: any) => {
-  await axiosInstance.post(`color_mode`, { theme });
-};
-
-export const deleteAlert = async (
-  unitId: string,
-  id: number,
-): Promise<void> => {
-  await axiosInstance.delete(`unit/${unitId}/alerts/${id}`);
-};
-
-export const postAlert = async (
-  unitId: string,
-  id: number,
-  button: any,
-): Promise<void> => {
-  await axiosInstance.post(`unit/${unitId}/alerts/action/${id}`, button);
-};
-
-export const putSupplier = async (
-  unitId: string,
-  supplier: any,
-  id: number,
-) => {
-  await axiosInstance.put(`unit/${unitId}/supplier/${id}`, supplier);
-};
-
-export const putExlcudeIngredient = async (
-  unitId: string,
-  ingredientId: string,
-  excludeStatus: any,
-) => {
-  await axiosInstance.put(
-    `unit/${unitId}/exclude_ingredient/${ingredientId}`,
-    excludeStatus,
-  );
 };
 
 export const getRecentArrivals = async (id: string) => {
@@ -120,11 +48,5 @@ export const getNeighborSearch = async (id: string) => {
 export const getclusterSearch = async (id: string) => {
   const response = await axiosInstance.get(`unit/${id}/chain`);
 
-  return response.data;
-};
-
-export const getUpcomingDeliveries = async (id: string) => {
-  const response = await axiosInstance.get(`unit/${id}/alerts/list`);
-  console.log(response.data);
   return response.data;
 };

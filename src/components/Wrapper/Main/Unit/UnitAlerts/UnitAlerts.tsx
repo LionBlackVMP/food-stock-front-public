@@ -7,27 +7,13 @@ import {
   removeAlert,
 } from "@/redux/slices/unitSlice";
 import { useNavigate, useParams } from "react-router-dom";
-import { useAppDispatch } from "@/hooks/hooks";
+import { getAlertTheme, useAppDispatch } from "@/hooks/hooks";
 import { setActiveTab } from "@/redux/slices/headerSlice";
 
 export const UnitAlerts: FC<{ alerts: AlertType[] }> = ({ alerts }) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const getAlertTheme = (type: number) => {
-    switch (type) {
-      case 0:
-        return "info";
-      case 1:
-        return "success";
-      case 2:
-        return "warning";
-      case 3:
-        return "danger";
-      default:
-        return "normal";
-    }
-  };
 
   const processAlertAction = (el: AlertType, button: ButtonItem) => {
     if (button.is_inventory_stock) {
