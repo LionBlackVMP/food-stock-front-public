@@ -1,5 +1,6 @@
 import { FC } from "react";
 import { Button, Card, Col, Row } from "@gravity-ui/uikit";
+import { BACKEND_URL } from "@/../consts";
 declare const BASE_URL: string;
 
 export const Region: FC = () => {
@@ -31,7 +32,9 @@ export const Region: FC = () => {
                 view="outlined-action"
                 width="max"
                 size="xl"
-                onClick={() => handleRedirect(`${BASE_URL}/auth`)}
+                onClick={() =>
+                  handleRedirect(`${BASE_URL}/${BACKEND_URL}/enter/io`)
+                }
               >
                 СНГ
               </Button>
@@ -42,7 +45,9 @@ export const Region: FC = () => {
                 view="outlined-action"
                 width="max"
                 size="xl"
-                onClick={() => handleRedirect(`${BASE_URL}/auth`)}
+                onClick={() =>
+                  handleRedirect(`${BASE_URL}/${BACKEND_URL}/enter/io`)
+                }
               >
                 Другие страны
               </Button>
