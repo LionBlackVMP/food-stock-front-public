@@ -10,6 +10,11 @@ jobs:
     steps:
       - name: checkout repo
         uses: actions/checkout@v3
+      - name: Pass envs
+        run: |
+          touch .env
+          echo VITE_URL="https://fc-stage.anrera.ru" >> .env
+          cat .env
       - name: deploy
         id: compose
         run: |
