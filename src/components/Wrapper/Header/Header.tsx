@@ -120,6 +120,17 @@ export const Header: FC<HeaderProps> = ({
         const newTheme = isDark ? "light" : "dark";
         dispatch(updateThemeOnServer(newTheme));
       },
+      item: {
+        // Добавляем свойство item
+        id: "theme-toggle", // Дублируем id или используем другое уникальное значение
+        title: "Сменить тему",
+        icon: isDark ? Sun : Moon,
+        current: false,
+        onItemClick: () => {
+          const newTheme = isDark ? "light" : "dark";
+          dispatch(updateThemeOnServer(newTheme));
+        },
+      },
     },
   ];
 
