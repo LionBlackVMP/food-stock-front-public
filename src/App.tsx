@@ -6,6 +6,8 @@ import { fetchUnits } from "./redux/slices/dashboardSlice";
 import { useAppDispatch } from "./hooks/hooks";
 import { setTheme } from "./redux/slices/wrapperSlice";
 import { ErrorPage } from "./components/Wrapper/Main/ErrorPage";
+import { setEndedTutorial } from "./redux/slices/tutorialSlice";
+import { Loader } from "@gravity-ui/uikit";
 
 const App = () => {
   const dispatch = useAppDispatch();
@@ -21,15 +23,29 @@ const App = () => {
     const getAuthRes = async () => {
       const auth = await getAuth();
       const theme = auth?.data?.color_mode ? "light" : "dark";
+      const endedBeginning = auth?.data?.ended_beginning;
+
       dispatch(setTheme(theme));
+      dispatch(setEndedTutorial(endedBeginning));
       setIsLoading(false);
     };
 
     getAuthRes();
-  }, [dispatch]);
+  }, []);
 
   if (isLoading) {
-    return <div></div>; // <Loader />,
+    return (
+      <div
+        style={{
+          height: "100vh",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <Loader size="l" />
+      </div>
+    );
   }
 
   return (

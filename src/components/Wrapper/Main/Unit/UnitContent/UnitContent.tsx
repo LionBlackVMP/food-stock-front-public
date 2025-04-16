@@ -15,7 +15,10 @@ import {
   setFilteredCloseProducts,
   setFilteredEndedProducts,
 } from "@/redux/slices/unitSlice";
-import { toggleTutorial } from "@/redux/slices/tutorialSlice";
+import {
+  removeTutorialAlert,
+  toggleTutorial,
+} from "@/redux/slices/tutorialSlice";
 import debounce from "lodash.debounce";
 
 const style: React.CSSProperties = {
@@ -50,19 +53,17 @@ export const UnitContent: FC = () => {
     filteredCloseProducts,
     filteredEndedProducts,
   } = useSelector((state: RootState) => state.unit);
-
-  // Получение данных о юните
+  const { endedTutorial } = useSelector((state: RootState) => state.tutorial);
+  console.log(endedTutorial);
   useEffect(() => {
     if (id) dispatch(fetchUnitContent(id));
   }, [dispatch, id]);
 
-  // Фильтрация данных после обновления пагинации (1 useEffect вместо 2)
   useEffect(() => {
     dispatch(setFilteredCloseProducts());
     dispatch(setFilteredEndedProducts());
   }, [closePagination.pageSize, endedPagination.pageSize]);
 
-  // Обновление размеров страниц при изменении высоты экрана (1 useEffect вместо 2)
   useEffect(() => {
     const handleResize = debounce(() => {
       const pageSize = calculatePageSize(70);
@@ -189,17 +190,20 @@ export const UnitContent: FC = () => {
     <>
       <Row space="2">
         <Col s="12" style={{ margin: "0 5px" }}>
-          <Alert
-            theme="info"
-            layout="vertical"
-            title="Познакомьтесь с возможностями нашего сервиса!"
-            actions={
-              <Alert.Action view="normal" onClick={() => openTutorial()}>
-                Узнать о возможностях
-              </Alert.Action>
-            }
-            message="Прежде чем начать работу с нашим сервисом, ознакомьтесь с нашими функциями и возможностями, чтобы как можно эффективней использовать наш сервис в работе!"
-          />
+          {!endedTutorial && (
+            <Alert
+              theme="info"
+              layout="vertical"
+              title="Познакомьтесь с возможностями нашего сервиса!"
+              onClose={() => dispatch(removeTutorialAlert())}
+              actions={
+                <Alert.Action view="normal" onClick={() => openTutorial()}>
+                  Узнать о возможностях
+                </Alert.Action>
+              }
+              message="Прежде чем начать работу с нашим сервисом, ознакомьтесь с нашими функциями и возможностями, чтобы как можно эффективней использовать наш сервис в работе!"
+            />
+          )}
         </Col>
 
         <Col s="12">

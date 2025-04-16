@@ -4,6 +4,7 @@ import { AxiosError } from "axios"; // Импортируем тип ошибк�
 export const getAuth = async () => {
   try {
     const response = await axiosInstance.get("auth");
+    console.log(response.data);
     return response.data;
   } catch (error) {
     if (error instanceof AxiosError) {
@@ -17,4 +18,8 @@ export const getAuth = async () => {
 
 export const changeTheme = async (theme: any) => {
   await axiosInstance.post(`color_mode`, { theme });
+};
+
+export const deleteTutorialAlert = async () => {
+  await axiosInstance.post(`end_beginning`);
 };

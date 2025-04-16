@@ -193,6 +193,14 @@ export const unitSlice = createSlice({
         state.unit.alerts = state.unit.alerts.filter(
           (alert) => alert.id !== id,
         );
+
+        const { page, pageSize } = state.alertsPagination;
+        const indexOfLast = page * pageSize;
+        const indexOfFirst = indexOfLast - pageSize;
+        state.filteredAlerts = state.unit.alerts.slice(
+          indexOfFirst,
+          indexOfLast,
+        );
       })
       .addCase(removeAlert.rejected, (state, action) => {
         state.error = action.error.message || "Ошибка загрузки данных";
