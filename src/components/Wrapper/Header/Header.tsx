@@ -3,7 +3,6 @@ import {
   ArrowRightFromSquare,
   BookOpen,
   Dots9,
-  House,
   LifeRing,
   LogoTelegram,
   Moon,
@@ -11,6 +10,7 @@ import {
 } from "@gravity-ui/icons";
 import { Card, Container } from "@gravity-ui/uikit";
 import AnreraMarketIcon from "@/assets/icons/anreraMarket.svg?react";
+import Flow from "@/assets/icons/flow.svg?react";
 import "./Header.scss";
 
 import { AsideHeader, FooterItem, MenuItem } from "@gravity-ui/navigation";
@@ -83,8 +83,8 @@ export const Header: FC<HeaderProps> = ({
       type: "divider",
     },
     {
-      id: "external-link-1",
-      title: "Anrera маркет",
+      id: "anreraMarket",
+      title: "Anrera Маркет",
       icon: AnreraMarketIcon,
       current: false,
       onItemClick: () => {
@@ -92,7 +92,7 @@ export const Header: FC<HeaderProps> = ({
       },
     },
     {
-      id: "external-link-1",
+      id: "serviceSupport",
       title: "Поддержка сервиса",
       icon: LifeRing,
       current: false,
@@ -101,7 +101,25 @@ export const Header: FC<HeaderProps> = ({
       },
     },
     {
-      id: "external-link-2",
+      id: "telegramLink1",
+      title: "Предложить идею",
+      icon: LogoTelegram,
+      current: false,
+      onItemClick: () => {
+        window.open("https://t.me/anrera_dodo", "_blank");
+      },
+    },
+    {
+      id: "telegramLink2",
+      title: "Оставьте обратную связь",
+      icon: LogoTelegram,
+      current: false,
+      onItemClick: () => {
+        window.open("https://t.me/anrera_dodo", "_blank");
+      },
+    },
+    {
+      id: "telegramLink3",
       title: "Telegram канал",
       icon: LogoTelegram,
       current: false,
@@ -112,17 +130,8 @@ export const Header: FC<HeaderProps> = ({
   ]);
   const subheaderItems = [
     {
-      id: "theme-toggle",
-      title: "Сменить тему",
-      icon: isDark ? Sun : Moon,
-      current: false,
-      onItemClick: () => {
-        const newTheme = isDark ? "light" : "dark";
-        dispatch(updateThemeOnServer(newTheme));
-      },
       item: {
-        // Добавляем свойство item
-        id: "theme-toggle", // Дублируем id или используем другое уникальное значение
+        id: "theme-toggle",
         title: "Сменить тему",
         icon: isDark ? Sun : Moon,
         current: false,
@@ -156,7 +165,7 @@ export const Header: FC<HeaderProps> = ({
       <AsideHeader
         ref={ref}
         logo={{
-          icon: House,
+          icon: Flow,
           text: "Flow Control",
           href: "/",
         }}

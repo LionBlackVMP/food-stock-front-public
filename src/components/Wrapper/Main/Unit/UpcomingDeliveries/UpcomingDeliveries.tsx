@@ -55,7 +55,30 @@ export const UpcomingDeliveries: FC = () => {
       </>
     );
   };
-
+  const renderAlerts = () => {
+    return data.map((el, index) => (
+      <Col
+        style={{
+          padding: "5px 0 0 8px",
+          whiteSpace: "pre-wrap",
+        }}
+        key={index}
+        s="12"
+        l="4"
+      >
+        <Alert
+          style={{
+            margin: "5px",
+          }}
+          key={index}
+          layout="vertical"
+          title={el.state}
+          theme={getAlertTheme(el.type)}
+          message={setText(el)}
+        />
+      </Col>
+    ));
+  };
   return (
     <>
       <Row space="2">
@@ -65,28 +88,20 @@ export const UpcomingDeliveries: FC = () => {
               <Col style={titleStyle}>Ближайшие поставки</Col>
               <Col style={descriptionStyle}> </Col>
               <Row space="2" style={{ marginTop: "0" }}>
-                {data.map((el, index) => (
+                {data ? (
+                  renderAlerts()
+                ) : (
                   <Col
-                    style={{
-                      padding: "5px 0 0 8px",
-                      whiteSpace: "pre-wrap",
-                    }}
-                    key={index}
                     s="12"
-                    l="4"
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      marginTop: "20px",
+                    }}
                   >
-                    <Alert
-                      style={{
-                        margin: "5px",
-                      }}
-                      key={index}
-                      layout="vertical"
-                      title={el.state}
-                      theme={getAlertTheme(el.type)}
-                      message={setText(el)}
-                    />
+                    Здесь пока ничего нет
                   </Col>
-                ))}
+                )}
               </Row>
             </Card>
           </Card>
