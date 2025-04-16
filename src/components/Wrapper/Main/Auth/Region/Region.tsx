@@ -27,7 +27,7 @@ export const Region: FC = () => {
           <Row space="5">
             <Col s="12">Выберите ваш регион</Col>
             <Col s="12" />
-            <Col s="6" m="6">
+            <Col s="12">
               <Button
                 view="outlined-action"
                 width="max"
@@ -40,7 +40,7 @@ export const Region: FC = () => {
               </Button>
             </Col>
 
-            <Col s="6" m="6">
+            {/* <Col s="6">
               <Button
                 view="outlined-action"
                 width="max"
@@ -51,7 +51,7 @@ export const Region: FC = () => {
               >
                 Другие страны
               </Button>
-            </Col>
+            </Col> */}
           </Row>
         </Col>
 
