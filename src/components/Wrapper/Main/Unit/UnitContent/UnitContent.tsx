@@ -54,7 +54,7 @@ export const UnitContent: FC = () => {
     filteredEndedProducts,
   } = useSelector((state: RootState) => state.unit);
   const { endedTutorial } = useSelector((state: RootState) => state.tutorial);
-  console.log(endedTutorial);
+
   useEffect(() => {
     if (id) dispatch(fetchUnitContent(id));
   }, [dispatch, id]);

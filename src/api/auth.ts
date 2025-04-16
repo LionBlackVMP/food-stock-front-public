@@ -4,7 +4,7 @@ import { AxiosError } from "axios"; // Импортируем тип ошибк�
 export const getAuth = async () => {
   try {
     const response = await axiosInstance.get("auth");
-    console.log(response.data);
+
     return response.data;
   } catch (error) {
     if (error instanceof AxiosError) {

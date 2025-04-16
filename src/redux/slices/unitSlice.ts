@@ -16,7 +16,7 @@ export interface AlertType {
   text: string;
   type: number;
   is_hideable: boolean;
-  buttons?: ButtonItem[]; // Опциональное поле
+  buttons?: ButtonItem[];
 }
 
 export interface CloseProduct {
