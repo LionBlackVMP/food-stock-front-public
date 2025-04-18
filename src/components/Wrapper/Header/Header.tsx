@@ -2,6 +2,7 @@ import { FC, useRef, useState } from "react";
 import {
   ArrowRightFromSquare,
   BookOpen,
+  Bulb,
   Dots9,
   LifeRing,
   LogoTelegram,
@@ -103,16 +104,7 @@ export const Header: FC<HeaderProps> = ({
     {
       id: "telegramLink1",
       title: "Предложить идею",
-      icon: LogoTelegram,
-      current: false,
-      onItemClick: () => {
-        window.open("https://t.me/anrera_dodo", "_blank");
-      },
-    },
-    {
-      id: "telegramLink2",
-      title: "Оставьте обратную связь",
-      icon: LogoTelegram,
+      icon: Bulb,
       current: false,
       onItemClick: () => {
         window.open("https://t.me/anrera_dodo", "_blank");
