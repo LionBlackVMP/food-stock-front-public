@@ -205,24 +205,6 @@ export const UnitContent: FC = () => {
             />
           )}
         </Col>
-        <Col s="12" style={{ margin: "0 5px" }}>
-          <Alert
-            theme="info"
-            layout="vertical"
-            title="Обратная связь"
-            actions={
-              <Alert.Action
-                view="normal"
-                onClick={() => {
-                  window.open("https://t.me/anrera_dodo", "_blank");
-                }}
-              >
-                Оставить обратную связь
-              </Alert.Action>
-            }
-            message="Мы будем крайне признательны, если вы оставите свою обратную связь о сервисе!"
-          />
-        </Col>
         <Col s="12">
           <Card view="clear">
             <Card view="clear">
