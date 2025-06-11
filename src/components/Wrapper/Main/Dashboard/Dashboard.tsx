@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { Card, Col, Row } from "@gravity-ui/uikit";
+import { Card, Col, Loader, Row } from "@gravity-ui/uikit";
 import { CardInfo } from "./CardInfo";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -30,7 +30,21 @@ export const Dashboard: FC = () => {
     (state: RootState) => state.units,
   );
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) {
+    return (
+      <div
+        style={{
+          height: "40vh",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <Loader size="l" />
+      </div>
+    );
+  }
+
   if (error) return <div>Error: {error}</div>;
 
   return (
@@ -42,7 +56,6 @@ export const Dashboard: FC = () => {
               <Card
                 style={style}
                 view="filled"
-                // type="action"
                 theme={getTheme(+el.stops_count)}
                 size="l"
               >
