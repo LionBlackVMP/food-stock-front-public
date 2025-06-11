@@ -1,5 +1,9 @@
 import { deleteTutorialAlert } from "@/api/auth";
 import { PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import {
+  defaultModalReducers,
+  initState,
+} from "@/redux/slices/modalSlices/modalSlice";
 
 interface Tab {
   label: string;
@@ -69,7 +73,7 @@ export const removeTutorialAlert = createAsyncThunk(
 );
 
 const initialState = {
-  isOpen: false,
+  ...initState,
   tabs,
   activeTab: "0",
   endedTutorial: false,
@@ -79,9 +83,7 @@ const tutorialSlice = createSlice({
   name: "tutorial",
   initialState,
   reducers: {
-    toggleTutorial: (state, action: PayloadAction<boolean>) => {
-      state.isOpen = action.payload;
-    },
+    ...defaultModalReducers,
     setActiveTab: (state, action: PayloadAction<string>) => {
       state.activeTab = action.payload;
     },
@@ -96,7 +98,7 @@ const tutorialSlice = createSlice({
   },
 });
 
-export const { toggleTutorial, setActiveTab, setEndedTutorial } =
+export const { toggleModal, setActiveTab, setEndedTutorial } =
   tutorialSlice.actions;
 
 export default tutorialSlice.reducer;

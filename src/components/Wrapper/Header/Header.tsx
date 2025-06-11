@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef, useState } from "react";
+import { FC, useRef, useState } from "react";
 import {
   ArrowRightFromSquare,
   BookOpen,
@@ -10,7 +10,7 @@ import {
   StarFill,
   Sun,
 } from "@gravity-ui/icons";
-import { Card, Container, Loader, Modal } from "@gravity-ui/uikit";
+import { Card, Container } from "@gravity-ui/uikit";
 import AnreraMarketIcon from "@/assets/icons/anreraMarket.svg?react";
 import Flow from "@/assets/icons/flow.svg?react";
 import "./Header.scss";
@@ -23,7 +23,8 @@ import { RootState } from "@/redux/store";
 import { updateThemeOnServer } from "@/redux/slices/wrapperSlice";
 import { useAppDispatch } from "@/hooks/hooks";
 import Cookies from "js-cookie";
-import { toggleTutorial } from "@/redux/slices/tutorialSlice";
+import { toggleModal as toggleTutorialModal } from "@/redux/slices/modalSlices/tutorialSlice";
+import { toggleModal as toggleFeedbackModal } from "@/redux/slices/modalSlices/feedbackSlice";
 
 enum Panel {
   Components = "components",
@@ -67,8 +68,8 @@ export const Header: FC<HeaderProps> = ({
   const ref = useRef<HTMLDivElement>(null);
   const [visiblePanel, setVisiblePanel] = useState<Panel>();
   const [compact, setCompact] = useState(initialCompact);
-  const [feedback, setFeedback] = useState(false);
-  const [formLoading, setFormLoading] = useState(false);
+  // const [feedbackOpen, setFeedbackOpen] = useState(false);
+
   const isDark = theme === "dark";
   const [menuItems] = useState<MenuItem[]>([
     {
@@ -128,7 +129,7 @@ export const Header: FC<HeaderProps> = ({
       title: "Оценить приложение",
       icon: StarFill,
       current: false,
-      onItemClick: () => setFeedback(true),
+      onItemClick: () => dispatch(toggleFeedbackModal(true)),
     },
   ]);
   const subheaderItems = [
@@ -162,32 +163,6 @@ export const Header: FC<HeaderProps> = ({
     window.location.reload();
   };
 
-  useEffect(() => {
-    if (feedback) {
-      setFormLoading(true);
-
-      const f = "externalFormStarterCallback";
-      const script = document.createElement("script");
-
-      (window as any)[f] = (h: any) => {
-        const el = document.getElementById("formHolder");
-        if (el) h.bind(el);
-        setFormLoading(false);
-      };
-
-      script.type = "text/javascript";
-      script.async = true;
-      script.src = `https://pyrus.com/js/externalformstarter?jsonp=${f}&id=2315125`;
-
-      document.head.appendChild(script);
-
-      return () => {
-        document.head.removeChild(script);
-        delete (window as any)[f];
-      };
-    }
-  }, [feedback]);
-
   return (
     <div className="aside-header-showcase">
       {visiblePanel === Panel.Components && <div className="dark-overlay" />}
@@ -206,27 +181,6 @@ export const Header: FC<HeaderProps> = ({
             <main className="container">
               <Container>
                 <Outlet />
-                <div>
-                  {feedback && (
-                    <Modal
-                      open={feedback}
-                      onOpenChange={(isOpen) => setFeedback(isOpen)}
-                    >
-                      {formLoading && (
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "center",
-                            padding: "20px",
-                          }}
-                        >
-                          <Loader size="l" />
-                        </div>
-                      )}
-                      <div id="formHolder" data-width="720px" />
-                    </Modal>
-                  )}
-                </div>
               </Container>
             </main>
           </>
@@ -276,7 +230,7 @@ export const Header: FC<HeaderProps> = ({
                   id: "instruction",
                   title: "Инструкция",
                   icon: BookOpen,
-                  onItemClick: () => dispatch(toggleTutorial(true)),
+                  onItemClick: () => dispatch(toggleTutorialModal(true)),
                 }}
               />
               <FooterItem

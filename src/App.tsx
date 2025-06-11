@@ -6,7 +6,7 @@ import { fetchUnits } from "./redux/slices/dashboardSlice";
 import { useAppDispatch } from "./hooks/hooks";
 import { setTheme } from "./redux/slices/wrapperSlice";
 import { ErrorPage } from "./components/Wrapper/Main/ErrorPage";
-import { setEndedTutorial } from "./redux/slices/tutorialSlice";
+import { setEndedTutorial } from "./redux/slices/modalSlices/tutorialSlice";
 import { Loader } from "@gravity-ui/uikit";
 
 const App = () => {

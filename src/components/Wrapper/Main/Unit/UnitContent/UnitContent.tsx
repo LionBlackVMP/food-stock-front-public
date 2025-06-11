@@ -17,8 +17,8 @@ import {
 } from "@/redux/slices/unitSlice";
 import {
   removeTutorialAlert,
-  toggleTutorial,
-} from "@/redux/slices/tutorialSlice";
+  toggleModal,
+} from "@/redux/slices/modalSlices/tutorialSlice";
 import debounce from "lodash.debounce";
 
 const style: React.CSSProperties = {
@@ -183,7 +183,7 @@ export const UnitContent: FC = () => {
   );
 
   const openTutorial = () => {
-    dispatch(toggleTutorial(true));
+    dispatch(toggleModal(true));
   };
 
   return (

@@ -1,5 +1,5 @@
 import { useAppDispatch } from "@/hooks/hooks";
-import { setActiveTab } from "@/redux/slices/tutorialSlice";
+import { setActiveTab } from "@/redux/slices/modalSlices/tutorialSlice";
 import { RootState } from "@/redux/store";
 import {
   ArrowToggle,
