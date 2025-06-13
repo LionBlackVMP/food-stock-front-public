@@ -10,6 +10,7 @@ import orderHelper from "./slices/commonTables/orderHelperSlice";
 import revisions from "./slices/commonTables/revisionsSlice";
 import tutorial from "./slices/modalSlices/tutorialSlice";
 import feedback from "./slices/modalSlices/feedbackSlice";
+import welcome from "./slices/modalSlices/welcomeSlice";
 import settings from "./slices/unitSettingsSlice";
 import invoices from "./slices/invoicesSlice";
 import wrapper from "./slices/wrapperSlice";
@@ -36,6 +37,7 @@ export const store = configureStore({
     tutorial,
     upcomingDeliveries,
     feedback,
+    welcome,
   },
 });
 

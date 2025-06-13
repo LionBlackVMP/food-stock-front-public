@@ -1,16 +1,17 @@
+import { useAppDispatch } from "@/hooks/hooks";
+import { RootState } from "@/redux/store";
 import { Loader, Modal } from "@gravity-ui/uikit";
 import { FC, useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { toggleModal } from "@/redux/slices/modalSlices/feedbackSlice";
 
-interface FeedbackProps {
-  open: boolean;
-  onClose: () => void;
-}
-
-export const Feedback: FC<FeedbackProps> = ({ open, onClose }) => {
+export const Feedback: FC = () => {
+  const dispatch = useAppDispatch();
+  const { isOpen } = useSelector((state: RootState) => state.feedback);
   const [formLoading, setFormLoading] = useState(false);
 
   useEffect(() => {
-    if (open) {
+    if (isOpen) {
       setFormLoading(true);
       const callbackName = "externalFormStarterCallback";
 
@@ -32,10 +33,10 @@ export const Feedback: FC<FeedbackProps> = ({ open, onClose }) => {
         delete (window as any)[callbackName];
       };
     }
-  }, [open]);
+  }, [isOpen]);
 
   return (
-    <Modal open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
+    <Modal open={isOpen} onOpenChange={() => dispatch(toggleModal(false))}>
       {formLoading && (
         <div
           style={{
@@ -47,6 +48,7 @@ export const Feedback: FC<FeedbackProps> = ({ open, onClose }) => {
           <Loader size="l" />
         </div>
       )}
+
       <div id="formHolder" data-width="720px" />
     </Modal>
   );

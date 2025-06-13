@@ -8,6 +8,7 @@ import { setTheme } from "./redux/slices/wrapperSlice";
 import { ErrorPage } from "./components/Wrapper/Main/ErrorPage";
 import { setEndedTutorial } from "./redux/slices/modalSlices/tutorialSlice";
 import { Loader } from "@gravity-ui/uikit";
+import { setOsState } from "./redux/slices/modalSlices/welcomeSlice";
 
 const App = () => {
   const dispatch = useAppDispatch();
@@ -22,10 +23,15 @@ const App = () => {
 
     const getAuthRes = async () => {
       const auth = await getAuth();
-      const theme = auth?.data?.color_mode ? "light" : "dark";
-      const endedBeginning = auth?.data?.ended_beginning;
+      const {
+        color_mode: colorMode,
+        ended_beginning: endedBeginning,
+        os_state: osState,
+      } = auth.data;
 
+      const theme = colorMode ? "light" : "dark";
       dispatch(setTheme(theme));
+      dispatch(setOsState(osState));
       dispatch(setEndedTutorial(endedBeginning));
       setIsLoading(false);
     };

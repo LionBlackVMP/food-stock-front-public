@@ -5,10 +5,10 @@ import { RootState } from "@/redux/store";
 import styles from "./Wrapper.module.scss";
 import "@/styles/styles.css";
 import { toggleModal as toggleTutorialModal } from "@/redux/slices/modalSlices/tutorialSlice";
-import { toggleModal as toggleFeedbackModal } from "@/redux/slices/modalSlices/feedbackSlice";
 import { useAppDispatch } from "@/hooks/hooks";
 import { Tutorial } from "./Tutorial";
-import { Feedback } from "./Feedback/Feedback";
+import { Feedback } from "./Feedback";
+import { Welcome } from "./Welcome";
 export type WrapperProps = {
   children: React.ReactNode;
 };
@@ -18,9 +18,6 @@ export const Wrapper: React.FC<WrapperProps> = ({ children }) => {
   const theme = useSelector((state: RootState) => state.wrapper.theme);
   const { isOpen: isOpenTutorial } = useSelector(
     (state: RootState) => state.tutorial,
-  );
-  const { isOpen: isOpenFeedback } = useSelector(
-    (state: RootState) => state.feedback,
   );
 
   return (
@@ -37,10 +34,8 @@ export const Wrapper: React.FC<WrapperProps> = ({ children }) => {
         </Modal>
       )}
 
-      <Feedback
-        open={isOpenFeedback}
-        onClose={() => dispatch(toggleFeedbackModal(false))}
-      />
+      <Feedback />
+      <Welcome />
     </ThemeProvider>
   );
 };
