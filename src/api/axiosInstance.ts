@@ -35,7 +35,6 @@ const retryRequest = async (error: any, retries: number): Promise<any> => {
 export const setupInterceptors = (dispatch: AppDispatch) => {
   axiosInstance.interceptors.response.use(
     (response) => {
-      dispatch(setLoginStatus(true));
       return response;
     },
     (error) => {

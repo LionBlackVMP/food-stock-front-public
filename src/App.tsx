@@ -9,6 +9,7 @@ import { ErrorPage } from "./components/Wrapper/Main/ErrorPage";
 import { setEndedTutorial } from "./redux/slices/modalSlices/tutorialSlice";
 import { Loader } from "@gravity-ui/uikit";
 import { setOsState } from "./redux/slices/modalSlices/welcomeSlice";
+import { setLoginStatus } from "./redux/slices/authSlice";
 
 const App = () => {
   const dispatch = useAppDispatch();
@@ -22,18 +23,23 @@ const App = () => {
     dispatch(fetchUnits());
 
     const getAuthRes = async () => {
-      const auth = await getAuth();
-      const {
-        color_mode: colorMode,
-        ended_beginning: endedBeginning,
-        os_state: osState,
-      } = auth.data;
+      try {
+        const auth = await getAuth();
 
-      const theme = colorMode ? "light" : "dark";
-      dispatch(setTheme(theme));
-      dispatch(setOsState(osState));
-      dispatch(setEndedTutorial(endedBeginning));
-      setIsLoading(false);
+        const {
+          color_mode: colorMode = false,
+          ended_beginning: endedBeginning = false,
+          os_state: osState = 1,
+        } = auth?.data || {};
+
+        const theme = colorMode ? "light" : "dark";
+        dispatch(setTheme(theme));
+        dispatch(setOsState(osState));
+        dispatch(setEndedTutorial(endedBeginning));
+        if (auth.data && auth.status !== 401) dispatch(setLoginStatus(true));
+      } finally {
+        setIsLoading(false);
+      }
     };
 
     getAuthRes();

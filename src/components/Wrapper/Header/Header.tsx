@@ -16,7 +16,7 @@ import Flow from "@/assets/icons/flow.svg?react";
 import "./Header.scss";
 
 import { AsideHeader, FooterItem, MenuItem } from "@gravity-ui/navigation";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 import { HeaderContent } from "./HeaderContent";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -25,6 +25,7 @@ import { useAppDispatch } from "@/hooks/hooks";
 import Cookies from "js-cookie";
 import { toggleModal as toggleTutorialModal } from "@/redux/slices/modalSlices/tutorialSlice";
 import { toggleModal as toggleFeedbackModal } from "@/redux/slices/modalSlices/feedbackSlice";
+import { setLoginStatus } from "@/redux/slices/authSlice";
 
 enum Panel {
   Components = "components",
@@ -63,7 +64,7 @@ export const Header: FC<HeaderProps> = ({
   const isAuthenticated = useSelector(
     (state: RootState) => state.auth.isLoggedIn,
   );
-
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const ref = useRef<HTMLDivElement>(null);
   const [visiblePanel, setVisiblePanel] = useState<Panel>();
@@ -160,7 +161,11 @@ export const Header: FC<HeaderProps> = ({
 
   const handleLogout = () => {
     Cookies.remove("auth");
-    window.location.reload();
+    dispatch(setLoginStatus(false));
+    navigate("/auth", { replace: true });
+
+    // Cookies.remove("auth");
+    // window.location.reload();
   };
 
   return (
