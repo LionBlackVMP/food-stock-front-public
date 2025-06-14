@@ -23,3 +23,11 @@ export const changeTheme = async (theme: any) => {
 export const deleteTutorialAlert = async () => {
   await axiosInstance.post(`end_beginning`);
 };
+
+export const putOsState = async (os: any) => {
+  await axiosInstance.put(`os`, null, {
+    params: {
+      state: os,
+    },
+  });
+};

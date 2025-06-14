@@ -1,13 +1,22 @@
-import { PayloadAction, createSlice } from "@reduxjs/toolkit";
+import { PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import {
   defaultModalReducers,
   initState,
 } from "@/redux/slices/modalSlices/modalSlice";
+import { putOsState } from "@/api/auth";
 
 const initialState = {
   ...initState,
-  OsState: 0,
+  OsState: 3,
 };
+
+export const changeOsState = createAsyncThunk(
+  "welcome/changeOsState",
+  async (os: number) => {
+    if (os === 0) await putOsState(1);
+    if (os === 2) await putOsState(3);
+  },
+);
 
 const welcomeSlice = createSlice({
   name: "welcome",

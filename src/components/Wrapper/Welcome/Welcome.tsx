@@ -1,10 +1,13 @@
 import { useAppDispatch } from "@/hooks/hooks";
-import { toggleModal } from "@/redux/slices/modalSlices/welcomeSlice";
+import {
+  changeOsState,
+  toggleModal,
+} from "@/redux/slices/modalSlices/welcomeSlice";
 import { RootState } from "@/redux/store";
-import { Col, Modal, Row } from "@gravity-ui/uikit";
+import { Button, Col, Icon, Modal, Row } from "@gravity-ui/uikit";
 import { FC } from "react";
 import { useSelector } from "react-redux";
-
+import { Xmark } from "@gravity-ui/icons";
 export const Welcome: FC = () => {
   const dispatch = useAppDispatch();
   const { OsState, isOpen } = useSelector((state: RootState) => state.welcome);
@@ -14,9 +17,10 @@ export const Welcome: FC = () => {
       return (
         <Col>
           Добро пожаловать в наш интерфейс. Мы очень рады, что Вы решили
-          присоединиться к использованию нашего продукта. Мы будем очень рады,
-          если Вы оставите нам обратную связь, когда воспользуетесь нашим
-          инструментом. Вы всегда можете это сделать по кнопке в меню
+          присоединиться к использованию нашего продукта. Так же будем
+          благодарны, если Вы оставите нам обратную связь, когда воспользуетесь
+          нашим инструментом. Вы всегда можете это сделать по кнопке в боковом
+          меню "Оценить приложение".
         </Col>
       );
     if (OsState === 2)
@@ -29,18 +33,40 @@ export const Welcome: FC = () => {
         </Col>
       );
   };
+
+  const closeModal = () => {
+    dispatch(toggleModal(false));
+    dispatch(changeOsState(OsState));
+  };
   return (
     <Modal open={isOpen} onOpenChange={() => dispatch(toggleModal(false))}>
-      <Row
-        space="2"
+      <div>
+        <Row space="2">
+          <Col style={{ textAlign: "right" }}>
+            <Button view="flat" size="l" onClick={() => closeModal()}>
+              <Icon data={Xmark} size={14} />
+            </Button>
+          </Col>
+        </Row>
+      </div>
+      <div
         style={{
-          maxWidth: "700px",
-          overflowY: "auto",
-          overflowX: "hidden",
+          padding: "0 0 30px 0 ",
         }}
       >
-        {renderContent()}
-      </Row>
+        <Row
+          space="2"
+          style={{
+            maxWidth: "700px",
+            overflowY: "auto",
+            overflowX: "hidden",
+          }}
+        >
+          <Col s="1" />
+          {renderContent()}
+          <Col s="1" />
+        </Row>
+      </div>
     </Modal>
   );
 };

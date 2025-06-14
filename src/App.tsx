@@ -31,8 +31,8 @@ const App = () => {
           ended_beginning: endedBeginning = false,
           os_state: osState = 1,
         } = auth?.data || {};
-
         const theme = colorMode ? "light" : "dark";
+
         dispatch(setTheme(theme));
         dispatch(setOsState(osState));
         dispatch(setEndedTutorial(endedBeginning));
