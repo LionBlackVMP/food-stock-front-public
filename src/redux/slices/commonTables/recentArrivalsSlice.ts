@@ -1,5 +1,5 @@
 import createUnifiedSlice, { fetchData } from "./tableSlice";
-import { getRecentArrivals } from "@/api/units";
+import { getRecentArrivals } from "@/mocks/api/units";
 
 interface RecentArrivals {
   summ: number;

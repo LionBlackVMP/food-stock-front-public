@@ -1,7 +1,10 @@
 /* eslint-disable camelcase */
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import createUnifiedSlice, { fetchData } from "./tableSlice";
-import { getStockOverview, putExlcudeIngredient } from "@/api/inventoryStocks";
+import {
+  getStockOverview,
+  putExlcudeIngredient,
+} from "@/mocks/api/inventoryStocks";
 
 export interface StockOverviewData {
   id: string;

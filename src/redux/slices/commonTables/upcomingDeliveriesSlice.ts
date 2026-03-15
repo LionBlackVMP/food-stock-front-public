@@ -1,5 +1,5 @@
 import createUnifiedSlice, { fetchData } from "./tableSlice";
-import { getUpcomingDeliveries } from "@/api/alerts";
+import { getUpcomingDeliveries } from "@/mocks/api/alerts";
 
 export interface UpcomingDeliveriesData {
   change_time: string;

@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { getUnits } from "@/api/units";
+import { getUnits } from "@/mocks/api/units";
 
 interface Units {
   id: string;

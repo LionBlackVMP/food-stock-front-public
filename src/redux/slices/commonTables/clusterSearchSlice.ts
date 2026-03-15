@@ -1,5 +1,5 @@
 import createUnifiedSlice, { fetchData } from "./tableSlice";
-import { getclusterSearch } from "@/api/units";
+import { getclusterSearch } from "@/mocks/api/units";
 
 export interface ClusterSearchData {
   contact_phone: string;

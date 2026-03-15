@@ -8,6 +8,8 @@ import { useEffect, useRef } from "react";
 
 export const useAppDispatch = () => useDispatch<AppDispatch>();
 
+export const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
+
 export const setEndedProducts = (time: string): string => {
   const endTime = moment(time, "DD-MM-YYYY HH:mm:ss");
   const now = moment();

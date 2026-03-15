@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { deleteAlert, postAlert } from "@/api/alerts";
-import { getUnitContent } from "@/api/units";
+import { getUnitContent } from "@/mocks/api/units";
 import { calculatePageSize } from "@/hooks/hooks";
 
 export interface ButtonItem {
@@ -36,6 +36,7 @@ export const fetchUnitContent = createAsyncThunk(
   "unit/fetchUnitContent",
   async (id: string) => {
     const response = await getUnitContent(id);
+
     return response.data;
   },
 );
@@ -169,6 +170,7 @@ export const unitSlice = createSlice({
       })
       .addCase(fetchUnitContent.fulfilled, (state, action) => {
         state.loading = false;
+
         state.unit = action.payload;
 
         state.filteredAlerts = action.payload.alerts.slice(

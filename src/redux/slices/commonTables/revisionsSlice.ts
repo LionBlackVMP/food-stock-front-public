@@ -1,5 +1,5 @@
 import createUnifiedSlice, { fetchData } from "./tableSlice";
-import { getRevisions } from "@/api/units";
+import { getRevisions } from "@/mocks/api/units";
 
 export interface RevisionsData {
   change_date: string;
